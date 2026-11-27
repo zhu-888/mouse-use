@@ -1,15 +1,29 @@
 # Mouse Use
 
-> 如果你经常在网页里筛订单、填表单，可以把这些操作交给 Codex。Mouse Use 能在已授权的 Chrome 或 Edge 标签页里按名称找按钮，点完后读回网页上的结果。你可以继续用前台标签做自己的事。
+> 查票、比价、筛订单时，你可以继续在前台写东西。Mouse Use 默认用独立的无窗口浏览器，按控件名称操作并读回结果。需要用现有账号时，也可以明确指定已授权的日常浏览器标签页。
 
-**[下载 macOS 安装包](https://github.com/zhu-888/mouse-use/releases/download/v0.4.1/mouse-use-0.4.1-macos.zip)** · [安装步骤](#安装) · [版本说明](https://github.com/zhu-888/mouse-use/releases/tag/v0.4.1)
+**[下载 macOS 安装包](https://github.com/zhu-888/mouse-use/releases/download/v0.5.0/mouse-use-0.5.0-macos.zip)** · [安装步骤](#安装) · [版本说明](https://github.com/zhu-888/mouse-use/releases/tag/v0.5.0)
+
+## 保持桌面前台不动
+
+启动下方的本地演示后，可以直接把这句话发给 Codex。
+
+```text
+用 $mouse-use 完全在后台打开 http://127.0.0.1:41973/orders.html，把订单列表筛成「待处理」，读回订单和退款列表的状态。
+```
+
+**无窗口模式**使用单独的临时浏览器配置。网页打开的标签或弹窗都属于这个会话。任务结束后关闭浏览器并清理配置。本次只允许操作起始网址的来源。适用于查公开信息和可从网址重新开始的任务。
+
+**日常浏览器模式**用于你明确指定的已有标签和登录状态。所选标签可以读取，点击、填写和聚焦要求目标标签在其窗口里处于未选中状态。页面脚本仍可能影响桌面焦点。需要完全后台时，用无窗口模式；日常浏览器里的登录信息和未保存表单仅在原配置中可用。
+
+**macOS 实测**从另一个应用处于前台开始，覆盖启动、填写、点击、网页打开并选中新标签、在新标签读回结果和退出。Chrome for Testing 156 和 Edge 158 均记录到 **0 次前台应用切换、0 次浏览器激活、0 个新增上屏浏览器窗口**。[桌面焦点验收脚本](tests/headless-e2e.py)
 
 ## 两个按钮都叫「筛选」时，怎么点对？
 
 把这条指令发给 Codex，就能复现下图。
 
 ```text
-用 $mouse-use 把订单工作台里「订单列表」筛成「待处理」，再分别告诉我订单列表和退款列表当前的筛选值。
+用 $mouse-use 在后台打开 http://127.0.0.1:41973/orders.html，把「订单列表」筛成「待处理」，再分别告诉我订单列表和退款列表当前的筛选值。
 ```
 
 ![同一个订单工作台操作前后的真实截图。订单列表由「全部」变为「待处理」，退款列表仍为「全部」。](docs/images/order-filter.png)
@@ -45,7 +59,7 @@ Mouse Use 用「订单列表」这个区域名区分两个同名按钮。从打�
 
 ## 安装
 
-需要 macOS、Python 3、Codex，以及 Chrome 或 Edge。安装包已经包含预构建扩展。
+需要 macOS、Python 3 和 Codex。无窗口模式使用 Chrome for Testing 或 Microsoft Edge，安装包已包含扩展。普通版 Chrome 支持连接已授权的日常浏览器标签页。[Chrome for Testing 下载](https://googlechromelabs.github.io/chrome-for-testing/)
 
 1. 在访达中解压下载的 ZIP，把整个文件夹放在长期保留的位置，在这个目录打开终端。
 2. 按浏览器运行对应命令。
@@ -55,10 +69,10 @@ Mouse Use 用「订单列表」这个区域名区分两个同名按钮。从打�
    | Chrome | `python3 install.py` | `chrome://extensions` |
    | Edge | `python3 install.py --browser edge` | `edge://extensions` |
 
-3. 打开表中对应的扩展管理页，开启「开发者模式」，点「加载已解压的扩展程序」，选择刚解压目录里的 `extension` 文件夹。
-4. 打开准备操作的网站，在扩展菜单选择 **Mouse Use → 允许此网站**。回到 Codex，在新对话中用 `$mouse-use` 加上你的指令。使用 Edge 时，在指令中写明「用 Edge」。
+3. 用无窗口模式时，安装完成后在 Codex 新对话里用 `$mouse-use` 加上网址和任务即可。使用 Edge 时，在指令中写明「用 Edge」。Chrome for Testing 可以放在「应用程序」文件夹，或使用已有的 Playwright 浏览器缓存。自定义位置可用 `MOUSE_USE_HEADLESS_EXECUTABLE` 指向浏览器可执行文件。
+4. 需要连接日常浏览器时，打开扩展管理页，开启「开发者模式」，点「加载已解压的扩展程序」，选择 `extension` 文件夹。在准备操作的网站点 **Mouse Use → 允许此网站**。
 
-**试跑订单演示**时，在项目目录运行以下命令，再用浏览器打开订单工作台，给该页面授权，然后试试上面的第一条指令。延迟版更适合试等待读回。体验结束后按 Ctrl-C 关闭本地服务器。[订单工作台](http://127.0.0.1:41973/orders.html) · [延迟版](http://127.0.0.1:41973/orders.html?delayed)
+**试跑订单演示**时，在项目目录运行以下命令，再把上方含本地网址的指令发给 Codex。要测试异步加载，在网址末尾加 `?delayed`。体验结束后按 Ctrl-C 关闭本地服务器。[订单工作台](http://127.0.0.1:41973/orders.html) · [延迟版](http://127.0.0.1:41973/orders.html?delayed)
 
 ```sh
 python3 -m http.server 41973 --bind 127.0.0.1 --directory tests/fixtures

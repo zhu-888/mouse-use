@@ -36,14 +36,18 @@ def build_parser(*, pinned=False):
         parser = _RequestParser(prog="mouse-use")
     else:
         parser = argparse.ArgumentParser(description=__doc__)
-        parser.add_argument("--browser", choices=transport.BROWSERS, default="chrome")
+        parser.add_argument("--browser", choices=transport.BROWSERS)
         parser.add_argument("--session", help="connection ID from sessions (needed with multiple profiles)")
         parser.add_argument("--runtime-dir", help="private socket directory; defaults to MOUSE_USE_RUNTIME_DIR")
     commands = parser.add_subparsers(dest="op", required=True)
     if not pinned:
         commands.add_parser("sessions", help="list connected native browser sessions")
         commands.add_parser("stream", help="pin one session; one JSON argument array per input line")
+        hidden = commands.add_parser("headless", help="start a windowless, disposable browser with its own stream")
+        hidden.add_argument("--url", required=True, help="page to open; grants this exact origin in this session")
     commands.add_parser("tabs", help="list tabs on sites you have granted")
+    opening = commands.add_parser("open", help="open an authorized URL in a new inactive tab")
+    opening.add_argument("--url", required=True)
     for op in ("snapshot", "click", "focus", "read", "fill", "select"):
         cmd = commands.add_parser(op)
         cmd.add_argument("--tab", type=int, required=True)
@@ -71,7 +75,10 @@ def build_parser(*, pinned=False):
 
 
 def parse_args():
-    return build_parser().parse_args()
+    args = build_parser().parse_args()
+    if args.op != "headless" and args.browser is None:
+        args.browser = "chrome"
+    return args
 
 
 def make_command(args):
@@ -85,7 +92,7 @@ def make_command(args):
             raise ValueError("--origin must match the HTTP(S) origin returned by tabs")
         if args.tab < 0:
             raise ValueError("--tab must be a non-negative tab ID")
-    if args.op not in ("tabs", "snapshot") and args.name is None and args.role is None:
+    if args.op not in ("tabs", "snapshot", "open") and args.name is None and args.role is None:
         raise ValueError("specify --role or --name for this operation")
     if args.op == "click":
         wait_fields = {"wait_role": "role", "wait_name": "name", "wait_scope": "scope", "wait_scope_role": "scopeRole",
@@ -191,9 +198,9 @@ def _write_reply(reply):
     sys.stdout.buffer.flush()
 
 
-def serve_stream(client):
+def serve_stream(client, **metadata):
     with _stream_input() as source:
-        _write_reply({"ready": True, "session": client.session})
+        _write_reply({"ready": True, "session": client.session, **metadata})
         for raw in source:
             try:
                 result = client.call(json.loads(raw))
@@ -215,7 +222,16 @@ def run(args):
 def main():
     args = parse_args()
     try:
-        if args.op == "stream":
+        if args.op == "headless":
+            if args.session or args.runtime_dir:
+                raise ValueError("headless uses a dedicated session and runtime directory")
+            if __package__:
+                from .headless import windowless_session
+            else:
+                from headless import windowless_session
+            with windowless_session(args.browser, args.url, Client) as (client, target):
+                serve_stream(client, mode="headless", target=target)
+        elif args.op == "stream":
             serve_stream(Client(args.browser, args.session, args.runtime_dir))
         else:
             print(json.dumps(run(args), ensure_ascii=False))

@@ -372,12 +372,24 @@ function click(element, role) {
     chooseOption(select, element);
     return;
   }
-  const link = composedClosest(element, "a[href]");
-  const submit = element.form && ["submit", "image"].includes(element.type);
+  // A click on a label forwards to its control. Clicking a child of a submit
+  // button also runs the button's native activation behavior.
+  const owner = composedClosest(element, "label,button,input");
+  const control = owner?.localName === "label" ? owner.control : owner;
+  if (control?.localName === "input" && ["file", "color"].includes(control.type))
+    fail("NATIVE_PICKER", "This control opens a browser or system picker");
+  const link = composedClosest(element, "a[href],area[href]");
+  const submit = control?.form && ["submit", "image"].includes(control.type);
   if (link || submit) {
-    const target = (link?.getAttribute("target") ?? element.getAttribute("formtarget") ??
-      element.form?.getAttribute("target") ?? element.ownerDocument.querySelector("base[target]")?.target ?? "").toLowerCase();
-    if (target && !["_self", "_parent", "_top"].includes(target)) fail("NEW_TAB", "This control targets another browsing context");
+    const baseTarget = element.ownerDocument.querySelector("base[target]")?.target;
+    const targets = [];
+    if (link) targets.push(link.getAttribute("target"));
+    if (submit) targets.push(control.getAttribute("formtarget") ?? control.form.getAttribute("target"));
+    for (const value of targets) {
+      // Chromium falls back to the base target for an explicitly empty target.
+      const target = (value || baseTarget || "").toLowerCase();
+      if (target && !["_self", "_parent", "_top"].includes(target)) fail("NEW_TAB", "This control targets another browsing context");
+    }
   }
   element.click();
 }

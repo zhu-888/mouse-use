@@ -1,6 +1,9 @@
 import {allowed, hostPattern, siteKey, siteOrigin} from './popup-site.js';
+import {openBackgroundTab} from './background-tab.js';
 
 const operations = new Set(['snapshot', 'click', 'clickAndWait', 'focus', 'read', 'fill', 'select']);
+// Only the CLI's disposable headless profile ships this worker entry point.
+const windowless = chrome.runtime.getManifest().background.service_worker === 'windowless-worker.js';
 const waitFields = new Set(['role', 'name', 'scope', 'scopeRole', 'rowText', 'text', 'value']);
 const observed = new Map();
 const retryDelays = [350, 1200, 3500, 8000, 16000];
@@ -18,7 +21,7 @@ async function listTabs() {
   return tabs.flatMap(tab => {
     const origin = siteOrigin(tab.url);
     if (!permitted.has(origin) || tab.incognito) return [];
-    return [{tab: tab.id, origin, title: tab.title || ''}];
+    return [{tab: tab.id, origin, title: tab.title || '', active: tab.active}];
   });
 }
 
@@ -110,12 +113,16 @@ function inDocument(command, deadline, freshCredential) {
 
 async function operate(command, deadline, port) {
   const {tab: tabId, origin, op} = command;
+  if (!await allowed(origin)) throw new Error('请先在该网站的扩展图标中授权。');
+  // Check at dispatch even if the previous snapshot was taken in a background tab.
+  // A selected tab in an unfocused browser window is still the user's visible page.
   const tab = await chrome.tabs.get(tabId);
   if (tab.incognito || siteOrigin(tab.url) !== origin || (tab.pendingUrl && tab.pendingUrl !== tab.url))
     throw new Error('目标标签页已改变，或此网站未获授权。请重新列出标签页。');
   if (tab.discarded || tab.frozen)
     throw new Error('此标签页已被浏览器休眠。请恢复页面后重试。');
-  if (!await allowed(origin)) throw new Error('请先在该网站的扩展图标中授权。');
+  if (!windowless && tab.active !== false && !['snapshot', 'read', 'probe'].includes(op))
+    throw new Error('FOREGROUND_TAB: 此标签页已在窗口中选中，本次未操作。请使用未选中的目标标签页。');
 
   // Adapted from the isolated top-frame and document pinning used by
   // the local capability pdd-ext-catalog-rawdata (background.mjs).
@@ -209,6 +216,9 @@ async function waitForObservation(probe, deadline, port) {
 async function dispatch(port, message) {
   const {command} = message;
   if (command?.op === 'tabs') return listTabs();
+  if (command?.op === 'open') return openBackgroundTab(command.url, () => {
+    if (port !== nativePort || Date.now() >= message.deadline) throw new Error('指令已过期或连接已断开。');
+  });
   if (!command || !operations.has(command.op) || !Number.isInteger(command.tab) ||
       typeof command.origin !== 'string' || siteOrigin(command.origin) !== command.origin)
     throw new Error('无效指令。请指定操作、标签页和网站来源。');

@@ -2,6 +2,14 @@
 
 从项目根目录执行本文中的命令。[返回安装与演示](../README.md)
 
+## 桌面焦点与两种连接方式
+
+用 `python3 native/mouse_use.py headless --url 'https://example.org/'` 启动一次独立的无窗口会话。自动选择已安装的 Chrome for Testing，其次是 Edge。可在子命令前加 `--browser edge` 来指定 Edge。国际化域名使用 Punycode 写法。就绪消息给出 `target.tab` 和 `target.origin`，后续命令与 stream 的格式相同。退出时发送 EOF，本次会话的扩展、本机宿主、下载和临时配置一起清理。
+
+连接日常浏览器时，`tabs` 的 `active` 表示该页是否在自己的窗口中被选中。`open --url URL` 在已有窗口为已授权来源创建未选中的工作标签。写入前扩展重新检查目标。用户已切到目标页时，命令返回 `FOREGROUND_TAB`。后台标签上的站点脚本可能在点击时动态更改链接目标并唤起新标签，要求桌面焦点隔离的任务使用 headless。
+
+运行 `python3 tests/headless-e2e.py` 可在 macOS 同时检查网页结果和桌面焦点。它在启动浏览器前订阅应用激活事件，并在测试期间采样上屏窗口。Chrome 与 Edge 使用单独的临时配置。运行 `node tests/foreground-e2e.mjs` 可复测已连接浏览器中的前台输入框、选区和窗口事件。
+
 ## 一个任务复用一个客户端
 
 在 Codex 中使用 Mouse Use 时，多步任务会启动一次客户端。脚本也可以运行 `python3 native/mouse_use.py stream`。看到带有 `ready` 和浏览器会话标识的 JSON 后，每行输入一个 JSON 参数数组，例如 `["tabs"]`。每条指令收到回执后再发下一条。管道关闭输入或在终端按 Ctrl-D 即结束，下一次任务可重新连接。浏览器同时连接多个配置时，在 `stream` 前传 `--session ID`。

@@ -1249,11 +1249,21 @@ SOFTWARE.
       chooseOption(select, element);
       return;
     }
-    const link = composedClosest(element, "a[href]");
-    const submit = element.form && ["submit", "image"].includes(element.type);
+    const owner = composedClosest(element, "label,button,input");
+    const control = owner?.localName === "label" ? owner.control : owner;
+    if (control?.localName === "input" && ["file", "color"].includes(control.type))
+      fail("NATIVE_PICKER", "This control opens a browser or system picker");
+    const link = composedClosest(element, "a[href],area[href]");
+    const submit = control?.form && ["submit", "image"].includes(control.type);
     if (link || submit) {
-      const target = (link?.getAttribute("target") ?? element.getAttribute("formtarget") ?? element.form?.getAttribute("target") ?? element.ownerDocument.querySelector("base[target]")?.target ?? "").toLowerCase();
-      if (target && !["_self", "_parent", "_top"].includes(target)) fail("NEW_TAB", "This control targets another browsing context");
+      const baseTarget = element.ownerDocument.querySelector("base[target]")?.target;
+      const targets = [];
+      if (link) targets.push(link.getAttribute("target"));
+      if (submit) targets.push(control.getAttribute("formtarget") ?? control.form.getAttribute("target"));
+      for (const value of targets) {
+        const target = (value || baseTarget || "").toLowerCase();
+        if (target && !["_self", "_parent", "_top"].includes(target)) fail("NEW_TAB", "This control targets another browsing context");
+      }
     }
     element.click();
   }

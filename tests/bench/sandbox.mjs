@@ -14,7 +14,7 @@ const project = fileURLToPath(new URL('../../', import.meta.url));
 
 // The only site grant is a new loopback origin. Both the host registration
 // and the CLI socket live under this disposable profile's temporary directory.
-export async function withSandbox(run) {
+export async function withSandbox(run, {blockPopups = false} = {}) {
   const browser = process.env.MOUSE_USE_TEST_BROWSER || 'chrome';
   assert.ok(['chrome', 'edge'].includes(browser));
   const executablePath = await testExecutable(browser);
@@ -54,7 +54,8 @@ export async function withSandbox(run) {
     const ext = path.join(project, 'extension');
     context = await chromium.launchPersistentContext(profile, {executablePath, headless: true,
       viewport:{width:1280,height:900}, deviceScaleFactor:1,
-      ignoreDefaultArgs:['--disable-extensions'], args:['--enable-unsafe-extension-debugging',
+      ignoreDefaultArgs:['--disable-extensions', ...(blockPopups ? ['--disable-popup-blocking'] : [])],
+      args:['--enable-unsafe-extension-debugging',
         '--disable-extensions-except=' + ext, '--load-extension=' + ext]});
     const worker = context.serviceWorkers()[0] || await context.waitForEvent('serviceworker');
     const browserSession = await context.browser().newBrowserCDPSession();
