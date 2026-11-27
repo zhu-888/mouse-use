@@ -1,0 +1,271 @@
+{
+  "method": "Visual model in this chat reading browser PNGs and returning CSS coordinates through a Playwright mouse in an isolated Chrome. This is a model-and-pixel path, not OpenAI Computer Use API or OS desktop automation.",
+  "timing": "From first screenshot request until submission of all eight names read by the visual agent from the result PNG. Includes model and tool round trips. BrowserMs includes only two PNG acquisitions and the coordinate click. Excludes fixture setup, oracle and file writes from browserMs.",
+  "browser": "Chrome/156.0.8078.4",
+  "samples": [
+    {
+      "round": 1,
+      "case": "ascending",
+      "ms": 12866.593792,
+      "browserMs": 141.62454100000105,
+      "ok": true,
+      "coords": [
+        130,
+        108
+      ],
+      "observed": [
+        "Pearl",
+        "Robin",
+        "Delta",
+        "Cedar",
+        "Atlas",
+        "Tiger",
+        "Maple",
+        "Birch"
+      ],
+      "clicks": [
+        "ascending"
+      ],
+      "rows": [
+        "Pearl",
+        "Robin",
+        "Delta",
+        "Cedar",
+        "Atlas",
+        "Tiger",
+        "Maple",
+        "Birch"
+      ],
+      "expected": [
+        "Pearl",
+        "Robin",
+        "Delta",
+        "Cedar",
+        "Atlas",
+        "Tiger",
+        "Maple",
+        "Birch"
+      ]
+    },
+    {
+      "round": 2,
+      "case": "descending",
+      "ms": 7057.017291000002,
+      "browserMs": 81.17404100000203,
+      "ok": true,
+      "coords": [
+        356,
+        115
+      ],
+      "observed": [
+        "Birch",
+        "Maple",
+        "Tiger",
+        "Cedar",
+        "Atlas",
+        "Delta",
+        "Robin",
+        "Pearl"
+      ],
+      "clicks": [
+        "descending"
+      ],
+      "rows": [
+        "Birch",
+        "Maple",
+        "Tiger",
+        "Cedar",
+        "Atlas",
+        "Delta",
+        "Robin",
+        "Pearl"
+      ],
+      "expected": [
+        "Birch",
+        "Maple",
+        "Tiger",
+        "Cedar",
+        "Atlas",
+        "Delta",
+        "Robin",
+        "Pearl"
+      ]
+    },
+    {
+      "round": 3,
+      "case": "departure",
+      "ms": 5449.215292000001,
+      "browserMs": 81.8126680000023,
+      "ok": true,
+      "coords": [
+        591,
+        119
+      ],
+      "observed": [
+        "Maple",
+        "Birch",
+        "Tiger",
+        "Atlas",
+        "Delta",
+        "Cedar",
+        "Robin",
+        "Pearl"
+      ],
+      "clicks": [
+        "departure"
+      ],
+      "rows": [
+        "Maple",
+        "Birch",
+        "Tiger",
+        "Atlas",
+        "Delta",
+        "Cedar",
+        "Robin",
+        "Pearl"
+      ],
+      "expected": [
+        "Maple",
+        "Birch",
+        "Tiger",
+        "Atlas",
+        "Delta",
+        "Cedar",
+        "Robin",
+        "Pearl"
+      ]
+    },
+    {
+      "round": 4,
+      "case": "ascending",
+      "ms": 5790.884957999999,
+      "browserMs": 87.41179100000227,
+      "ok": true,
+      "coords": [
+        389,
+        127
+      ],
+      "observed": [
+        "Pearl",
+        "Robin",
+        "Delta",
+        "Atlas",
+        "Cedar",
+        "Tiger",
+        "Maple",
+        "Birch"
+      ],
+      "clicks": [
+        "ascending"
+      ],
+      "rows": [
+        "Pearl",
+        "Robin",
+        "Delta",
+        "Atlas",
+        "Cedar",
+        "Tiger",
+        "Maple",
+        "Birch"
+      ],
+      "expected": [
+        "Pearl",
+        "Robin",
+        "Delta",
+        "Atlas",
+        "Cedar",
+        "Tiger",
+        "Maple",
+        "Birch"
+      ]
+    },
+    {
+      "round": 5,
+      "case": "descending",
+      "ms": 5725.869125000005,
+      "browserMs": 123.35041700000147,
+      "ok": true,
+      "coords": [
+        124,
+        84
+      ],
+      "observed": [
+        "Birch",
+        "Maple",
+        "Tiger",
+        "Atlas",
+        "Cedar",
+        "Delta",
+        "Robin",
+        "Pearl"
+      ],
+      "clicks": [
+        "descending"
+      ],
+      "rows": [
+        "Birch",
+        "Maple",
+        "Tiger",
+        "Atlas",
+        "Cedar",
+        "Delta",
+        "Robin",
+        "Pearl"
+      ],
+      "expected": [
+        "Birch",
+        "Maple",
+        "Tiger",
+        "Atlas",
+        "Cedar",
+        "Delta",
+        "Robin",
+        "Pearl"
+      ]
+    },
+    {
+      "round": 6,
+      "case": "departure",
+      "ms": 5978.259582999999,
+      "browserMs": 69.95604200000525,
+      "ok": true,
+      "coords": [
+        136,
+        94
+      ],
+      "observed": [
+        "Birch",
+        "Maple",
+        "Tiger",
+        "Atlas",
+        "Delta",
+        "Cedar",
+        "Robin",
+        "Pearl"
+      ],
+      "clicks": [
+        "departure"
+      ],
+      "rows": [
+        "Birch",
+        "Maple",
+        "Tiger",
+        "Atlas",
+        "Delta",
+        "Cedar",
+        "Robin",
+        "Pearl"
+      ],
+      "expected": [
+        "Birch",
+        "Maple",
+        "Tiger",
+        "Atlas",
+        "Delta",
+        "Cedar",
+        "Robin",
+        "Pearl"
+      ]
+    }
+  ]
+}

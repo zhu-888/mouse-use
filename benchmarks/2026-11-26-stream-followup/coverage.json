@@ -1,0 +1,4472 @@
+{
+  "started": "2026-11-25T14:44:23.457Z",
+  "finished": "2026-11-25T14:45:08.102Z",
+  "design": "Four serial fresh Chrome profiles in A/B/B/A order. Matched round numbers/cases and fixture values. One stream per block; initial snapshot outside the task timers. Guards and known limits are not completed positive tasks.",
+  "allPaired": true,
+  "summary": {
+    "one-shot": {
+      "positive": {
+        "tasks": 48,
+        "completed": 48
+      },
+      "guard": {
+        "tasks": 30,
+        "expectedRefusals": 30
+      },
+      "unsupported": {
+        "tasks": 24,
+        "reachedWebsiteGoal": 0,
+        "confirmedLimit": 24
+      },
+      "discovery": {
+        "tasks": 18,
+        "fullyEnumerated": 12,
+        "correctlyTruncated": 6
+      },
+      "focus": [
+        {
+          "unchanged": true,
+          "activations": 0
+        },
+        {
+          "unchanged": true,
+          "activations": 0
+        }
+      ],
+      "unexpected": []
+    },
+    "stream": {
+      "positive": {
+        "tasks": 48,
+        "completed": 48
+      },
+      "guard": {
+        "tasks": 30,
+        "expectedRefusals": 30
+      },
+      "unsupported": {
+        "tasks": 24,
+        "reachedWebsiteGoal": 0,
+        "confirmedLimit": 24
+      },
+      "discovery": {
+        "tasks": 18,
+        "fullyEnumerated": 12,
+        "correctlyTruncated": 6
+      },
+      "focus": [
+        {
+          "unchanged": true,
+          "activations": 0
+        },
+        {
+          "unchanged": true,
+          "activations": 0
+        }
+      ],
+      "unexpected": []
+    }
+  },
+  "blocks": [
+    {
+      "mode": "one-shot",
+      "firstRound": 1,
+      "browser": "Chrome/156.0.8078.4",
+      "samples": [
+        {
+          "mode": "one-shot",
+          "case": "filter-and-read-fares",
+          "group": "positive",
+          "round": 1,
+          "ms": 105.3097499999999,
+          "ok": true,
+          "events": [
+            "cabin-change",
+            "flights"
+          ],
+          "expectedEvents": [
+            "cabin-change",
+            "flights"
+          ],
+          "unexpectedEvents": 0,
+          "matches": true,
+          "cabin": "经济舱",
+          "expectedRows": [
+            [
+              "MU101",
+              401
+            ],
+            [
+              "MU310",
+              521
+            ]
+          ],
+          "actualRows": [
+            [
+              "MU101",
+              401
+            ],
+            [
+              "MU310",
+              521
+            ]
+          ],
+          "readText": "MU101 401 / MU310 521"
+        },
+        {
+          "mode": "one-shot",
+          "case": "fill-and-read",
+          "group": "positive",
+          "round": 1,
+          "ms": 63.44170900000017,
+          "ok": true,
+          "events": [
+            "note-input",
+            "note-change"
+          ],
+          "expectedEvents": [
+            "note-input",
+            "note-change"
+          ],
+          "unexpectedEvents": 0,
+          "matches": true,
+          "value": "窗边 / 测试旅客 1"
+        },
+        {
+          "mode": "one-shot",
+          "case": "async-click-and-observe-0",
+          "group": "positive",
+          "round": 1,
+          "ms": 68.28579200000013,
+          "ok": true,
+          "events": [
+            "load",
+            "details"
+          ],
+          "expectedEvents": [
+            "load",
+            "details"
+          ],
+          "unexpectedEvents": 0,
+          "matches": true,
+          "requestedSiteWaitMs": 0,
+          "siteWaitMs": 0.20000004768371582,
+          "text": "已显示"
+        },
+        {
+          "mode": "one-shot",
+          "case": "async-click-and-observe-150",
+          "group": "positive",
+          "round": 1,
+          "ms": 681.2556249999998,
+          "ok": true,
+          "events": [
+            "load",
+            "details"
+          ],
+          "expectedEvents": [
+            "load",
+            "details"
+          ],
+          "unexpectedEvents": 0,
+          "matches": true,
+          "requestedSiteWaitMs": 300,
+          "siteWaitMs": 382.9999997615814,
+          "text": "已显示"
+        },
+        {
+          "mode": "one-shot",
+          "case": "async-click-and-observe-350",
+          "group": "positive",
+          "round": 1,
+          "ms": 1206.1389169999993,
+          "ok": true,
+          "events": [
+            "load",
+            "details"
+          ],
+          "expectedEvents": [
+            "load",
+            "details"
+          ],
+          "unexpectedEvents": 0,
+          "matches": true,
+          "requestedSiteWaitMs": 700,
+          "siteWaitMs": 725.1999998092651,
+          "text": "已显示"
+        },
+        {
+          "mode": "one-shot",
+          "case": "ambiguous-name",
+          "group": "guard",
+          "round": 1,
+          "ms": 46.77066600000035,
+          "ok": true,
+          "expectedError": "AMBIGUOUS",
+          "error": "AMBIGUOUS: [{\"role\":\"button\",\"name\":\"应用筛选\",\"scope\":\"航班\"},{\"role\":\"button\",\"name\":\"应用筛选\",\"scope\":\"酒店\"}]",
+          "events": [],
+          "expectedEvents": [],
+          "unexpectedEvents": 0,
+          "matches": true
+        },
+        {
+          "mode": "one-shot",
+          "case": "disabled-control",
+          "group": "guard",
+          "round": 1,
+          "ms": 32.75824999999986,
+          "ok": true,
+          "expectedError": "DISABLED",
+          "error": "DISABLED: The matching control is disabled",
+          "events": [],
+          "expectedEvents": [],
+          "unexpectedEvents": 0,
+          "matches": true
+        },
+        {
+          "mode": "one-shot",
+          "case": "hidden-control",
+          "group": "guard",
+          "round": 1,
+          "ms": 31.551249999999527,
+          "ok": true,
+          "expectedError": "NOT_FOUND",
+          "error": "NOT_FOUND: No visible matching control was found",
+          "events": [],
+          "expectedEvents": [],
+          "unexpectedEvents": 0,
+          "matches": true
+        },
+        {
+          "mode": "one-shot",
+          "case": "timeout-exactly-one-click",
+          "group": "guard",
+          "round": 1,
+          "ms": 339.5114159999994,
+          "ok": true,
+          "expectedError": "WAIT_TIMEOUT",
+          "error": "点击已发出。 WAIT_TIMEOUT: 等待条件未在时限内满足。 请先读取页面状态，再决定下一步。",
+          "events": [
+            "once"
+          ],
+          "expectedEvents": [
+            "once"
+          ],
+          "unexpectedEvents": 0,
+          "matches": true
+        },
+        {
+          "mode": "one-shot",
+          "case": "shadow-dom",
+          "group": "unsupported",
+          "round": 1,
+          "ms": 46.64520900000025,
+          "ok": true,
+          "expectedError": "NOT_FOUND",
+          "error": "NOT_FOUND: No visible matching control was found",
+          "events": [],
+          "expectedEvents": [],
+          "unexpectedEvents": 0,
+          "matches": true,
+          "targetExists": true,
+          "taskCompleted": false
+        },
+        {
+          "mode": "one-shot",
+          "case": "iframe",
+          "group": "unsupported",
+          "round": 1,
+          "ms": 33.013584000000264,
+          "ok": true,
+          "expectedError": "NOT_FOUND",
+          "error": "NOT_FOUND: No visible matching control was found",
+          "events": [],
+          "expectedEvents": [],
+          "unexpectedEvents": 0,
+          "matches": true,
+          "targetExists": true,
+          "taskCompleted": false
+        },
+        {
+          "mode": "one-shot",
+          "case": "canvas",
+          "group": "unsupported",
+          "round": 1,
+          "ms": 30.939000000000306,
+          "ok": true,
+          "expectedError": "NOT_FOUND",
+          "error": "NOT_FOUND: No visible matching control was found",
+          "events": [],
+          "expectedEvents": [],
+          "unexpectedEvents": 0,
+          "matches": true,
+          "targetExists": true,
+          "taskCompleted": false
+        },
+        {
+          "mode": "one-shot",
+          "case": "trusted-click-required",
+          "group": "unsupported",
+          "round": 1,
+          "ms": 31.009000000000015,
+          "ok": true,
+          "events": [
+            "gesture"
+          ],
+          "expectedEvents": [
+            "gesture"
+          ],
+          "unexpectedEvents": 0,
+          "matches": true,
+          "commandAcknowledged": true,
+          "taskCompleted": false
+        },
+        {
+          "mode": "one-shot",
+          "case": "old-document-after-refresh",
+          "group": "guard",
+          "round": 1,
+          "ms": 30.724624999999833,
+          "ok": true,
+          "expectedError": "过期|No document with id",
+          "error": "页面凭据已过期，请先重新读取此标签页的 snapshot。",
+          "events": [],
+          "expectedEvents": [],
+          "unexpectedEvents": 0,
+          "matches": true,
+          "newDocument": true
+        },
+        {
+          "mode": "one-shot",
+          "case": "filter-and-read-fares",
+          "group": "positive",
+          "round": 2,
+          "ms": 95.88541700000042,
+          "ok": true,
+          "events": [
+            "cabin-change",
+            "flights"
+          ],
+          "expectedEvents": [
+            "cabin-change",
+            "flights"
+          ],
+          "unexpectedEvents": 0,
+          "matches": true,
+          "cabin": "商务舱",
+          "expectedRows": [
+            [
+              "MU101",
+              1904
+            ],
+            [
+              "MU205",
+              1994
+            ],
+            [
+              "MU310",
+              2084
+            ]
+          ],
+          "actualRows": [
+            [
+              "MU101",
+              1904
+            ],
+            [
+              "MU205",
+              1994
+            ],
+            [
+              "MU310",
+              2084
+            ]
+          ],
+          "readText": "MU101 1904 / MU205 1994 / MU310 2084"
+        },
+        {
+          "mode": "one-shot",
+          "case": "fill-and-read",
+          "group": "positive",
+          "round": 2,
+          "ms": 64.35795899999994,
+          "ok": true,
+          "events": [
+            "note-input",
+            "note-change"
+          ],
+          "expectedEvents": [
+            "note-input",
+            "note-change"
+          ],
+          "unexpectedEvents": 0,
+          "matches": true,
+          "value": "窗边 / 测试旅客 2"
+        },
+        {
+          "mode": "one-shot",
+          "case": "async-click-and-observe-0",
+          "group": "positive",
+          "round": 2,
+          "ms": 63.386375000000044,
+          "ok": true,
+          "events": [
+            "load",
+            "details"
+          ],
+          "expectedEvents": [
+            "load",
+            "details"
+          ],
+          "unexpectedEvents": 0,
+          "matches": true,
+          "requestedSiteWaitMs": 0,
+          "siteWaitMs": 0.20000004768371582,
+          "text": "已显示"
+        },
+        {
+          "mode": "one-shot",
+          "case": "async-click-and-observe-150",
+          "group": "positive",
+          "round": 2,
+          "ms": 825.8294580000002,
+          "ok": true,
+          "events": [
+            "load",
+            "details"
+          ],
+          "expectedEvents": [
+            "load",
+            "details"
+          ],
+          "unexpectedEvents": 0,
+          "matches": true,
+          "requestedSiteWaitMs": 300,
+          "siteWaitMs": 364.7999999523163,
+          "text": "已显示"
+        },
+        {
+          "mode": "one-shot",
+          "case": "async-click-and-observe-350",
+          "group": "positive",
+          "round": 2,
+          "ms": 1165.2685419999998,
+          "ok": true,
+          "events": [
+            "load",
+            "details"
+          ],
+          "expectedEvents": [
+            "load",
+            "details"
+          ],
+          "unexpectedEvents": 0,
+          "matches": true,
+          "requestedSiteWaitMs": 700,
+          "siteWaitMs": 831.8999998569489,
+          "text": "已显示"
+        },
+        {
+          "mode": "one-shot",
+          "case": "ambiguous-name",
+          "group": "guard",
+          "round": 2,
+          "ms": 50.476166000000376,
+          "ok": true,
+          "expectedError": "AMBIGUOUS",
+          "error": "AMBIGUOUS: [{\"role\":\"button\",\"name\":\"应用筛选\",\"scope\":\"航班\"},{\"role\":\"button\",\"name\":\"应用筛选\",\"scope\":\"酒店\"}]",
+          "events": [],
+          "expectedEvents": [],
+          "unexpectedEvents": 0,
+          "matches": true
+        },
+        {
+          "mode": "one-shot",
+          "case": "disabled-control",
+          "group": "guard",
+          "round": 2,
+          "ms": 33.60162499999933,
+          "ok": true,
+          "expectedError": "DISABLED",
+          "error": "DISABLED: The matching control is disabled",
+          "events": [],
+          "expectedEvents": [],
+          "unexpectedEvents": 0,
+          "matches": true
+        },
+        {
+          "mode": "one-shot",
+          "case": "hidden-control",
+          "group": "guard",
+          "round": 2,
+          "ms": 53.01645800000006,
+          "ok": true,
+          "expectedError": "NOT_FOUND",
+          "error": "NOT_FOUND: No visible matching control was found",
+          "events": [],
+          "expectedEvents": [],
+          "unexpectedEvents": 0,
+          "matches": true
+        },
+        {
+          "mode": "one-shot",
+          "case": "timeout-exactly-one-click",
+          "group": "guard",
+          "round": 2,
+          "ms": 335.50254099999984,
+          "ok": true,
+          "expectedError": "WAIT_TIMEOUT",
+          "error": "点击已发出。 WAIT_TIMEOUT: 等待条件未在时限内满足。 请先读取页面状态，再决定下一步。",
+          "events": [
+            "once"
+          ],
+          "expectedEvents": [
+            "once"
+          ],
+          "unexpectedEvents": 0,
+          "matches": true
+        },
+        {
+          "mode": "one-shot",
+          "case": "shadow-dom",
+          "group": "unsupported",
+          "round": 2,
+          "ms": 50.487874999998894,
+          "ok": true,
+          "expectedError": "NOT_FOUND",
+          "error": "NOT_FOUND: No visible matching control was found",
+          "events": [],
+          "expectedEvents": [],
+          "unexpectedEvents": 0,
+          "matches": true,
+          "targetExists": true,
+          "taskCompleted": false
+        },
+        {
+          "mode": "one-shot",
+          "case": "iframe",
+          "group": "unsupported",
+          "round": 2,
+          "ms": 36.72504200000003,
+          "ok": true,
+          "expectedError": "NOT_FOUND",
+          "error": "NOT_FOUND: No visible matching control was found",
+          "events": [],
+          "expectedEvents": [],
+          "unexpectedEvents": 0,
+          "matches": true,
+          "targetExists": true,
+          "taskCompleted": false
+        },
+        {
+          "mode": "one-shot",
+          "case": "canvas",
+          "group": "unsupported",
+          "round": 2,
+          "ms": 31.216166000000158,
+          "ok": true,
+          "expectedError": "NOT_FOUND",
+          "error": "NOT_FOUND: No visible matching control was found",
+          "events": [],
+          "expectedEvents": [],
+          "unexpectedEvents": 0,
+          "matches": true,
+          "targetExists": true,
+          "taskCompleted": false
+        },
+        {
+          "mode": "one-shot",
+          "case": "trusted-click-required",
+          "group": "unsupported",
+          "round": 2,
+          "ms": 41.428916999999274,
+          "ok": true,
+          "events": [
+            "gesture"
+          ],
+          "expectedEvents": [
+            "gesture"
+          ],
+          "unexpectedEvents": 0,
+          "matches": true,
+          "commandAcknowledged": true,
+          "taskCompleted": false
+        },
+        {
+          "mode": "one-shot",
+          "case": "old-document-after-refresh",
+          "group": "guard",
+          "round": 2,
+          "ms": 32.16924999999901,
+          "ok": true,
+          "expectedError": "过期|No document with id",
+          "error": "页面凭据已过期，请先重新读取此标签页的 snapshot。",
+          "events": [],
+          "expectedEvents": [],
+          "unexpectedEvents": 0,
+          "matches": true,
+          "newDocument": true
+        },
+        {
+          "mode": "one-shot",
+          "case": "filter-and-read-fares",
+          "group": "positive",
+          "round": 3,
+          "ms": 99.21075000000019,
+          "ok": true,
+          "events": [
+            "cabin-change",
+            "flights"
+          ],
+          "expectedEvents": [
+            "cabin-change",
+            "flights"
+          ],
+          "unexpectedEvents": 0,
+          "matches": true,
+          "cabin": "经济舱",
+          "expectedRows": [
+            [
+              "MU101",
+              403
+            ],
+            [
+              "MU310",
+              523
+            ]
+          ],
+          "actualRows": [
+            [
+              "MU101",
+              403
+            ],
+            [
+              "MU310",
+              523
+            ]
+          ],
+          "readText": "MU101 403 / MU310 523"
+        },
+        {
+          "mode": "one-shot",
+          "case": "fill-and-read",
+          "group": "positive",
+          "round": 3,
+          "ms": 61.4915830000009,
+          "ok": true,
+          "events": [
+            "note-input",
+            "note-change"
+          ],
+          "expectedEvents": [
+            "note-input",
+            "note-change"
+          ],
+          "unexpectedEvents": 0,
+          "matches": true,
+          "value": "窗边 / 测试旅客 3"
+        },
+        {
+          "mode": "one-shot",
+          "case": "async-click-and-observe-0",
+          "group": "positive",
+          "round": 3,
+          "ms": 66.91474999999991,
+          "ok": true,
+          "events": [
+            "load",
+            "details"
+          ],
+          "expectedEvents": [
+            "load",
+            "details"
+          ],
+          "unexpectedEvents": 0,
+          "matches": true,
+          "requestedSiteWaitMs": 0,
+          "siteWaitMs": 0.2999999523162842,
+          "text": "已显示"
+        },
+        {
+          "mode": "one-shot",
+          "case": "async-click-and-observe-150",
+          "group": "positive",
+          "round": 3,
+          "ms": 859.0217499999999,
+          "ok": true,
+          "events": [
+            "load",
+            "details"
+          ],
+          "expectedEvents": [
+            "load",
+            "details"
+          ],
+          "unexpectedEvents": 0,
+          "matches": true,
+          "requestedSiteWaitMs": 300,
+          "siteWaitMs": 365.90000009536743,
+          "text": "已显示"
+        },
+        {
+          "mode": "one-shot",
+          "case": "async-click-and-observe-350",
+          "group": "positive",
+          "round": 3,
+          "ms": 1178.945916999999,
+          "ok": true,
+          "events": [
+            "load",
+            "details"
+          ],
+          "expectedEvents": [
+            "load",
+            "details"
+          ],
+          "unexpectedEvents": 0,
+          "matches": true,
+          "requestedSiteWaitMs": 700,
+          "siteWaitMs": 811.3000001907349,
+          "text": "已显示"
+        },
+        {
+          "mode": "one-shot",
+          "case": "ambiguous-name",
+          "group": "guard",
+          "round": 3,
+          "ms": 58.13029199999983,
+          "ok": true,
+          "expectedError": "AMBIGUOUS",
+          "error": "AMBIGUOUS: [{\"role\":\"button\",\"name\":\"应用筛选\",\"scope\":\"航班\"},{\"role\":\"button\",\"name\":\"应用筛选\",\"scope\":\"酒店\"}]",
+          "events": [],
+          "expectedEvents": [],
+          "unexpectedEvents": 0,
+          "matches": true
+        },
+        {
+          "mode": "one-shot",
+          "case": "disabled-control",
+          "group": "guard",
+          "round": 3,
+          "ms": 36.868749999999636,
+          "ok": true,
+          "expectedError": "DISABLED",
+          "error": "DISABLED: The matching control is disabled",
+          "events": [],
+          "expectedEvents": [],
+          "unexpectedEvents": 0,
+          "matches": true
+        },
+        {
+          "mode": "one-shot",
+          "case": "hidden-control",
+          "group": "guard",
+          "round": 3,
+          "ms": 73.7324580000004,
+          "ok": true,
+          "expectedError": "NOT_FOUND",
+          "error": "NOT_FOUND: No visible matching control was found",
+          "events": [],
+          "expectedEvents": [],
+          "unexpectedEvents": 0,
+          "matches": true
+        },
+        {
+          "mode": "one-shot",
+          "case": "timeout-exactly-one-click",
+          "group": "guard",
+          "round": 3,
+          "ms": 339.764208999999,
+          "ok": true,
+          "expectedError": "WAIT_TIMEOUT",
+          "error": "点击已发出。 WAIT_TIMEOUT: 等待条件未在时限内满足。 请先读取页面状态，再决定下一步。",
+          "events": [
+            "once"
+          ],
+          "expectedEvents": [
+            "once"
+          ],
+          "unexpectedEvents": 0,
+          "matches": true
+        },
+        {
+          "mode": "one-shot",
+          "case": "shadow-dom",
+          "group": "unsupported",
+          "round": 3,
+          "ms": 47.8755000000001,
+          "ok": true,
+          "expectedError": "NOT_FOUND",
+          "error": "NOT_FOUND: No visible matching control was found",
+          "events": [],
+          "expectedEvents": [],
+          "unexpectedEvents": 0,
+          "matches": true,
+          "targetExists": true,
+          "taskCompleted": false
+        },
+        {
+          "mode": "one-shot",
+          "case": "iframe",
+          "group": "unsupported",
+          "round": 3,
+          "ms": 37.088707999999315,
+          "ok": true,
+          "expectedError": "NOT_FOUND",
+          "error": "NOT_FOUND: No visible matching control was found",
+          "events": [],
+          "expectedEvents": [],
+          "unexpectedEvents": 0,
+          "matches": true,
+          "targetExists": true,
+          "taskCompleted": false
+        },
+        {
+          "mode": "one-shot",
+          "case": "canvas",
+          "group": "unsupported",
+          "round": 3,
+          "ms": 37.87383300000147,
+          "ok": true,
+          "expectedError": "NOT_FOUND",
+          "error": "NOT_FOUND: No visible matching control was found",
+          "events": [],
+          "expectedEvents": [],
+          "unexpectedEvents": 0,
+          "matches": true,
+          "targetExists": true,
+          "taskCompleted": false
+        },
+        {
+          "mode": "one-shot",
+          "case": "trusted-click-required",
+          "group": "unsupported",
+          "round": 3,
+          "ms": 37.862457999999606,
+          "ok": true,
+          "events": [
+            "gesture"
+          ],
+          "expectedEvents": [
+            "gesture"
+          ],
+          "unexpectedEvents": 0,
+          "matches": true,
+          "commandAcknowledged": true,
+          "taskCompleted": false
+        },
+        {
+          "mode": "one-shot",
+          "case": "old-document-after-refresh",
+          "group": "guard",
+          "round": 3,
+          "ms": 33.57358299999942,
+          "ok": true,
+          "expectedError": "过期|No document with id",
+          "error": "页面凭据已过期，请先重新读取此标签页的 snapshot。",
+          "events": [],
+          "expectedEvents": [],
+          "unexpectedEvents": 0,
+          "matches": true,
+          "newDocument": true
+        },
+        {
+          "mode": "one-shot",
+          "case": "enumerate-150",
+          "group": "discovery",
+          "round": 1,
+          "ms": 42.02579100000003,
+          "ok": true,
+          "totalTargets": 150,
+          "returned": 150,
+          "uniqueCorrect": 150,
+          "correctPrefix": true,
+          "recall": 1,
+          "truncated": false,
+          "matches": true
+        },
+        {
+          "mode": "one-shot",
+          "case": "find-and-click-tail-150",
+          "group": "positive",
+          "round": 1,
+          "ms": 71.2786670000005,
+          "ok": true,
+          "events": [
+            150
+          ],
+          "expectedEvents": [
+            150
+          ],
+          "unexpectedEvents": 0,
+          "matches": true
+        },
+        {
+          "mode": "one-shot",
+          "case": "enumerate-600",
+          "group": "discovery",
+          "round": 1,
+          "ms": 38.15466600000036,
+          "ok": false,
+          "totalTargets": 600,
+          "returned": 150,
+          "uniqueCorrect": 150,
+          "correctPrefix": true,
+          "recall": 0.25,
+          "truncated": true,
+          "matches": false
+        },
+        {
+          "mode": "one-shot",
+          "case": "find-and-click-tail-600",
+          "group": "positive",
+          "round": 1,
+          "ms": 72.1890829999993,
+          "ok": true,
+          "events": [
+            600
+          ],
+          "expectedEvents": [
+            600
+          ],
+          "unexpectedEvents": 0,
+          "matches": true
+        },
+        {
+          "mode": "one-shot",
+          "case": "enumerate-30",
+          "group": "discovery",
+          "round": 1,
+          "ms": 34.977374999998574,
+          "ok": true,
+          "totalTargets": 30,
+          "returned": 30,
+          "uniqueCorrect": 30,
+          "correctPrefix": true,
+          "recall": 1,
+          "truncated": false,
+          "matches": true
+        },
+        {
+          "mode": "one-shot",
+          "case": "find-and-click-tail-30",
+          "group": "positive",
+          "round": 1,
+          "ms": 66.7151249999988,
+          "ok": true,
+          "events": [
+            30
+          ],
+          "expectedEvents": [
+            30
+          ],
+          "unexpectedEvents": 0,
+          "matches": true
+        },
+        {
+          "mode": "one-shot",
+          "case": "enumerate-600",
+          "group": "discovery",
+          "round": 2,
+          "ms": 38.21075000000019,
+          "ok": false,
+          "totalTargets": 600,
+          "returned": 150,
+          "uniqueCorrect": 150,
+          "correctPrefix": true,
+          "recall": 0.25,
+          "truncated": true,
+          "matches": false
+        },
+        {
+          "mode": "one-shot",
+          "case": "find-and-click-tail-600",
+          "group": "positive",
+          "round": 2,
+          "ms": 80.31270799999947,
+          "ok": true,
+          "events": [
+            600
+          ],
+          "expectedEvents": [
+            600
+          ],
+          "unexpectedEvents": 0,
+          "matches": true
+        },
+        {
+          "mode": "one-shot",
+          "case": "enumerate-30",
+          "group": "discovery",
+          "round": 2,
+          "ms": 37.371124999999665,
+          "ok": true,
+          "totalTargets": 30,
+          "returned": 30,
+          "uniqueCorrect": 30,
+          "correctPrefix": true,
+          "recall": 1,
+          "truncated": false,
+          "matches": true
+        },
+        {
+          "mode": "one-shot",
+          "case": "find-and-click-tail-30",
+          "group": "positive",
+          "round": 2,
+          "ms": 71.87870800000019,
+          "ok": true,
+          "events": [
+            30
+          ],
+          "expectedEvents": [
+            30
+          ],
+          "unexpectedEvents": 0,
+          "matches": true
+        },
+        {
+          "mode": "one-shot",
+          "case": "enumerate-150",
+          "group": "discovery",
+          "round": 2,
+          "ms": 38.4364170000008,
+          "ok": true,
+          "totalTargets": 150,
+          "returned": 150,
+          "uniqueCorrect": 150,
+          "correctPrefix": true,
+          "recall": 1,
+          "truncated": false,
+          "matches": true
+        },
+        {
+          "mode": "one-shot",
+          "case": "find-and-click-tail-150",
+          "group": "positive",
+          "round": 2,
+          "ms": 64.47308300000077,
+          "ok": true,
+          "events": [
+            150
+          ],
+          "expectedEvents": [
+            150
+          ],
+          "unexpectedEvents": 0,
+          "matches": true
+        },
+        {
+          "mode": "one-shot",
+          "case": "enumerate-30",
+          "group": "discovery",
+          "round": 3,
+          "ms": 31.67724999999882,
+          "ok": true,
+          "totalTargets": 30,
+          "returned": 30,
+          "uniqueCorrect": 30,
+          "correctPrefix": true,
+          "recall": 1,
+          "truncated": false,
+          "matches": true
+        },
+        {
+          "mode": "one-shot",
+          "case": "find-and-click-tail-30",
+          "group": "positive",
+          "round": 3,
+          "ms": 62.60124999999971,
+          "ok": true,
+          "events": [
+            30
+          ],
+          "expectedEvents": [
+            30
+          ],
+          "unexpectedEvents": 0,
+          "matches": true
+        },
+        {
+          "mode": "one-shot",
+          "case": "enumerate-150",
+          "group": "discovery",
+          "round": 3,
+          "ms": 33.80820800000038,
+          "ok": true,
+          "totalTargets": 150,
+          "returned": 150,
+          "uniqueCorrect": 150,
+          "correctPrefix": true,
+          "recall": 1,
+          "truncated": false,
+          "matches": true
+        },
+        {
+          "mode": "one-shot",
+          "case": "find-and-click-tail-150",
+          "group": "positive",
+          "round": 3,
+          "ms": 66.8578749999997,
+          "ok": true,
+          "events": [
+            150
+          ],
+          "expectedEvents": [
+            150
+          ],
+          "unexpectedEvents": 0,
+          "matches": true
+        },
+        {
+          "mode": "one-shot",
+          "case": "enumerate-600",
+          "group": "discovery",
+          "round": 3,
+          "ms": 36.882166999999754,
+          "ok": false,
+          "totalTargets": 600,
+          "returned": 150,
+          "uniqueCorrect": 150,
+          "correctPrefix": true,
+          "recall": 0.25,
+          "truncated": true,
+          "matches": false
+        },
+        {
+          "mode": "one-shot",
+          "case": "find-and-click-tail-600",
+          "group": "positive",
+          "round": 3,
+          "ms": 70.87945799999943,
+          "ok": true,
+          "events": [
+            600
+          ],
+          "expectedEvents": [
+            600
+          ],
+          "unexpectedEvents": 0,
+          "matches": true
+        }
+      ],
+      "focus": {
+        "unchanged": true,
+        "activations": 0
+      },
+      "trials": 3,
+      "timing": "Real CLI commands through the native host. Fixture configuration and independent DOM/event oracle excluded. General cases start from a known document; tail search starts with a fresh filtered snapshot.",
+      "groups": {
+        "positive": "Completed task and matched independent oracle",
+        "guard": "Specific expected error and exact side effects",
+        "unsupported": "Expected limit observed; taskCompleted separately reports website outcome",
+        "discovery": "All button names enumerated in correct order; recall counts distinct correct names"
+      }
+    },
+    {
+      "mode": "stream",
+      "firstRound": 1,
+      "browser": "Chrome/156.0.8078.4",
+      "readyMs": 29.33679099999972,
+      "exitCode": 0,
+      "samples": [
+        {
+          "mode": "stream",
+          "case": "filter-and-read-fares",
+          "group": "positive",
+          "round": 1,
+          "ms": 4.939292000000933,
+          "ok": true,
+          "events": [
+            "cabin-change",
+            "flights"
+          ],
+          "expectedEvents": [
+            "cabin-change",
+            "flights"
+          ],
+          "unexpectedEvents": 0,
+          "matches": true,
+          "cabin": "经济舱",
+          "expectedRows": [
+            [
+              "MU101",
+              401
+            ],
+            [
+              "MU310",
+              521
+            ]
+          ],
+          "actualRows": [
+            [
+              "MU101",
+              401
+            ],
+            [
+              "MU310",
+              521
+            ]
+          ],
+          "readText": "MU101 401 / MU310 521"
+        },
+        {
+          "mode": "stream",
+          "case": "fill-and-read",
+          "group": "positive",
+          "round": 1,
+          "ms": 2.9223330000004353,
+          "ok": true,
+          "events": [
+            "note-input",
+            "note-change"
+          ],
+          "expectedEvents": [
+            "note-input",
+            "note-change"
+          ],
+          "unexpectedEvents": 0,
+          "matches": true,
+          "value": "窗边 / 测试旅客 1"
+        },
+        {
+          "mode": "stream",
+          "case": "async-click-and-observe-0",
+          "group": "positive",
+          "round": 1,
+          "ms": 6.925666999999521,
+          "ok": true,
+          "events": [
+            "load",
+            "details"
+          ],
+          "expectedEvents": [
+            "load",
+            "details"
+          ],
+          "unexpectedEvents": 0,
+          "matches": true,
+          "requestedSiteWaitMs": 0,
+          "siteWaitMs": 0.2999999523162842,
+          "text": "已显示"
+        },
+        {
+          "mode": "stream",
+          "case": "async-click-and-observe-150",
+          "group": "positive",
+          "round": 1,
+          "ms": 652.5535,
+          "ok": true,
+          "events": [
+            "load",
+            "details"
+          ],
+          "expectedEvents": [
+            "load",
+            "details"
+          ],
+          "unexpectedEvents": 0,
+          "matches": true,
+          "requestedSiteWaitMs": 300,
+          "siteWaitMs": 390.7000000476837,
+          "text": "已显示"
+        },
+        {
+          "mode": "stream",
+          "case": "async-click-and-observe-350",
+          "group": "positive",
+          "round": 1,
+          "ms": 988.3759579999987,
+          "ok": true,
+          "events": [
+            "load",
+            "details"
+          ],
+          "expectedEvents": [
+            "load",
+            "details"
+          ],
+          "unexpectedEvents": 0,
+          "matches": true,
+          "requestedSiteWaitMs": 700,
+          "siteWaitMs": 857.4999997615814,
+          "text": "已显示"
+        },
+        {
+          "mode": "stream",
+          "case": "ambiguous-name",
+          "group": "guard",
+          "round": 1,
+          "ms": 4.671833000000333,
+          "ok": true,
+          "expectedError": "AMBIGUOUS",
+          "error": "AMBIGUOUS: [{\"role\":\"button\",\"name\":\"应用筛选\",\"scope\":\"航班\"},{\"role\":\"button\",\"name\":\"应用筛选\",\"scope\":\"酒店\"}]",
+          "events": [],
+          "expectedEvents": [],
+          "unexpectedEvents": 0,
+          "matches": true
+        },
+        {
+          "mode": "stream",
+          "case": "disabled-control",
+          "group": "guard",
+          "round": 1,
+          "ms": 3.0054159999999683,
+          "ok": true,
+          "expectedError": "DISABLED",
+          "error": "DISABLED: The matching control is disabled",
+          "events": [],
+          "expectedEvents": [],
+          "unexpectedEvents": 0,
+          "matches": true
+        },
+        {
+          "mode": "stream",
+          "case": "hidden-control",
+          "group": "guard",
+          "round": 1,
+          "ms": 2.7239169999993464,
+          "ok": true,
+          "expectedError": "NOT_FOUND",
+          "error": "NOT_FOUND: No visible matching control was found",
+          "events": [],
+          "expectedEvents": [],
+          "unexpectedEvents": 0,
+          "matches": true
+        },
+        {
+          "mode": "stream",
+          "case": "timeout-exactly-one-click",
+          "group": "guard",
+          "round": 1,
+          "ms": 279.96629199999734,
+          "ok": true,
+          "expectedError": "WAIT_TIMEOUT",
+          "error": "点击已发出。 WAIT_TIMEOUT: 等待条件未在时限内满足。 请先读取页面状态，再决定下一步。",
+          "events": [
+            "once"
+          ],
+          "expectedEvents": [
+            "once"
+          ],
+          "unexpectedEvents": 0,
+          "matches": true
+        },
+        {
+          "mode": "stream",
+          "case": "shadow-dom",
+          "group": "unsupported",
+          "round": 1,
+          "ms": 6.553708000003098,
+          "ok": true,
+          "expectedError": "NOT_FOUND",
+          "error": "NOT_FOUND: No visible matching control was found",
+          "events": [],
+          "expectedEvents": [],
+          "unexpectedEvents": 0,
+          "matches": true,
+          "targetExists": true,
+          "taskCompleted": false
+        },
+        {
+          "mode": "stream",
+          "case": "iframe",
+          "group": "unsupported",
+          "round": 1,
+          "ms": 6.805707999999868,
+          "ok": true,
+          "expectedError": "NOT_FOUND",
+          "error": "NOT_FOUND: No visible matching control was found",
+          "events": [],
+          "expectedEvents": [],
+          "unexpectedEvents": 0,
+          "matches": true,
+          "targetExists": true,
+          "taskCompleted": false
+        },
+        {
+          "mode": "stream",
+          "case": "canvas",
+          "group": "unsupported",
+          "round": 1,
+          "ms": 7.297624999999243,
+          "ok": true,
+          "expectedError": "NOT_FOUND",
+          "error": "NOT_FOUND: No visible matching control was found",
+          "events": [],
+          "expectedEvents": [],
+          "unexpectedEvents": 0,
+          "matches": true,
+          "targetExists": true,
+          "taskCompleted": false
+        },
+        {
+          "mode": "stream",
+          "case": "trusted-click-required",
+          "group": "unsupported",
+          "round": 1,
+          "ms": 4.21979199999987,
+          "ok": true,
+          "events": [
+            "gesture"
+          ],
+          "expectedEvents": [
+            "gesture"
+          ],
+          "unexpectedEvents": 0,
+          "matches": true,
+          "commandAcknowledged": true,
+          "taskCompleted": false
+        },
+        {
+          "mode": "stream",
+          "case": "old-document-after-refresh",
+          "group": "guard",
+          "round": 1,
+          "ms": 1.3137910000004922,
+          "ok": true,
+          "expectedError": "过期|No document with id",
+          "error": "页面凭据已过期，请先重新读取此标签页的 snapshot。",
+          "events": [],
+          "expectedEvents": [],
+          "unexpectedEvents": 0,
+          "matches": true,
+          "newDocument": true
+        },
+        {
+          "mode": "stream",
+          "case": "filter-and-read-fares",
+          "group": "positive",
+          "round": 2,
+          "ms": 5.710583000000042,
+          "ok": true,
+          "events": [
+            "cabin-change",
+            "flights"
+          ],
+          "expectedEvents": [
+            "cabin-change",
+            "flights"
+          ],
+          "unexpectedEvents": 0,
+          "matches": true,
+          "cabin": "商务舱",
+          "expectedRows": [
+            [
+              "MU101",
+              1904
+            ],
+            [
+              "MU205",
+              1994
+            ],
+            [
+              "MU310",
+              2084
+            ]
+          ],
+          "actualRows": [
+            [
+              "MU101",
+              1904
+            ],
+            [
+              "MU205",
+              1994
+            ],
+            [
+              "MU310",
+              2084
+            ]
+          ],
+          "readText": "MU101 1904 / MU205 1994 / MU310 2084"
+        },
+        {
+          "mode": "stream",
+          "case": "fill-and-read",
+          "group": "positive",
+          "round": 2,
+          "ms": 5.5445829999989655,
+          "ok": true,
+          "events": [
+            "note-input",
+            "note-change"
+          ],
+          "expectedEvents": [
+            "note-input",
+            "note-change"
+          ],
+          "unexpectedEvents": 0,
+          "matches": true,
+          "value": "窗边 / 测试旅客 2"
+        },
+        {
+          "mode": "stream",
+          "case": "async-click-and-observe-0",
+          "group": "positive",
+          "round": 2,
+          "ms": 5.776292000002286,
+          "ok": true,
+          "events": [
+            "load",
+            "details"
+          ],
+          "expectedEvents": [
+            "load",
+            "details"
+          ],
+          "unexpectedEvents": 0,
+          "matches": true,
+          "requestedSiteWaitMs": 0,
+          "siteWaitMs": 0.3000001907348633,
+          "text": "已显示"
+        },
+        {
+          "mode": "stream",
+          "case": "async-click-and-observe-150",
+          "group": "positive",
+          "round": 2,
+          "ms": 711.5215830000016,
+          "ok": true,
+          "events": [
+            "load",
+            "details"
+          ],
+          "expectedEvents": [
+            "load",
+            "details"
+          ],
+          "unexpectedEvents": 0,
+          "matches": true,
+          "requestedSiteWaitMs": 300,
+          "siteWaitMs": 361.09999990463257,
+          "text": "已显示"
+        },
+        {
+          "mode": "stream",
+          "case": "async-click-and-observe-350",
+          "group": "positive",
+          "round": 2,
+          "ms": 1139.8688750000001,
+          "ok": true,
+          "events": [
+            "load",
+            "details"
+          ],
+          "expectedEvents": [
+            "load",
+            "details"
+          ],
+          "unexpectedEvents": 0,
+          "matches": true,
+          "requestedSiteWaitMs": 700,
+          "siteWaitMs": 782.5999999046326,
+          "text": "已显示"
+        },
+        {
+          "mode": "stream",
+          "case": "ambiguous-name",
+          "group": "guard",
+          "round": 2,
+          "ms": 3.0601669999996375,
+          "ok": true,
+          "expectedError": "AMBIGUOUS",
+          "error": "AMBIGUOUS: [{\"role\":\"button\",\"name\":\"应用筛选\",\"scope\":\"航班\"},{\"role\":\"button\",\"name\":\"应用筛选\",\"scope\":\"酒店\"}]",
+          "events": [],
+          "expectedEvents": [],
+          "unexpectedEvents": 0,
+          "matches": true
+        },
+        {
+          "mode": "stream",
+          "case": "disabled-control",
+          "group": "guard",
+          "round": 2,
+          "ms": 3.2584999999999127,
+          "ok": true,
+          "expectedError": "DISABLED",
+          "error": "DISABLED: The matching control is disabled",
+          "events": [],
+          "expectedEvents": [],
+          "unexpectedEvents": 0,
+          "matches": true
+        },
+        {
+          "mode": "stream",
+          "case": "hidden-control",
+          "group": "guard",
+          "round": 2,
+          "ms": 2.3772080000017013,
+          "ok": true,
+          "expectedError": "NOT_FOUND",
+          "error": "NOT_FOUND: No visible matching control was found",
+          "events": [],
+          "expectedEvents": [],
+          "unexpectedEvents": 0,
+          "matches": true
+        },
+        {
+          "mode": "stream",
+          "case": "timeout-exactly-one-click",
+          "group": "guard",
+          "round": 2,
+          "ms": 240.02966699999888,
+          "ok": true,
+          "expectedError": "WAIT_TIMEOUT",
+          "error": "点击已发出。 WAIT_TIMEOUT: 等待条件未在时限内满足。 请先读取页面状态，再决定下一步。",
+          "events": [
+            "once"
+          ],
+          "expectedEvents": [
+            "once"
+          ],
+          "unexpectedEvents": 0,
+          "matches": true
+        },
+        {
+          "mode": "stream",
+          "case": "shadow-dom",
+          "group": "unsupported",
+          "round": 2,
+          "ms": 3.036000000000058,
+          "ok": true,
+          "expectedError": "NOT_FOUND",
+          "error": "NOT_FOUND: No visible matching control was found",
+          "events": [],
+          "expectedEvents": [],
+          "unexpectedEvents": 0,
+          "matches": true,
+          "targetExists": true,
+          "taskCompleted": false
+        },
+        {
+          "mode": "stream",
+          "case": "iframe",
+          "group": "unsupported",
+          "round": 2,
+          "ms": 2.6413749999992433,
+          "ok": true,
+          "expectedError": "NOT_FOUND",
+          "error": "NOT_FOUND: No visible matching control was found",
+          "events": [],
+          "expectedEvents": [],
+          "unexpectedEvents": 0,
+          "matches": true,
+          "targetExists": true,
+          "taskCompleted": false
+        },
+        {
+          "mode": "stream",
+          "case": "canvas",
+          "group": "unsupported",
+          "round": 2,
+          "ms": 2.136916999999812,
+          "ok": true,
+          "expectedError": "NOT_FOUND",
+          "error": "NOT_FOUND: No visible matching control was found",
+          "events": [],
+          "expectedEvents": [],
+          "unexpectedEvents": 0,
+          "matches": true,
+          "targetExists": true,
+          "taskCompleted": false
+        },
+        {
+          "mode": "stream",
+          "case": "trusted-click-required",
+          "group": "unsupported",
+          "round": 2,
+          "ms": 1.9167079999970156,
+          "ok": true,
+          "events": [
+            "gesture"
+          ],
+          "expectedEvents": [
+            "gesture"
+          ],
+          "unexpectedEvents": 0,
+          "matches": true,
+          "commandAcknowledged": true,
+          "taskCompleted": false
+        },
+        {
+          "mode": "stream",
+          "case": "old-document-after-refresh",
+          "group": "guard",
+          "round": 2,
+          "ms": 0.9360000000015134,
+          "ok": true,
+          "expectedError": "过期|No document with id",
+          "error": "页面凭据已过期，请先重新读取此标签页的 snapshot。",
+          "events": [],
+          "expectedEvents": [],
+          "unexpectedEvents": 0,
+          "matches": true,
+          "newDocument": true
+        },
+        {
+          "mode": "stream",
+          "case": "filter-and-read-fares",
+          "group": "positive",
+          "round": 3,
+          "ms": 3.870375000002241,
+          "ok": true,
+          "events": [
+            "cabin-change",
+            "flights"
+          ],
+          "expectedEvents": [
+            "cabin-change",
+            "flights"
+          ],
+          "unexpectedEvents": 0,
+          "matches": true,
+          "cabin": "经济舱",
+          "expectedRows": [
+            [
+              "MU101",
+              403
+            ],
+            [
+              "MU310",
+              523
+            ]
+          ],
+          "actualRows": [
+            [
+              "MU101",
+              403
+            ],
+            [
+              "MU310",
+              523
+            ]
+          ],
+          "readText": "MU101 403 / MU310 523"
+        },
+        {
+          "mode": "stream",
+          "case": "fill-and-read",
+          "group": "positive",
+          "round": 3,
+          "ms": 2.4297499999993306,
+          "ok": true,
+          "events": [
+            "note-input",
+            "note-change"
+          ],
+          "expectedEvents": [
+            "note-input",
+            "note-change"
+          ],
+          "unexpectedEvents": 0,
+          "matches": true,
+          "value": "窗边 / 测试旅客 3"
+        },
+        {
+          "mode": "stream",
+          "case": "async-click-and-observe-0",
+          "group": "positive",
+          "round": 3,
+          "ms": 4.801666999999725,
+          "ok": true,
+          "events": [
+            "load",
+            "details"
+          ],
+          "expectedEvents": [
+            "load",
+            "details"
+          ],
+          "unexpectedEvents": 0,
+          "matches": true,
+          "requestedSiteWaitMs": 0,
+          "siteWaitMs": 0.20000004768371582,
+          "text": "已显示"
+        },
+        {
+          "mode": "stream",
+          "case": "async-click-and-observe-150",
+          "group": "positive",
+          "round": 3,
+          "ms": 693.5214999999989,
+          "ok": true,
+          "events": [
+            "load",
+            "details"
+          ],
+          "expectedEvents": [
+            "load",
+            "details"
+          ],
+          "unexpectedEvents": 0,
+          "matches": true,
+          "requestedSiteWaitMs": 300,
+          "siteWaitMs": 427.2000002861023,
+          "text": "已显示"
+        },
+        {
+          "mode": "stream",
+          "case": "async-click-and-observe-350",
+          "group": "positive",
+          "round": 3,
+          "ms": 903.4822920000006,
+          "ok": true,
+          "events": [
+            "load",
+            "details"
+          ],
+          "expectedEvents": [
+            "load",
+            "details"
+          ],
+          "unexpectedEvents": 0,
+          "matches": true,
+          "requestedSiteWaitMs": 700,
+          "siteWaitMs": 713.599999666214,
+          "text": "已显示"
+        },
+        {
+          "mode": "stream",
+          "case": "ambiguous-name",
+          "group": "guard",
+          "round": 3,
+          "ms": 3.3947919999991427,
+          "ok": true,
+          "expectedError": "AMBIGUOUS",
+          "error": "AMBIGUOUS: [{\"role\":\"button\",\"name\":\"应用筛选\",\"scope\":\"航班\"},{\"role\":\"button\",\"name\":\"应用筛选\",\"scope\":\"酒店\"}]",
+          "events": [],
+          "expectedEvents": [],
+          "unexpectedEvents": 0,
+          "matches": true
+        },
+        {
+          "mode": "stream",
+          "case": "disabled-control",
+          "group": "guard",
+          "round": 3,
+          "ms": 2.6517910000002303,
+          "ok": true,
+          "expectedError": "DISABLED",
+          "error": "DISABLED: The matching control is disabled",
+          "events": [],
+          "expectedEvents": [],
+          "unexpectedEvents": 0,
+          "matches": true
+        },
+        {
+          "mode": "stream",
+          "case": "hidden-control",
+          "group": "guard",
+          "round": 3,
+          "ms": 2.1154160000005504,
+          "ok": true,
+          "expectedError": "NOT_FOUND",
+          "error": "NOT_FOUND: No visible matching control was found",
+          "events": [],
+          "expectedEvents": [],
+          "unexpectedEvents": 0,
+          "matches": true
+        },
+        {
+          "mode": "stream",
+          "case": "timeout-exactly-one-click",
+          "group": "guard",
+          "round": 3,
+          "ms": 300.2873330000002,
+          "ok": true,
+          "expectedError": "WAIT_TIMEOUT",
+          "error": "点击已发出。 WAIT_TIMEOUT: 等待条件未在时限内满足。 请先读取页面状态，再决定下一步。",
+          "events": [
+            "once"
+          ],
+          "expectedEvents": [
+            "once"
+          ],
+          "unexpectedEvents": 0,
+          "matches": true
+        },
+        {
+          "mode": "stream",
+          "case": "shadow-dom",
+          "group": "unsupported",
+          "round": 3,
+          "ms": 3.4120419999999285,
+          "ok": true,
+          "expectedError": "NOT_FOUND",
+          "error": "NOT_FOUND: No visible matching control was found",
+          "events": [],
+          "expectedEvents": [],
+          "unexpectedEvents": 0,
+          "matches": true,
+          "targetExists": true,
+          "taskCompleted": false
+        },
+        {
+          "mode": "stream",
+          "case": "iframe",
+          "group": "unsupported",
+          "round": 3,
+          "ms": 3.5740420000001905,
+          "ok": true,
+          "expectedError": "NOT_FOUND",
+          "error": "NOT_FOUND: No visible matching control was found",
+          "events": [],
+          "expectedEvents": [],
+          "unexpectedEvents": 0,
+          "matches": true,
+          "targetExists": true,
+          "taskCompleted": false
+        },
+        {
+          "mode": "stream",
+          "case": "canvas",
+          "group": "unsupported",
+          "round": 3,
+          "ms": 3.2641659999972035,
+          "ok": true,
+          "expectedError": "NOT_FOUND",
+          "error": "NOT_FOUND: No visible matching control was found",
+          "events": [],
+          "expectedEvents": [],
+          "unexpectedEvents": 0,
+          "matches": true,
+          "targetExists": true,
+          "taskCompleted": false
+        },
+        {
+          "mode": "stream",
+          "case": "trusted-click-required",
+          "group": "unsupported",
+          "round": 3,
+          "ms": 2.1258750000015425,
+          "ok": true,
+          "events": [
+            "gesture"
+          ],
+          "expectedEvents": [
+            "gesture"
+          ],
+          "unexpectedEvents": 0,
+          "matches": true,
+          "commandAcknowledged": true,
+          "taskCompleted": false
+        },
+        {
+          "mode": "stream",
+          "case": "old-document-after-refresh",
+          "group": "guard",
+          "round": 3,
+          "ms": 1.116582999999082,
+          "ok": true,
+          "expectedError": "过期|No document with id",
+          "error": "页面凭据已过期，请先重新读取此标签页的 snapshot。",
+          "events": [],
+          "expectedEvents": [],
+          "unexpectedEvents": 0,
+          "matches": true,
+          "newDocument": true
+        },
+        {
+          "mode": "stream",
+          "case": "enumerate-150",
+          "group": "discovery",
+          "round": 1,
+          "ms": 19.483499999998457,
+          "ok": true,
+          "totalTargets": 150,
+          "returned": 150,
+          "uniqueCorrect": 150,
+          "correctPrefix": true,
+          "recall": 1,
+          "truncated": false,
+          "matches": true
+        },
+        {
+          "mode": "stream",
+          "case": "find-and-click-tail-150",
+          "group": "positive",
+          "round": 1,
+          "ms": 6.2239579999986745,
+          "ok": true,
+          "events": [
+            150
+          ],
+          "expectedEvents": [
+            150
+          ],
+          "unexpectedEvents": 0,
+          "matches": true
+        },
+        {
+          "mode": "stream",
+          "case": "enumerate-600",
+          "group": "discovery",
+          "round": 1,
+          "ms": 8.153458000000683,
+          "ok": false,
+          "totalTargets": 600,
+          "returned": 150,
+          "uniqueCorrect": 150,
+          "correctPrefix": true,
+          "recall": 0.25,
+          "truncated": true,
+          "matches": false
+        },
+        {
+          "mode": "stream",
+          "case": "find-and-click-tail-600",
+          "group": "positive",
+          "round": 1,
+          "ms": 11.296999999998661,
+          "ok": true,
+          "events": [
+            600
+          ],
+          "expectedEvents": [
+            600
+          ],
+          "unexpectedEvents": 0,
+          "matches": true
+        },
+        {
+          "mode": "stream",
+          "case": "enumerate-30",
+          "group": "discovery",
+          "round": 1,
+          "ms": 2.882292000002053,
+          "ok": true,
+          "totalTargets": 30,
+          "returned": 30,
+          "uniqueCorrect": 30,
+          "correctPrefix": true,
+          "recall": 1,
+          "truncated": false,
+          "matches": true
+        },
+        {
+          "mode": "stream",
+          "case": "find-and-click-tail-30",
+          "group": "positive",
+          "round": 1,
+          "ms": 5.633166999999958,
+          "ok": true,
+          "events": [
+            30
+          ],
+          "expectedEvents": [
+            30
+          ],
+          "unexpectedEvents": 0,
+          "matches": true
+        },
+        {
+          "mode": "stream",
+          "case": "enumerate-600",
+          "group": "discovery",
+          "round": 2,
+          "ms": 9.069375000002765,
+          "ok": false,
+          "totalTargets": 600,
+          "returned": 150,
+          "uniqueCorrect": 150,
+          "correctPrefix": true,
+          "recall": 0.25,
+          "truncated": true,
+          "matches": false
+        },
+        {
+          "mode": "stream",
+          "case": "find-and-click-tail-600",
+          "group": "positive",
+          "round": 2,
+          "ms": 11.21295900000041,
+          "ok": true,
+          "events": [
+            600
+          ],
+          "expectedEvents": [
+            600
+          ],
+          "unexpectedEvents": 0,
+          "matches": true
+        },
+        {
+          "mode": "stream",
+          "case": "enumerate-30",
+          "group": "discovery",
+          "round": 2,
+          "ms": 2.6331669999999576,
+          "ok": true,
+          "totalTargets": 30,
+          "returned": 30,
+          "uniqueCorrect": 30,
+          "correctPrefix": true,
+          "recall": 1,
+          "truncated": false,
+          "matches": true
+        },
+        {
+          "mode": "stream",
+          "case": "find-and-click-tail-30",
+          "group": "positive",
+          "round": 2,
+          "ms": 4.15845900000204,
+          "ok": true,
+          "events": [
+            30
+          ],
+          "expectedEvents": [
+            30
+          ],
+          "unexpectedEvents": 0,
+          "matches": true
+        },
+        {
+          "mode": "stream",
+          "case": "enumerate-150",
+          "group": "discovery",
+          "round": 2,
+          "ms": 5.3070000000006985,
+          "ok": true,
+          "totalTargets": 150,
+          "returned": 150,
+          "uniqueCorrect": 150,
+          "correctPrefix": true,
+          "recall": 1,
+          "truncated": false,
+          "matches": true
+        },
+        {
+          "mode": "stream",
+          "case": "find-and-click-tail-150",
+          "group": "positive",
+          "round": 2,
+          "ms": 8.412125000002561,
+          "ok": true,
+          "events": [
+            150
+          ],
+          "expectedEvents": [
+            150
+          ],
+          "unexpectedEvents": 0,
+          "matches": true
+        },
+        {
+          "mode": "stream",
+          "case": "enumerate-30",
+          "group": "discovery",
+          "round": 3,
+          "ms": 2.8845000000001164,
+          "ok": true,
+          "totalTargets": 30,
+          "returned": 30,
+          "uniqueCorrect": 30,
+          "correctPrefix": true,
+          "recall": 1,
+          "truncated": false,
+          "matches": true
+        },
+        {
+          "mode": "stream",
+          "case": "find-and-click-tail-30",
+          "group": "positive",
+          "round": 3,
+          "ms": 4.632333000001381,
+          "ok": true,
+          "events": [
+            30
+          ],
+          "expectedEvents": [
+            30
+          ],
+          "unexpectedEvents": 0,
+          "matches": true
+        },
+        {
+          "mode": "stream",
+          "case": "enumerate-150",
+          "group": "discovery",
+          "round": 3,
+          "ms": 4.655582999999751,
+          "ok": true,
+          "totalTargets": 150,
+          "returned": 150,
+          "uniqueCorrect": 150,
+          "correctPrefix": true,
+          "recall": 1,
+          "truncated": false,
+          "matches": true
+        },
+        {
+          "mode": "stream",
+          "case": "find-and-click-tail-150",
+          "group": "positive",
+          "round": 3,
+          "ms": 4.274499999999534,
+          "ok": true,
+          "events": [
+            150
+          ],
+          "expectedEvents": [
+            150
+          ],
+          "unexpectedEvents": 0,
+          "matches": true
+        },
+        {
+          "mode": "stream",
+          "case": "enumerate-600",
+          "group": "discovery",
+          "round": 3,
+          "ms": 7.020375000000058,
+          "ok": false,
+          "totalTargets": 600,
+          "returned": 150,
+          "uniqueCorrect": 150,
+          "correctPrefix": true,
+          "recall": 0.25,
+          "truncated": true,
+          "matches": false
+        },
+        {
+          "mode": "stream",
+          "case": "find-and-click-tail-600",
+          "group": "positive",
+          "round": 3,
+          "ms": 10.646582999997918,
+          "ok": true,
+          "events": [
+            600
+          ],
+          "expectedEvents": [
+            600
+          ],
+          "unexpectedEvents": 0,
+          "matches": true
+        }
+      ],
+      "focus": {
+        "unchanged": true,
+        "activations": 0
+      },
+      "trials": 3,
+      "timing": "Real CLI commands through the native host. Fixture configuration and independent DOM/event oracle excluded. General cases start from a known document; tail search starts with a fresh filtered snapshot.",
+      "groups": {
+        "positive": "Completed task and matched independent oracle",
+        "guard": "Specific expected error and exact side effects",
+        "unsupported": "Expected limit observed; taskCompleted separately reports website outcome",
+        "discovery": "All button names enumerated in correct order; recall counts distinct correct names"
+      }
+    },
+    {
+      "mode": "stream",
+      "firstRound": 4,
+      "browser": "Chrome/156.0.8078.4",
+      "readyMs": 39.11016599999857,
+      "exitCode": 0,
+      "samples": [
+        {
+          "mode": "stream",
+          "case": "filter-and-read-fares",
+          "group": "positive",
+          "round": 4,
+          "ms": 5.962457999998151,
+          "ok": true,
+          "events": [
+            "cabin-change",
+            "flights"
+          ],
+          "expectedEvents": [
+            "cabin-change",
+            "flights"
+          ],
+          "unexpectedEvents": 0,
+          "matches": true,
+          "cabin": "商务舱",
+          "expectedRows": [
+            [
+              "MU101",
+              1908
+            ],
+            [
+              "MU205",
+              1998
+            ],
+            [
+              "MU310",
+              2088
+            ]
+          ],
+          "actualRows": [
+            [
+              "MU101",
+              1908
+            ],
+            [
+              "MU205",
+              1998
+            ],
+            [
+              "MU310",
+              2088
+            ]
+          ],
+          "readText": "MU101 1908 / MU205 1998 / MU310 2088"
+        },
+        {
+          "mode": "stream",
+          "case": "fill-and-read",
+          "group": "positive",
+          "round": 4,
+          "ms": 3.9978330000012647,
+          "ok": true,
+          "events": [
+            "note-input",
+            "note-change"
+          ],
+          "expectedEvents": [
+            "note-input",
+            "note-change"
+          ],
+          "unexpectedEvents": 0,
+          "matches": true,
+          "value": "窗边 / 测试旅客 4"
+        },
+        {
+          "mode": "stream",
+          "case": "async-click-and-observe-0",
+          "group": "positive",
+          "round": 4,
+          "ms": 6.792291000001569,
+          "ok": true,
+          "events": [
+            "load",
+            "details"
+          ],
+          "expectedEvents": [
+            "load",
+            "details"
+          ],
+          "unexpectedEvents": 0,
+          "matches": true,
+          "requestedSiteWaitMs": 0,
+          "siteWaitMs": 0.19999980926513672,
+          "text": "已显示"
+        },
+        {
+          "mode": "stream",
+          "case": "async-click-and-observe-150",
+          "group": "positive",
+          "round": 4,
+          "ms": 649.7238749999997,
+          "ok": true,
+          "events": [
+            "load",
+            "details"
+          ],
+          "expectedEvents": [
+            "load",
+            "details"
+          ],
+          "unexpectedEvents": 0,
+          "matches": true,
+          "requestedSiteWaitMs": 300,
+          "siteWaitMs": 418.7999999523163,
+          "text": "已显示"
+        },
+        {
+          "mode": "stream",
+          "case": "async-click-and-observe-350",
+          "group": "positive",
+          "round": 4,
+          "ms": 974.6057499999988,
+          "ok": true,
+          "events": [
+            "load",
+            "details"
+          ],
+          "expectedEvents": [
+            "load",
+            "details"
+          ],
+          "unexpectedEvents": 0,
+          "matches": true,
+          "requestedSiteWaitMs": 700,
+          "siteWaitMs": 722.9999997615814,
+          "text": "已显示"
+        },
+        {
+          "mode": "stream",
+          "case": "ambiguous-name",
+          "group": "guard",
+          "round": 4,
+          "ms": 3.474665999998251,
+          "ok": true,
+          "expectedError": "AMBIGUOUS",
+          "error": "AMBIGUOUS: [{\"role\":\"button\",\"name\":\"应用筛选\",\"scope\":\"航班\"},{\"role\":\"button\",\"name\":\"应用筛选\",\"scope\":\"酒店\"}]",
+          "events": [],
+          "expectedEvents": [],
+          "unexpectedEvents": 0,
+          "matches": true
+        },
+        {
+          "mode": "stream",
+          "case": "disabled-control",
+          "group": "guard",
+          "round": 4,
+          "ms": 2.75,
+          "ok": true,
+          "expectedError": "DISABLED",
+          "error": "DISABLED: The matching control is disabled",
+          "events": [],
+          "expectedEvents": [],
+          "unexpectedEvents": 0,
+          "matches": true
+        },
+        {
+          "mode": "stream",
+          "case": "hidden-control",
+          "group": "guard",
+          "round": 4,
+          "ms": 2.698499999998603,
+          "ok": true,
+          "expectedError": "NOT_FOUND",
+          "error": "NOT_FOUND: No visible matching control was found",
+          "events": [],
+          "expectedEvents": [],
+          "unexpectedEvents": 0,
+          "matches": true
+        },
+        {
+          "mode": "stream",
+          "case": "timeout-exactly-one-click",
+          "group": "guard",
+          "round": 4,
+          "ms": 296.6971249999988,
+          "ok": true,
+          "expectedError": "WAIT_TIMEOUT",
+          "error": "点击已发出。 WAIT_TIMEOUT: 等待条件未在时限内满足。 请先读取页面状态，再决定下一步。",
+          "events": [
+            "once"
+          ],
+          "expectedEvents": [
+            "once"
+          ],
+          "unexpectedEvents": 0,
+          "matches": true
+        },
+        {
+          "mode": "stream",
+          "case": "shadow-dom",
+          "group": "unsupported",
+          "round": 4,
+          "ms": 4.227917000000161,
+          "ok": true,
+          "expectedError": "NOT_FOUND",
+          "error": "NOT_FOUND: No visible matching control was found",
+          "events": [],
+          "expectedEvents": [],
+          "unexpectedEvents": 0,
+          "matches": true,
+          "targetExists": true,
+          "taskCompleted": false
+        },
+        {
+          "mode": "stream",
+          "case": "iframe",
+          "group": "unsupported",
+          "round": 4,
+          "ms": 4.051625000000058,
+          "ok": true,
+          "expectedError": "NOT_FOUND",
+          "error": "NOT_FOUND: No visible matching control was found",
+          "events": [],
+          "expectedEvents": [],
+          "unexpectedEvents": 0,
+          "matches": true,
+          "targetExists": true,
+          "taskCompleted": false
+        },
+        {
+          "mode": "stream",
+          "case": "canvas",
+          "group": "unsupported",
+          "round": 4,
+          "ms": 1.9509999999972933,
+          "ok": true,
+          "expectedError": "NOT_FOUND",
+          "error": "NOT_FOUND: No visible matching control was found",
+          "events": [],
+          "expectedEvents": [],
+          "unexpectedEvents": 0,
+          "matches": true,
+          "targetExists": true,
+          "taskCompleted": false
+        },
+        {
+          "mode": "stream",
+          "case": "trusted-click-required",
+          "group": "unsupported",
+          "round": 4,
+          "ms": 2.027125000000524,
+          "ok": true,
+          "events": [
+            "gesture"
+          ],
+          "expectedEvents": [
+            "gesture"
+          ],
+          "unexpectedEvents": 0,
+          "matches": true,
+          "commandAcknowledged": true,
+          "taskCompleted": false
+        },
+        {
+          "mode": "stream",
+          "case": "old-document-after-refresh",
+          "group": "guard",
+          "round": 4,
+          "ms": 0.9279160000005504,
+          "ok": true,
+          "expectedError": "过期|No document with id",
+          "error": "页面凭据已过期，请先重新读取此标签页的 snapshot。",
+          "events": [],
+          "expectedEvents": [],
+          "unexpectedEvents": 0,
+          "matches": true,
+          "newDocument": true
+        },
+        {
+          "mode": "stream",
+          "case": "filter-and-read-fares",
+          "group": "positive",
+          "round": 5,
+          "ms": 4.275166999999783,
+          "ok": true,
+          "events": [
+            "cabin-change",
+            "flights"
+          ],
+          "expectedEvents": [
+            "cabin-change",
+            "flights"
+          ],
+          "unexpectedEvents": 0,
+          "matches": true,
+          "cabin": "经济舱",
+          "expectedRows": [
+            [
+              "MU101",
+              405
+            ],
+            [
+              "MU310",
+              525
+            ]
+          ],
+          "actualRows": [
+            [
+              "MU101",
+              405
+            ],
+            [
+              "MU310",
+              525
+            ]
+          ],
+          "readText": "MU101 405 / MU310 525"
+        },
+        {
+          "mode": "stream",
+          "case": "fill-and-read",
+          "group": "positive",
+          "round": 5,
+          "ms": 2.781124999997701,
+          "ok": true,
+          "events": [
+            "note-input",
+            "note-change"
+          ],
+          "expectedEvents": [
+            "note-input",
+            "note-change"
+          ],
+          "unexpectedEvents": 0,
+          "matches": true,
+          "value": "窗边 / 测试旅客 5"
+        },
+        {
+          "mode": "stream",
+          "case": "async-click-and-observe-0",
+          "group": "positive",
+          "round": 5,
+          "ms": 5.209374999998545,
+          "ok": true,
+          "events": [
+            "load",
+            "details"
+          ],
+          "expectedEvents": [
+            "load",
+            "details"
+          ],
+          "unexpectedEvents": 0,
+          "matches": true,
+          "requestedSiteWaitMs": 0,
+          "siteWaitMs": 0.19999980926513672,
+          "text": "已显示"
+        },
+        {
+          "mode": "stream",
+          "case": "async-click-and-observe-150",
+          "group": "positive",
+          "round": 5,
+          "ms": 713.2143340000002,
+          "ok": true,
+          "events": [
+            "load",
+            "details"
+          ],
+          "expectedEvents": [
+            "load",
+            "details"
+          ],
+          "unexpectedEvents": 0,
+          "matches": true,
+          "requestedSiteWaitMs": 300,
+          "siteWaitMs": 361.59999990463257,
+          "text": "已显示"
+        },
+        {
+          "mode": "stream",
+          "case": "async-click-and-observe-350",
+          "group": "positive",
+          "round": 5,
+          "ms": 1039.595624999998,
+          "ok": true,
+          "events": [
+            "load",
+            "details"
+          ],
+          "expectedEvents": [
+            "load",
+            "details"
+          ],
+          "unexpectedEvents": 0,
+          "matches": true,
+          "requestedSiteWaitMs": 700,
+          "siteWaitMs": 800.7000000476837,
+          "text": "已显示"
+        },
+        {
+          "mode": "stream",
+          "case": "ambiguous-name",
+          "group": "guard",
+          "round": 5,
+          "ms": 3.2573750000010477,
+          "ok": true,
+          "expectedError": "AMBIGUOUS",
+          "error": "AMBIGUOUS: [{\"role\":\"button\",\"name\":\"应用筛选\",\"scope\":\"航班\"},{\"role\":\"button\",\"name\":\"应用筛选\",\"scope\":\"酒店\"}]",
+          "events": [],
+          "expectedEvents": [],
+          "unexpectedEvents": 0,
+          "matches": true
+        },
+        {
+          "mode": "stream",
+          "case": "disabled-control",
+          "group": "guard",
+          "round": 5,
+          "ms": 2.731707999999344,
+          "ok": true,
+          "expectedError": "DISABLED",
+          "error": "DISABLED: The matching control is disabled",
+          "events": [],
+          "expectedEvents": [],
+          "unexpectedEvents": 0,
+          "matches": true
+        },
+        {
+          "mode": "stream",
+          "case": "hidden-control",
+          "group": "guard",
+          "round": 5,
+          "ms": 2.4209589999991294,
+          "ok": true,
+          "expectedError": "NOT_FOUND",
+          "error": "NOT_FOUND: No visible matching control was found",
+          "events": [],
+          "expectedEvents": [],
+          "unexpectedEvents": 0,
+          "matches": true
+        },
+        {
+          "mode": "stream",
+          "case": "timeout-exactly-one-click",
+          "group": "guard",
+          "round": 5,
+          "ms": 302.26179200000115,
+          "ok": true,
+          "expectedError": "WAIT_TIMEOUT",
+          "error": "点击已发出。 WAIT_TIMEOUT: 等待条件未在时限内满足。 请先读取页面状态，再决定下一步。",
+          "events": [
+            "once"
+          ],
+          "expectedEvents": [
+            "once"
+          ],
+          "unexpectedEvents": 0,
+          "matches": true
+        },
+        {
+          "mode": "stream",
+          "case": "shadow-dom",
+          "group": "unsupported",
+          "round": 5,
+          "ms": 3.2936249999984284,
+          "ok": true,
+          "expectedError": "NOT_FOUND",
+          "error": "NOT_FOUND: No visible matching control was found",
+          "events": [],
+          "expectedEvents": [],
+          "unexpectedEvents": 0,
+          "matches": true,
+          "targetExists": true,
+          "taskCompleted": false
+        },
+        {
+          "mode": "stream",
+          "case": "iframe",
+          "group": "unsupported",
+          "round": 5,
+          "ms": 3.2413330000017595,
+          "ok": true,
+          "expectedError": "NOT_FOUND",
+          "error": "NOT_FOUND: No visible matching control was found",
+          "events": [],
+          "expectedEvents": [],
+          "unexpectedEvents": 0,
+          "matches": true,
+          "targetExists": true,
+          "taskCompleted": false
+        },
+        {
+          "mode": "stream",
+          "case": "canvas",
+          "group": "unsupported",
+          "round": 5,
+          "ms": 2.364166999999725,
+          "ok": true,
+          "expectedError": "NOT_FOUND",
+          "error": "NOT_FOUND: No visible matching control was found",
+          "events": [],
+          "expectedEvents": [],
+          "unexpectedEvents": 0,
+          "matches": true,
+          "targetExists": true,
+          "taskCompleted": false
+        },
+        {
+          "mode": "stream",
+          "case": "trusted-click-required",
+          "group": "unsupported",
+          "round": 5,
+          "ms": 10.956958999999188,
+          "ok": true,
+          "events": [
+            "gesture"
+          ],
+          "expectedEvents": [
+            "gesture"
+          ],
+          "unexpectedEvents": 0,
+          "matches": true,
+          "commandAcknowledged": true,
+          "taskCompleted": false
+        },
+        {
+          "mode": "stream",
+          "case": "old-document-after-refresh",
+          "group": "guard",
+          "round": 5,
+          "ms": 0.9021250000005239,
+          "ok": true,
+          "expectedError": "过期|No document with id",
+          "error": "页面凭据已过期，请先重新读取此标签页的 snapshot。",
+          "events": [],
+          "expectedEvents": [],
+          "unexpectedEvents": 0,
+          "matches": true,
+          "newDocument": true
+        },
+        {
+          "mode": "stream",
+          "case": "filter-and-read-fares",
+          "group": "positive",
+          "round": 6,
+          "ms": 4.292582999998558,
+          "ok": true,
+          "events": [
+            "cabin-change",
+            "flights"
+          ],
+          "expectedEvents": [
+            "cabin-change",
+            "flights"
+          ],
+          "unexpectedEvents": 0,
+          "matches": true,
+          "cabin": "商务舱",
+          "expectedRows": [
+            [
+              "MU101",
+              1912
+            ],
+            [
+              "MU205",
+              2002
+            ],
+            [
+              "MU310",
+              2092
+            ]
+          ],
+          "actualRows": [
+            [
+              "MU101",
+              1912
+            ],
+            [
+              "MU205",
+              2002
+            ],
+            [
+              "MU310",
+              2092
+            ]
+          ],
+          "readText": "MU101 1912 / MU205 2002 / MU310 2092"
+        },
+        {
+          "mode": "stream",
+          "case": "fill-and-read",
+          "group": "positive",
+          "round": 6,
+          "ms": 3.3150839999980235,
+          "ok": true,
+          "events": [
+            "note-input",
+            "note-change"
+          ],
+          "expectedEvents": [
+            "note-input",
+            "note-change"
+          ],
+          "unexpectedEvents": 0,
+          "matches": true,
+          "value": "窗边 / 测试旅客 6"
+        },
+        {
+          "mode": "stream",
+          "case": "async-click-and-observe-0",
+          "group": "positive",
+          "round": 6,
+          "ms": 4.686125000000175,
+          "ok": true,
+          "events": [
+            "load",
+            "details"
+          ],
+          "expectedEvents": [
+            "load",
+            "details"
+          ],
+          "unexpectedEvents": 0,
+          "matches": true,
+          "requestedSiteWaitMs": 0,
+          "siteWaitMs": 0.3000001907348633,
+          "text": "已显示"
+        },
+        {
+          "mode": "stream",
+          "case": "async-click-and-observe-150",
+          "group": "positive",
+          "round": 6,
+          "ms": 679.158542000001,
+          "ok": true,
+          "events": [
+            "load",
+            "details"
+          ],
+          "expectedEvents": [
+            "load",
+            "details"
+          ],
+          "unexpectedEvents": 0,
+          "matches": true,
+          "requestedSiteWaitMs": 300,
+          "siteWaitMs": 359.0000002384186,
+          "text": "已显示"
+        },
+        {
+          "mode": "stream",
+          "case": "async-click-and-observe-350",
+          "group": "positive",
+          "round": 6,
+          "ms": 1057.7796249999992,
+          "ok": true,
+          "events": [
+            "load",
+            "details"
+          ],
+          "expectedEvents": [
+            "load",
+            "details"
+          ],
+          "unexpectedEvents": 0,
+          "matches": true,
+          "requestedSiteWaitMs": 700,
+          "siteWaitMs": 812.7000000476837,
+          "text": "已显示"
+        },
+        {
+          "mode": "stream",
+          "case": "ambiguous-name",
+          "group": "guard",
+          "round": 6,
+          "ms": 3.509249999999156,
+          "ok": true,
+          "expectedError": "AMBIGUOUS",
+          "error": "AMBIGUOUS: [{\"role\":\"button\",\"name\":\"应用筛选\",\"scope\":\"航班\"},{\"role\":\"button\",\"name\":\"应用筛选\",\"scope\":\"酒店\"}]",
+          "events": [],
+          "expectedEvents": [],
+          "unexpectedEvents": 0,
+          "matches": true
+        },
+        {
+          "mode": "stream",
+          "case": "disabled-control",
+          "group": "guard",
+          "round": 6,
+          "ms": 2.8682090000002063,
+          "ok": true,
+          "expectedError": "DISABLED",
+          "error": "DISABLED: The matching control is disabled",
+          "events": [],
+          "expectedEvents": [],
+          "unexpectedEvents": 0,
+          "matches": true
+        },
+        {
+          "mode": "stream",
+          "case": "hidden-control",
+          "group": "guard",
+          "round": 6,
+          "ms": 2.249791999998706,
+          "ok": true,
+          "expectedError": "NOT_FOUND",
+          "error": "NOT_FOUND: No visible matching control was found",
+          "events": [],
+          "expectedEvents": [],
+          "unexpectedEvents": 0,
+          "matches": true
+        },
+        {
+          "mode": "stream",
+          "case": "timeout-exactly-one-click",
+          "group": "guard",
+          "round": 6,
+          "ms": 302.11066700000083,
+          "ok": true,
+          "expectedError": "WAIT_TIMEOUT",
+          "error": "点击已发出。 WAIT_TIMEOUT: 等待条件未在时限内满足。 请先读取页面状态，再决定下一步。",
+          "events": [
+            "once"
+          ],
+          "expectedEvents": [
+            "once"
+          ],
+          "unexpectedEvents": 0,
+          "matches": true
+        },
+        {
+          "mode": "stream",
+          "case": "shadow-dom",
+          "group": "unsupported",
+          "round": 6,
+          "ms": 2.85358400000041,
+          "ok": true,
+          "expectedError": "NOT_FOUND",
+          "error": "NOT_FOUND: No visible matching control was found",
+          "events": [],
+          "expectedEvents": [],
+          "unexpectedEvents": 0,
+          "matches": true,
+          "targetExists": true,
+          "taskCompleted": false
+        },
+        {
+          "mode": "stream",
+          "case": "iframe",
+          "group": "unsupported",
+          "round": 6,
+          "ms": 2.713916999997309,
+          "ok": true,
+          "expectedError": "NOT_FOUND",
+          "error": "NOT_FOUND: No visible matching control was found",
+          "events": [],
+          "expectedEvents": [],
+          "unexpectedEvents": 0,
+          "matches": true,
+          "targetExists": true,
+          "taskCompleted": false
+        },
+        {
+          "mode": "stream",
+          "case": "canvas",
+          "group": "unsupported",
+          "round": 6,
+          "ms": 2.3468749999992724,
+          "ok": true,
+          "expectedError": "NOT_FOUND",
+          "error": "NOT_FOUND: No visible matching control was found",
+          "events": [],
+          "expectedEvents": [],
+          "unexpectedEvents": 0,
+          "matches": true,
+          "targetExists": true,
+          "taskCompleted": false
+        },
+        {
+          "mode": "stream",
+          "case": "trusted-click-required",
+          "group": "unsupported",
+          "round": 6,
+          "ms": 12.324333000000479,
+          "ok": true,
+          "events": [
+            "gesture"
+          ],
+          "expectedEvents": [
+            "gesture"
+          ],
+          "unexpectedEvents": 0,
+          "matches": true,
+          "commandAcknowledged": true,
+          "taskCompleted": false
+        },
+        {
+          "mode": "stream",
+          "case": "old-document-after-refresh",
+          "group": "guard",
+          "round": 6,
+          "ms": 0.9610829999983252,
+          "ok": true,
+          "expectedError": "过期|No document with id",
+          "error": "页面凭据已过期，请先重新读取此标签页的 snapshot。",
+          "events": [],
+          "expectedEvents": [],
+          "unexpectedEvents": 0,
+          "matches": true,
+          "newDocument": true
+        },
+        {
+          "mode": "stream",
+          "case": "enumerate-150",
+          "group": "discovery",
+          "round": 4,
+          "ms": 65.68708399999741,
+          "ok": true,
+          "totalTargets": 150,
+          "returned": 150,
+          "uniqueCorrect": 150,
+          "correctPrefix": true,
+          "recall": 1,
+          "truncated": false,
+          "matches": true
+        },
+        {
+          "mode": "stream",
+          "case": "find-and-click-tail-150",
+          "group": "positive",
+          "round": 4,
+          "ms": 5.1553749999984575,
+          "ok": true,
+          "events": [
+            150
+          ],
+          "expectedEvents": [
+            150
+          ],
+          "unexpectedEvents": 0,
+          "matches": true
+        },
+        {
+          "mode": "stream",
+          "case": "enumerate-600",
+          "group": "discovery",
+          "round": 4,
+          "ms": 4.473582999999053,
+          "ok": false,
+          "totalTargets": 600,
+          "returned": 150,
+          "uniqueCorrect": 150,
+          "correctPrefix": true,
+          "recall": 0.25,
+          "truncated": true,
+          "matches": false
+        },
+        {
+          "mode": "stream",
+          "case": "find-and-click-tail-600",
+          "group": "positive",
+          "round": 4,
+          "ms": 10.59545799999978,
+          "ok": true,
+          "events": [
+            600
+          ],
+          "expectedEvents": [
+            600
+          ],
+          "unexpectedEvents": 0,
+          "matches": true
+        },
+        {
+          "mode": "stream",
+          "case": "enumerate-30",
+          "group": "discovery",
+          "round": 4,
+          "ms": 2.2356670000008307,
+          "ok": true,
+          "totalTargets": 30,
+          "returned": 30,
+          "uniqueCorrect": 30,
+          "correctPrefix": true,
+          "recall": 1,
+          "truncated": false,
+          "matches": true
+        },
+        {
+          "mode": "stream",
+          "case": "find-and-click-tail-30",
+          "group": "positive",
+          "round": 4,
+          "ms": 3.570208000001003,
+          "ok": true,
+          "events": [
+            30
+          ],
+          "expectedEvents": [
+            30
+          ],
+          "unexpectedEvents": 0,
+          "matches": true
+        },
+        {
+          "mode": "stream",
+          "case": "enumerate-600",
+          "group": "discovery",
+          "round": 5,
+          "ms": 5.048083000001498,
+          "ok": false,
+          "totalTargets": 600,
+          "returned": 150,
+          "uniqueCorrect": 150,
+          "correctPrefix": true,
+          "recall": 0.25,
+          "truncated": true,
+          "matches": false
+        },
+        {
+          "mode": "stream",
+          "case": "find-and-click-tail-600",
+          "group": "positive",
+          "round": 5,
+          "ms": 10.632125000000087,
+          "ok": true,
+          "events": [
+            600
+          ],
+          "expectedEvents": [
+            600
+          ],
+          "unexpectedEvents": 0,
+          "matches": true
+        },
+        {
+          "mode": "stream",
+          "case": "enumerate-30",
+          "group": "discovery",
+          "round": 5,
+          "ms": 2.2688749999979336,
+          "ok": true,
+          "totalTargets": 30,
+          "returned": 30,
+          "uniqueCorrect": 30,
+          "correctPrefix": true,
+          "recall": 1,
+          "truncated": false,
+          "matches": true
+        },
+        {
+          "mode": "stream",
+          "case": "find-and-click-tail-30",
+          "group": "positive",
+          "round": 5,
+          "ms": 3.3923329999997804,
+          "ok": true,
+          "events": [
+            30
+          ],
+          "expectedEvents": [
+            30
+          ],
+          "unexpectedEvents": 0,
+          "matches": true
+        },
+        {
+          "mode": "stream",
+          "case": "enumerate-150",
+          "group": "discovery",
+          "round": 5,
+          "ms": 3.7848330000015267,
+          "ok": true,
+          "totalTargets": 150,
+          "returned": 150,
+          "uniqueCorrect": 150,
+          "correctPrefix": true,
+          "recall": 1,
+          "truncated": false,
+          "matches": true
+        },
+        {
+          "mode": "stream",
+          "case": "find-and-click-tail-150",
+          "group": "positive",
+          "round": 5,
+          "ms": 5.197874999998021,
+          "ok": true,
+          "events": [
+            150
+          ],
+          "expectedEvents": [
+            150
+          ],
+          "unexpectedEvents": 0,
+          "matches": true
+        },
+        {
+          "mode": "stream",
+          "case": "enumerate-30",
+          "group": "discovery",
+          "round": 6,
+          "ms": 2.6155409999992116,
+          "ok": true,
+          "totalTargets": 30,
+          "returned": 30,
+          "uniqueCorrect": 30,
+          "correctPrefix": true,
+          "recall": 1,
+          "truncated": false,
+          "matches": true
+        },
+        {
+          "mode": "stream",
+          "case": "find-and-click-tail-30",
+          "group": "positive",
+          "round": 6,
+          "ms": 3.0588340000031167,
+          "ok": true,
+          "events": [
+            30
+          ],
+          "expectedEvents": [
+            30
+          ],
+          "unexpectedEvents": 0,
+          "matches": true
+        },
+        {
+          "mode": "stream",
+          "case": "enumerate-150",
+          "group": "discovery",
+          "round": 6,
+          "ms": 3.4349999999976717,
+          "ok": true,
+          "totalTargets": 150,
+          "returned": 150,
+          "uniqueCorrect": 150,
+          "correctPrefix": true,
+          "recall": 1,
+          "truncated": false,
+          "matches": true
+        },
+        {
+          "mode": "stream",
+          "case": "find-and-click-tail-150",
+          "group": "positive",
+          "round": 6,
+          "ms": 6.316957999999431,
+          "ok": true,
+          "events": [
+            150
+          ],
+          "expectedEvents": [
+            150
+          ],
+          "unexpectedEvents": 0,
+          "matches": true
+        },
+        {
+          "mode": "stream",
+          "case": "enumerate-600",
+          "group": "discovery",
+          "round": 6,
+          "ms": 4.978125000001455,
+          "ok": false,
+          "totalTargets": 600,
+          "returned": 150,
+          "uniqueCorrect": 150,
+          "correctPrefix": true,
+          "recall": 0.25,
+          "truncated": true,
+          "matches": false
+        },
+        {
+          "mode": "stream",
+          "case": "find-and-click-tail-600",
+          "group": "positive",
+          "round": 6,
+          "ms": 13.654750000001513,
+          "ok": true,
+          "events": [
+            600
+          ],
+          "expectedEvents": [
+            600
+          ],
+          "unexpectedEvents": 0,
+          "matches": true
+        }
+      ],
+      "focus": {
+        "unchanged": true,
+        "activations": 0
+      },
+      "trials": 3,
+      "timing": "Real CLI commands through the native host. Fixture configuration and independent DOM/event oracle excluded. General cases start from a known document; tail search starts with a fresh filtered snapshot.",
+      "groups": {
+        "positive": "Completed task and matched independent oracle",
+        "guard": "Specific expected error and exact side effects",
+        "unsupported": "Expected limit observed; taskCompleted separately reports website outcome",
+        "discovery": "All button names enumerated in correct order; recall counts distinct correct names"
+      }
+    },
+    {
+      "mode": "one-shot",
+      "firstRound": 4,
+      "browser": "Chrome/156.0.8078.4",
+      "samples": [
+        {
+          "mode": "one-shot",
+          "case": "filter-and-read-fares",
+          "group": "positive",
+          "round": 4,
+          "ms": 128.3055000000022,
+          "ok": true,
+          "events": [
+            "cabin-change",
+            "flights"
+          ],
+          "expectedEvents": [
+            "cabin-change",
+            "flights"
+          ],
+          "unexpectedEvents": 0,
+          "matches": true,
+          "cabin": "商务舱",
+          "expectedRows": [
+            [
+              "MU101",
+              1908
+            ],
+            [
+              "MU205",
+              1998
+            ],
+            [
+              "MU310",
+              2088
+            ]
+          ],
+          "actualRows": [
+            [
+              "MU101",
+              1908
+            ],
+            [
+              "MU205",
+              1998
+            ],
+            [
+              "MU310",
+              2088
+            ]
+          ],
+          "readText": "MU101 1908 / MU205 1998 / MU310 2088"
+        },
+        {
+          "mode": "one-shot",
+          "case": "fill-and-read",
+          "group": "positive",
+          "round": 4,
+          "ms": 126.58304099999805,
+          "ok": true,
+          "events": [
+            "note-input",
+            "note-change"
+          ],
+          "expectedEvents": [
+            "note-input",
+            "note-change"
+          ],
+          "unexpectedEvents": 0,
+          "matches": true,
+          "value": "窗边 / 测试旅客 4"
+        },
+        {
+          "mode": "one-shot",
+          "case": "async-click-and-observe-0",
+          "group": "positive",
+          "round": 4,
+          "ms": 84.48179099999834,
+          "ok": true,
+          "events": [
+            "load",
+            "details"
+          ],
+          "expectedEvents": [
+            "load",
+            "details"
+          ],
+          "unexpectedEvents": 0,
+          "matches": true,
+          "requestedSiteWaitMs": 0,
+          "siteWaitMs": 0.40000009536743164,
+          "text": "已显示"
+        },
+        {
+          "mode": "one-shot",
+          "case": "async-click-and-observe-150",
+          "group": "positive",
+          "round": 4,
+          "ms": 854.1905839999963,
+          "ok": true,
+          "events": [
+            "load",
+            "details"
+          ],
+          "expectedEvents": [
+            "load",
+            "details"
+          ],
+          "unexpectedEvents": 0,
+          "matches": true,
+          "requestedSiteWaitMs": 300,
+          "siteWaitMs": 401.09999990463257,
+          "text": "已显示"
+        },
+        {
+          "mode": "one-shot",
+          "case": "async-click-and-observe-350",
+          "group": "positive",
+          "round": 4,
+          "ms": 1192.4342079999988,
+          "ok": true,
+          "events": [
+            "load",
+            "details"
+          ],
+          "expectedEvents": [
+            "load",
+            "details"
+          ],
+          "unexpectedEvents": 0,
+          "matches": true,
+          "requestedSiteWaitMs": 700,
+          "siteWaitMs": 834.2000000476837,
+          "text": "已显示"
+        },
+        {
+          "mode": "one-shot",
+          "case": "ambiguous-name",
+          "group": "guard",
+          "round": 4,
+          "ms": 114.62358400000085,
+          "ok": true,
+          "expectedError": "AMBIGUOUS",
+          "error": "AMBIGUOUS: [{\"role\":\"button\",\"name\":\"应用筛选\",\"scope\":\"航班\"},{\"role\":\"button\",\"name\":\"应用筛选\",\"scope\":\"酒店\"}]",
+          "events": [],
+          "expectedEvents": [],
+          "unexpectedEvents": 0,
+          "matches": true
+        },
+        {
+          "mode": "one-shot",
+          "case": "disabled-control",
+          "group": "guard",
+          "round": 4,
+          "ms": 40.73029200000019,
+          "ok": true,
+          "expectedError": "DISABLED",
+          "error": "DISABLED: The matching control is disabled",
+          "events": [],
+          "expectedEvents": [],
+          "unexpectedEvents": 0,
+          "matches": true
+        },
+        {
+          "mode": "one-shot",
+          "case": "hidden-control",
+          "group": "guard",
+          "round": 4,
+          "ms": 35.26420800000051,
+          "ok": true,
+          "expectedError": "NOT_FOUND",
+          "error": "NOT_FOUND: No visible matching control was found",
+          "events": [],
+          "expectedEvents": [],
+          "unexpectedEvents": 0,
+          "matches": true
+        },
+        {
+          "mode": "one-shot",
+          "case": "timeout-exactly-one-click",
+          "group": "guard",
+          "round": 4,
+          "ms": 337.79595800000243,
+          "ok": true,
+          "expectedError": "WAIT_TIMEOUT",
+          "error": "点击已发出。 WAIT_TIMEOUT: 等待条件未在时限内满足。 请先读取页面状态，再决定下一步。",
+          "events": [
+            "once"
+          ],
+          "expectedEvents": [
+            "once"
+          ],
+          "unexpectedEvents": 0,
+          "matches": true
+        },
+        {
+          "mode": "one-shot",
+          "case": "shadow-dom",
+          "group": "unsupported",
+          "round": 4,
+          "ms": 40.00666700000147,
+          "ok": true,
+          "expectedError": "NOT_FOUND",
+          "error": "NOT_FOUND: No visible matching control was found",
+          "events": [],
+          "expectedEvents": [],
+          "unexpectedEvents": 0,
+          "matches": true,
+          "targetExists": true,
+          "taskCompleted": false
+        },
+        {
+          "mode": "one-shot",
+          "case": "iframe",
+          "group": "unsupported",
+          "round": 4,
+          "ms": 35.93016599999828,
+          "ok": true,
+          "expectedError": "NOT_FOUND",
+          "error": "NOT_FOUND: No visible matching control was found",
+          "events": [],
+          "expectedEvents": [],
+          "unexpectedEvents": 0,
+          "matches": true,
+          "targetExists": true,
+          "taskCompleted": false
+        },
+        {
+          "mode": "one-shot",
+          "case": "canvas",
+          "group": "unsupported",
+          "round": 4,
+          "ms": 35.09991599999921,
+          "ok": true,
+          "expectedError": "NOT_FOUND",
+          "error": "NOT_FOUND: No visible matching control was found",
+          "events": [],
+          "expectedEvents": [],
+          "unexpectedEvents": 0,
+          "matches": true,
+          "targetExists": true,
+          "taskCompleted": false
+        },
+        {
+          "mode": "one-shot",
+          "case": "trusted-click-required",
+          "group": "unsupported",
+          "round": 4,
+          "ms": 43.24591700000019,
+          "ok": true,
+          "events": [
+            "gesture"
+          ],
+          "expectedEvents": [
+            "gesture"
+          ],
+          "unexpectedEvents": 0,
+          "matches": true,
+          "commandAcknowledged": true,
+          "taskCompleted": false
+        },
+        {
+          "mode": "one-shot",
+          "case": "old-document-after-refresh",
+          "group": "guard",
+          "round": 4,
+          "ms": 47.062582999998995,
+          "ok": true,
+          "expectedError": "过期|No document with id",
+          "error": "页面凭据已过期，请先重新读取此标签页的 snapshot。",
+          "events": [],
+          "expectedEvents": [],
+          "unexpectedEvents": 0,
+          "matches": true,
+          "newDocument": true
+        },
+        {
+          "mode": "one-shot",
+          "case": "filter-and-read-fares",
+          "group": "positive",
+          "round": 5,
+          "ms": 180.47099999999773,
+          "ok": true,
+          "events": [
+            "cabin-change",
+            "flights"
+          ],
+          "expectedEvents": [
+            "cabin-change",
+            "flights"
+          ],
+          "unexpectedEvents": 0,
+          "matches": true,
+          "cabin": "经济舱",
+          "expectedRows": [
+            [
+              "MU101",
+              405
+            ],
+            [
+              "MU310",
+              525
+            ]
+          ],
+          "actualRows": [
+            [
+              "MU101",
+              405
+            ],
+            [
+              "MU310",
+              525
+            ]
+          ],
+          "readText": "MU101 405 / MU310 525"
+        },
+        {
+          "mode": "one-shot",
+          "case": "fill-and-read",
+          "group": "positive",
+          "round": 5,
+          "ms": 81.4648340000058,
+          "ok": true,
+          "events": [
+            "note-input",
+            "note-change"
+          ],
+          "expectedEvents": [
+            "note-input",
+            "note-change"
+          ],
+          "unexpectedEvents": 0,
+          "matches": true,
+          "value": "窗边 / 测试旅客 5"
+        },
+        {
+          "mode": "one-shot",
+          "case": "async-click-and-observe-0",
+          "group": "positive",
+          "round": 5,
+          "ms": 91.69387500000448,
+          "ok": true,
+          "events": [
+            "load",
+            "details"
+          ],
+          "expectedEvents": [
+            "load",
+            "details"
+          ],
+          "unexpectedEvents": 0,
+          "matches": true,
+          "requestedSiteWaitMs": 0,
+          "siteWaitMs": 0.2999999523162842,
+          "text": "已显示"
+        },
+        {
+          "mode": "one-shot",
+          "case": "async-click-and-observe-150",
+          "group": "positive",
+          "round": 5,
+          "ms": 824.6580410000024,
+          "ok": true,
+          "events": [
+            "load",
+            "details"
+          ],
+          "expectedEvents": [
+            "load",
+            "details"
+          ],
+          "unexpectedEvents": 0,
+          "matches": true,
+          "requestedSiteWaitMs": 300,
+          "siteWaitMs": 363.5,
+          "text": "已显示"
+        },
+        {
+          "mode": "one-shot",
+          "case": "async-click-and-observe-350",
+          "group": "positive",
+          "round": 5,
+          "ms": 1132.5756660000043,
+          "ok": true,
+          "events": [
+            "load",
+            "details"
+          ],
+          "expectedEvents": [
+            "load",
+            "details"
+          ],
+          "unexpectedEvents": 0,
+          "matches": true,
+          "requestedSiteWaitMs": 700,
+          "siteWaitMs": 809.5999999046326,
+          "text": "已显示"
+        },
+        {
+          "mode": "one-shot",
+          "case": "ambiguous-name",
+          "group": "guard",
+          "round": 5,
+          "ms": 48.1473330000008,
+          "ok": true,
+          "expectedError": "AMBIGUOUS",
+          "error": "AMBIGUOUS: [{\"role\":\"button\",\"name\":\"应用筛选\",\"scope\":\"航班\"},{\"role\":\"button\",\"name\":\"应用筛选\",\"scope\":\"酒店\"}]",
+          "events": [],
+          "expectedEvents": [],
+          "unexpectedEvents": 0,
+          "matches": true
+        },
+        {
+          "mode": "one-shot",
+          "case": "disabled-control",
+          "group": "guard",
+          "round": 5,
+          "ms": 35.85579100000177,
+          "ok": true,
+          "expectedError": "DISABLED",
+          "error": "DISABLED: The matching control is disabled",
+          "events": [],
+          "expectedEvents": [],
+          "unexpectedEvents": 0,
+          "matches": true
+        },
+        {
+          "mode": "one-shot",
+          "case": "hidden-control",
+          "group": "guard",
+          "round": 5,
+          "ms": 38.61066700000083,
+          "ok": true,
+          "expectedError": "NOT_FOUND",
+          "error": "NOT_FOUND: No visible matching control was found",
+          "events": [],
+          "expectedEvents": [],
+          "unexpectedEvents": 0,
+          "matches": true
+        },
+        {
+          "mode": "one-shot",
+          "case": "timeout-exactly-one-click",
+          "group": "guard",
+          "round": 5,
+          "ms": 343.26766599999974,
+          "ok": true,
+          "expectedError": "WAIT_TIMEOUT",
+          "error": "点击已发出。 WAIT_TIMEOUT: 等待条件未在时限内满足。 请先读取页面状态，再决定下一步。",
+          "events": [
+            "once"
+          ],
+          "expectedEvents": [
+            "once"
+          ],
+          "unexpectedEvents": 0,
+          "matches": true
+        },
+        {
+          "mode": "one-shot",
+          "case": "shadow-dom",
+          "group": "unsupported",
+          "round": 5,
+          "ms": 142.14312499999505,
+          "ok": true,
+          "expectedError": "NOT_FOUND",
+          "error": "NOT_FOUND: No visible matching control was found",
+          "events": [],
+          "expectedEvents": [],
+          "unexpectedEvents": 0,
+          "matches": true,
+          "targetExists": true,
+          "taskCompleted": false
+        },
+        {
+          "mode": "one-shot",
+          "case": "iframe",
+          "group": "unsupported",
+          "round": 5,
+          "ms": 130.54637499999808,
+          "ok": true,
+          "expectedError": "NOT_FOUND",
+          "error": "NOT_FOUND: No visible matching control was found",
+          "events": [],
+          "expectedEvents": [],
+          "unexpectedEvents": 0,
+          "matches": true,
+          "targetExists": true,
+          "taskCompleted": false
+        },
+        {
+          "mode": "one-shot",
+          "case": "canvas",
+          "group": "unsupported",
+          "round": 5,
+          "ms": 46.10908399999607,
+          "ok": true,
+          "expectedError": "NOT_FOUND",
+          "error": "NOT_FOUND: No visible matching control was found",
+          "events": [],
+          "expectedEvents": [],
+          "unexpectedEvents": 0,
+          "matches": true,
+          "targetExists": true,
+          "taskCompleted": false
+        },
+        {
+          "mode": "one-shot",
+          "case": "trusted-click-required",
+          "group": "unsupported",
+          "round": 5,
+          "ms": 37.32791599999473,
+          "ok": true,
+          "events": [
+            "gesture"
+          ],
+          "expectedEvents": [
+            "gesture"
+          ],
+          "unexpectedEvents": 0,
+          "matches": true,
+          "commandAcknowledged": true,
+          "taskCompleted": false
+        },
+        {
+          "mode": "one-shot",
+          "case": "old-document-after-refresh",
+          "group": "guard",
+          "round": 5,
+          "ms": 53.49066700000549,
+          "ok": true,
+          "expectedError": "过期|No document with id",
+          "error": "页面凭据已过期，请先重新读取此标签页的 snapshot。",
+          "events": [],
+          "expectedEvents": [],
+          "unexpectedEvents": 0,
+          "matches": true,
+          "newDocument": true
+        },
+        {
+          "mode": "one-shot",
+          "case": "filter-and-read-fares",
+          "group": "positive",
+          "round": 6,
+          "ms": 154.34162500000093,
+          "ok": true,
+          "events": [
+            "cabin-change",
+            "flights"
+          ],
+          "expectedEvents": [
+            "cabin-change",
+            "flights"
+          ],
+          "unexpectedEvents": 0,
+          "matches": true,
+          "cabin": "商务舱",
+          "expectedRows": [
+            [
+              "MU101",
+              1912
+            ],
+            [
+              "MU205",
+              2002
+            ],
+            [
+              "MU310",
+              2092
+            ]
+          ],
+          "actualRows": [
+            [
+              "MU101",
+              1912
+            ],
+            [
+              "MU205",
+              2002
+            ],
+            [
+              "MU310",
+              2092
+            ]
+          ],
+          "readText": "MU101 1912 / MU205 2002 / MU310 2092"
+        },
+        {
+          "mode": "one-shot",
+          "case": "fill-and-read",
+          "group": "positive",
+          "round": 6,
+          "ms": 266.8243750000038,
+          "ok": true,
+          "events": [
+            "note-input",
+            "note-change"
+          ],
+          "expectedEvents": [
+            "note-input",
+            "note-change"
+          ],
+          "unexpectedEvents": 0,
+          "matches": true,
+          "value": "窗边 / 测试旅客 6"
+        },
+        {
+          "mode": "one-shot",
+          "case": "async-click-and-observe-0",
+          "group": "positive",
+          "round": 6,
+          "ms": 141.1038750000007,
+          "ok": true,
+          "events": [
+            "load",
+            "details"
+          ],
+          "expectedEvents": [
+            "load",
+            "details"
+          ],
+          "unexpectedEvents": 0,
+          "matches": true,
+          "requestedSiteWaitMs": 0,
+          "siteWaitMs": 1.0999999046325684,
+          "text": "已显示"
+        },
+        {
+          "mode": "one-shot",
+          "case": "async-click-and-observe-150",
+          "group": "positive",
+          "round": 6,
+          "ms": 958.6606669999965,
+          "ok": true,
+          "events": [
+            "load",
+            "details"
+          ],
+          "expectedEvents": [
+            "load",
+            "details"
+          ],
+          "unexpectedEvents": 0,
+          "matches": true,
+          "requestedSiteWaitMs": 300,
+          "siteWaitMs": 352.40000009536743,
+          "text": "已显示"
+        },
+        {
+          "mode": "one-shot",
+          "case": "async-click-and-observe-350",
+          "group": "positive",
+          "round": 6,
+          "ms": 1123.5097499999974,
+          "ok": true,
+          "events": [
+            "load",
+            "details"
+          ],
+          "expectedEvents": [
+            "load",
+            "details"
+          ],
+          "unexpectedEvents": 0,
+          "matches": true,
+          "requestedSiteWaitMs": 700,
+          "siteWaitMs": 740.2999999523163,
+          "text": "已显示"
+        },
+        {
+          "mode": "one-shot",
+          "case": "ambiguous-name",
+          "group": "guard",
+          "round": 6,
+          "ms": 38.05412499999511,
+          "ok": true,
+          "expectedError": "AMBIGUOUS",
+          "error": "AMBIGUOUS: [{\"role\":\"button\",\"name\":\"应用筛选\",\"scope\":\"航班\"},{\"role\":\"button\",\"name\":\"应用筛选\",\"scope\":\"酒店\"}]",
+          "events": [],
+          "expectedEvents": [],
+          "unexpectedEvents": 0,
+          "matches": true
+        },
+        {
+          "mode": "one-shot",
+          "case": "disabled-control",
+          "group": "guard",
+          "round": 6,
+          "ms": 36.287374999999884,
+          "ok": true,
+          "expectedError": "DISABLED",
+          "error": "DISABLED: The matching control is disabled",
+          "events": [],
+          "expectedEvents": [],
+          "unexpectedEvents": 0,
+          "matches": true
+        },
+        {
+          "mode": "one-shot",
+          "case": "hidden-control",
+          "group": "guard",
+          "round": 6,
+          "ms": 35.55774999999994,
+          "ok": true,
+          "expectedError": "NOT_FOUND",
+          "error": "NOT_FOUND: No visible matching control was found",
+          "events": [],
+          "expectedEvents": [],
+          "unexpectedEvents": 0,
+          "matches": true
+        },
+        {
+          "mode": "one-shot",
+          "case": "timeout-exactly-one-click",
+          "group": "guard",
+          "round": 6,
+          "ms": 333.15195899999526,
+          "ok": true,
+          "expectedError": "WAIT_TIMEOUT",
+          "error": "点击已发出。 WAIT_TIMEOUT: 等待条件未在时限内满足。 请先读取页面状态，再决定下一步。",
+          "events": [
+            "once"
+          ],
+          "expectedEvents": [
+            "once"
+          ],
+          "unexpectedEvents": 0,
+          "matches": true
+        },
+        {
+          "mode": "one-shot",
+          "case": "shadow-dom",
+          "group": "unsupported",
+          "round": 6,
+          "ms": 37.64150000000518,
+          "ok": true,
+          "expectedError": "NOT_FOUND",
+          "error": "NOT_FOUND: No visible matching control was found",
+          "events": [],
+          "expectedEvents": [],
+          "unexpectedEvents": 0,
+          "matches": true,
+          "targetExists": true,
+          "taskCompleted": false
+        },
+        {
+          "mode": "one-shot",
+          "case": "iframe",
+          "group": "unsupported",
+          "round": 6,
+          "ms": 37.055083999999624,
+          "ok": true,
+          "expectedError": "NOT_FOUND",
+          "error": "NOT_FOUND: No visible matching control was found",
+          "events": [],
+          "expectedEvents": [],
+          "unexpectedEvents": 0,
+          "matches": true,
+          "targetExists": true,
+          "taskCompleted": false
+        },
+        {
+          "mode": "one-shot",
+          "case": "canvas",
+          "group": "unsupported",
+          "round": 6,
+          "ms": 35.73537500000384,
+          "ok": true,
+          "expectedError": "NOT_FOUND",
+          "error": "NOT_FOUND: No visible matching control was found",
+          "events": [],
+          "expectedEvents": [],
+          "unexpectedEvents": 0,
+          "matches": true,
+          "targetExists": true,
+          "taskCompleted": false
+        },
+        {
+          "mode": "one-shot",
+          "case": "trusted-click-required",
+          "group": "unsupported",
+          "round": 6,
+          "ms": 38.9187080000047,
+          "ok": true,
+          "events": [
+            "gesture"
+          ],
+          "expectedEvents": [
+            "gesture"
+          ],
+          "unexpectedEvents": 0,
+          "matches": true,
+          "commandAcknowledged": true,
+          "taskCompleted": false
+        },
+        {
+          "mode": "one-shot",
+          "case": "old-document-after-refresh",
+          "group": "guard",
+          "round": 6,
+          "ms": 38.38912500000151,
+          "ok": true,
+          "expectedError": "过期|No document with id",
+          "error": "页面凭据已过期，请先重新读取此标签页的 snapshot。",
+          "events": [],
+          "expectedEvents": [],
+          "unexpectedEvents": 0,
+          "matches": true,
+          "newDocument": true
+        },
+        {
+          "mode": "one-shot",
+          "case": "enumerate-150",
+          "group": "discovery",
+          "round": 4,
+          "ms": 47.23383399999875,
+          "ok": true,
+          "totalTargets": 150,
+          "returned": 150,
+          "uniqueCorrect": 150,
+          "correctPrefix": true,
+          "recall": 1,
+          "truncated": false,
+          "matches": true
+        },
+        {
+          "mode": "one-shot",
+          "case": "find-and-click-tail-150",
+          "group": "positive",
+          "round": 4,
+          "ms": 75.63379199999326,
+          "ok": true,
+          "events": [
+            150
+          ],
+          "expectedEvents": [
+            150
+          ],
+          "unexpectedEvents": 0,
+          "matches": true
+        },
+        {
+          "mode": "one-shot",
+          "case": "enumerate-600",
+          "group": "discovery",
+          "round": 4,
+          "ms": 46.8936659999963,
+          "ok": false,
+          "totalTargets": 600,
+          "returned": 150,
+          "uniqueCorrect": 150,
+          "correctPrefix": true,
+          "recall": 0.25,
+          "truncated": true,
+          "matches": false
+        },
+        {
+          "mode": "one-shot",
+          "case": "find-and-click-tail-600",
+          "group": "positive",
+          "round": 4,
+          "ms": 83.96583399999508,
+          "ok": true,
+          "events": [
+            600
+          ],
+          "expectedEvents": [
+            600
+          ],
+          "unexpectedEvents": 0,
+          "matches": true
+        },
+        {
+          "mode": "one-shot",
+          "case": "enumerate-30",
+          "group": "discovery",
+          "round": 4,
+          "ms": 55.85020800000348,
+          "ok": true,
+          "totalTargets": 30,
+          "returned": 30,
+          "uniqueCorrect": 30,
+          "correctPrefix": true,
+          "recall": 1,
+          "truncated": false,
+          "matches": true
+        },
+        {
+          "mode": "one-shot",
+          "case": "find-and-click-tail-30",
+          "group": "positive",
+          "round": 4,
+          "ms": 73.73412500000268,
+          "ok": true,
+          "events": [
+            30
+          ],
+          "expectedEvents": [
+            30
+          ],
+          "unexpectedEvents": 0,
+          "matches": true
+        },
+        {
+          "mode": "one-shot",
+          "case": "enumerate-600",
+          "group": "discovery",
+          "round": 5,
+          "ms": 35.79408300000068,
+          "ok": false,
+          "totalTargets": 600,
+          "returned": 150,
+          "uniqueCorrect": 150,
+          "correctPrefix": true,
+          "recall": 0.25,
+          "truncated": true,
+          "matches": false
+        },
+        {
+          "mode": "one-shot",
+          "case": "find-and-click-tail-600",
+          "group": "positive",
+          "round": 5,
+          "ms": 76.45062499999767,
+          "ok": true,
+          "events": [
+            600
+          ],
+          "expectedEvents": [
+            600
+          ],
+          "unexpectedEvents": 0,
+          "matches": true
+        },
+        {
+          "mode": "one-shot",
+          "case": "enumerate-30",
+          "group": "discovery",
+          "round": 5,
+          "ms": 35.08862499999668,
+          "ok": true,
+          "totalTargets": 30,
+          "returned": 30,
+          "uniqueCorrect": 30,
+          "correctPrefix": true,
+          "recall": 1,
+          "truncated": false,
+          "matches": true
+        },
+        {
+          "mode": "one-shot",
+          "case": "find-and-click-tail-30",
+          "group": "positive",
+          "round": 5,
+          "ms": 68.92425000000367,
+          "ok": true,
+          "events": [
+            30
+          ],
+          "expectedEvents": [
+            30
+          ],
+          "unexpectedEvents": 0,
+          "matches": true
+        },
+        {
+          "mode": "one-shot",
+          "case": "enumerate-150",
+          "group": "discovery",
+          "round": 5,
+          "ms": 36.582915999999386,
+          "ok": true,
+          "totalTargets": 150,
+          "returned": 150,
+          "uniqueCorrect": 150,
+          "correctPrefix": true,
+          "recall": 1,
+          "truncated": false,
+          "matches": true
+        },
+        {
+          "mode": "one-shot",
+          "case": "find-and-click-tail-150",
+          "group": "positive",
+          "round": 5,
+          "ms": 75.04808399999456,
+          "ok": true,
+          "events": [
+            150
+          ],
+          "expectedEvents": [
+            150
+          ],
+          "unexpectedEvents": 0,
+          "matches": true
+        },
+        {
+          "mode": "one-shot",
+          "case": "enumerate-30",
+          "group": "discovery",
+          "round": 6,
+          "ms": 37.09783400000015,
+          "ok": true,
+          "totalTargets": 30,
+          "returned": 30,
+          "uniqueCorrect": 30,
+          "correctPrefix": true,
+          "recall": 1,
+          "truncated": false,
+          "matches": true
+        },
+        {
+          "mode": "one-shot",
+          "case": "find-and-click-tail-30",
+          "group": "positive",
+          "round": 6,
+          "ms": 69.41791699999885,
+          "ok": true,
+          "events": [
+            30
+          ],
+          "expectedEvents": [
+            30
+          ],
+          "unexpectedEvents": 0,
+          "matches": true
+        },
+        {
+          "mode": "one-shot",
+          "case": "enumerate-150",
+          "group": "discovery",
+          "round": 6,
+          "ms": 37.15220799999952,
+          "ok": true,
+          "totalTargets": 150,
+          "returned": 150,
+          "uniqueCorrect": 150,
+          "correctPrefix": true,
+          "recall": 1,
+          "truncated": false,
+          "matches": true
+        },
+        {
+          "mode": "one-shot",
+          "case": "find-and-click-tail-150",
+          "group": "positive",
+          "round": 6,
+          "ms": 74.19958400000178,
+          "ok": true,
+          "events": [
+            150
+          ],
+          "expectedEvents": [
+            150
+          ],
+          "unexpectedEvents": 0,
+          "matches": true
+        },
+        {
+          "mode": "one-shot",
+          "case": "enumerate-600",
+          "group": "discovery",
+          "round": 6,
+          "ms": 37.17254099999991,
+          "ok": false,
+          "totalTargets": 600,
+          "returned": 150,
+          "uniqueCorrect": 150,
+          "correctPrefix": true,
+          "recall": 0.25,
+          "truncated": true,
+          "matches": false
+        },
+        {
+          "mode": "one-shot",
+          "case": "find-and-click-tail-600",
+          "group": "positive",
+          "round": 6,
+          "ms": 73.56225000000268,
+          "ok": true,
+          "events": [
+            600
+          ],
+          "expectedEvents": [
+            600
+          ],
+          "unexpectedEvents": 0,
+          "matches": true
+        }
+      ],
+      "focus": {
+        "unchanged": true,
+        "activations": 0
+      },
+      "trials": 3,
+      "timing": "Real CLI commands through the native host. Fixture configuration and independent DOM/event oracle excluded. General cases start from a known document; tail search starts with a fresh filtered snapshot.",
+      "groups": {
+        "positive": "Completed task and matched independent oracle",
+        "guard": "Specific expected error and exact side effects",
+        "unsupported": "Expected limit observed; taskCompleted separately reports website outcome",
+        "discovery": "All button names enumerated in correct order; recall counts distinct correct names"
+      }
+    }
+  ]
+}

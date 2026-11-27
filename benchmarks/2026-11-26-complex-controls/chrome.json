@@ -1,0 +1,92 @@
+{
+  "browser": "Chrome/156.0.8078.4",
+  "finished": "2026-11-25T15:01:04.767Z",
+  "tests": [
+    {
+      "name": "List matching controls across main document, component and frame",
+      "events": []
+    },
+    {
+      "name": "Unscoped duplicate rejected before clicking",
+      "events": []
+    },
+    {
+      "name": "Two Search buttons have different observable ancestor roles",
+      "events": []
+    },
+    {
+      "name": "Submit the unnamed flight form and read its own result",
+      "events": [
+        "flight search"
+      ]
+    },
+    {
+      "name": "Click and observe in Component controls",
+      "events": [
+        "shadow"
+      ]
+    },
+    {
+      "name": "Click and observe in Cabin selector",
+      "events": [
+        "frame"
+      ]
+    },
+    {
+      "name": "Click independently in main document",
+      "events": [
+        "main"
+      ]
+    },
+    {
+      "name": "Fill and read child input",
+      "events": []
+    },
+    {
+      "name": "Click in nested same-origin frame",
+      "events": [
+        "nested"
+      ]
+    },
+    {
+      "name": "Exclude other port",
+      "events": []
+    },
+    {
+      "name": "Exclude same-origin grandchild behind other port",
+      "events": []
+    },
+    {
+      "name": "Exclude opaque sandbox",
+      "events": []
+    },
+    {
+      "name": "Exclude hidden iframe",
+      "events": []
+    },
+    {
+      "name": "Old snapshot rejected after child reload",
+      "events": []
+    },
+    {
+      "name": "Refresh does not revive the old snapshot",
+      "events": []
+    },
+    {
+      "name": "Fresh snapshot operates on replacement document",
+      "events": [
+        "frame"
+      ]
+    },
+    {
+      "name": "Child reload during observation cannot confirm a replacement result",
+      "events": [
+        "refresh"
+      ]
+    }
+  ],
+  "focus": {
+    "unchanged": true,
+    "activations": 0
+  }
+}

@@ -1,0 +1,5268 @@
+{
+  "started": "2026-11-25T14:36:45.319Z",
+  "finished": "2026-11-25T14:36:52.453Z",
+  "browser": "Chrome/156.0.8078.4",
+  "os": "darwin 27.0.0",
+  "cpu": "Apple M4",
+  "node": "v24.14.0",
+  "readyMs": 31.79187499999989,
+  "coldFirstTaskMs": 36.91483300000027,
+  "coldFirstTaskOK": true,
+  "streamExitCode": 0,
+  "summary": {
+    "mouse-use": {
+      "attempts": 36,
+      "correct": 36,
+      "medianMs": 68.6564370000001,
+      "p95Ms": 101.74429200000031,
+      "foregroundUnchanged": 36,
+      "activations": 0
+    },
+    "playwright-role": {
+      "attempts": 36,
+      "correct": 36,
+      "medianMs": 33.577167000000145,
+      "p95Ms": 37.54512500000055,
+      "foregroundUnchanged": 36,
+      "activations": 0
+    },
+    "mouse-use-stream": {
+      "attempts": 36,
+      "correct": 36,
+      "medianMs": 4.574687499999527,
+      "p95Ms": 6.399042000000009,
+      "foregroundUnchanged": 36,
+      "activations": 0
+    }
+  },
+  "samples": [
+    {
+      "mode": "mouse-use",
+      "case": "ascending",
+      "round": 1,
+      "ms": 70.58762500000012,
+      "ok": true,
+      "correctClick": true,
+      "correctRows": true,
+      "correctRead": true,
+      "expected": [
+        "Pearl",
+        "Robin",
+        "Delta",
+        "Cedar",
+        "Atlas",
+        "Tiger",
+        "Maple",
+        "Birch"
+      ],
+      "observed": [
+        "Pearl",
+        "Robin",
+        "Delta",
+        "Cedar",
+        "Atlas",
+        "Tiger",
+        "Maple",
+        "Birch"
+      ],
+      "actual": [
+        "Pearl",
+        "Robin",
+        "Delta",
+        "Cedar",
+        "Atlas",
+        "Tiger",
+        "Maple",
+        "Birch"
+      ],
+      "clicks": [
+        "ascending"
+      ],
+      "focus": {
+        "unchanged": true,
+        "activations": 0
+      }
+    },
+    {
+      "mode": "playwright-role",
+      "case": "ascending",
+      "round": 1,
+      "ms": 35.39079200000015,
+      "ok": true,
+      "correctClick": true,
+      "correctRows": true,
+      "correctRead": true,
+      "expected": [
+        "Pearl",
+        "Robin",
+        "Delta",
+        "Cedar",
+        "Atlas",
+        "Tiger",
+        "Maple",
+        "Birch"
+      ],
+      "observed": [
+        "Pearl",
+        "Robin",
+        "Delta",
+        "Cedar",
+        "Atlas",
+        "Tiger",
+        "Maple",
+        "Birch"
+      ],
+      "actual": [
+        "Pearl",
+        "Robin",
+        "Delta",
+        "Cedar",
+        "Atlas",
+        "Tiger",
+        "Maple",
+        "Birch"
+      ],
+      "clicks": [
+        "ascending"
+      ],
+      "focus": {
+        "unchanged": true,
+        "activations": 0
+      }
+    },
+    {
+      "mode": "mouse-use-stream",
+      "case": "ascending",
+      "round": 1,
+      "ms": 5.479207999999744,
+      "ok": true,
+      "correctClick": true,
+      "correctRows": true,
+      "correctRead": true,
+      "expected": [
+        "Pearl",
+        "Robin",
+        "Delta",
+        "Cedar",
+        "Atlas",
+        "Tiger",
+        "Maple",
+        "Birch"
+      ],
+      "observed": [
+        "Pearl",
+        "Robin",
+        "Delta",
+        "Cedar",
+        "Atlas",
+        "Tiger",
+        "Maple",
+        "Birch"
+      ],
+      "actual": [
+        "Pearl",
+        "Robin",
+        "Delta",
+        "Cedar",
+        "Atlas",
+        "Tiger",
+        "Maple",
+        "Birch"
+      ],
+      "clicks": [
+        "ascending"
+      ],
+      "focus": {
+        "unchanged": true,
+        "activations": 0
+      }
+    },
+    {
+      "mode": "mouse-use",
+      "case": "descending",
+      "round": 2,
+      "ms": 68.94604100000015,
+      "ok": true,
+      "correctClick": true,
+      "correctRows": true,
+      "correctRead": true,
+      "expected": [
+        "Birch",
+        "Maple",
+        "Tiger",
+        "Cedar",
+        "Atlas",
+        "Delta",
+        "Robin",
+        "Pearl"
+      ],
+      "observed": [
+        "Birch",
+        "Maple",
+        "Tiger",
+        "Cedar",
+        "Atlas",
+        "Delta",
+        "Robin",
+        "Pearl"
+      ],
+      "actual": [
+        "Birch",
+        "Maple",
+        "Tiger",
+        "Cedar",
+        "Atlas",
+        "Delta",
+        "Robin",
+        "Pearl"
+      ],
+      "clicks": [
+        "descending"
+      ],
+      "focus": {
+        "unchanged": true,
+        "activations": 0
+      }
+    },
+    {
+      "mode": "playwright-role",
+      "case": "descending",
+      "round": 2,
+      "ms": 28.018792000000303,
+      "ok": true,
+      "correctClick": true,
+      "correctRows": true,
+      "correctRead": true,
+      "expected": [
+        "Birch",
+        "Maple",
+        "Tiger",
+        "Cedar",
+        "Atlas",
+        "Delta",
+        "Robin",
+        "Pearl"
+      ],
+      "observed": [
+        "Birch",
+        "Maple",
+        "Tiger",
+        "Cedar",
+        "Atlas",
+        "Delta",
+        "Robin",
+        "Pearl"
+      ],
+      "actual": [
+        "Birch",
+        "Maple",
+        "Tiger",
+        "Cedar",
+        "Atlas",
+        "Delta",
+        "Robin",
+        "Pearl"
+      ],
+      "clicks": [
+        "descending"
+      ],
+      "focus": {
+        "unchanged": true,
+        "activations": 0
+      }
+    },
+    {
+      "mode": "mouse-use-stream",
+      "case": "descending",
+      "round": 2,
+      "ms": 4.4347499999998945,
+      "ok": true,
+      "correctClick": true,
+      "correctRows": true,
+      "correctRead": true,
+      "expected": [
+        "Birch",
+        "Maple",
+        "Tiger",
+        "Cedar",
+        "Atlas",
+        "Delta",
+        "Robin",
+        "Pearl"
+      ],
+      "observed": [
+        "Birch",
+        "Maple",
+        "Tiger",
+        "Cedar",
+        "Atlas",
+        "Delta",
+        "Robin",
+        "Pearl"
+      ],
+      "actual": [
+        "Birch",
+        "Maple",
+        "Tiger",
+        "Cedar",
+        "Atlas",
+        "Delta",
+        "Robin",
+        "Pearl"
+      ],
+      "clicks": [
+        "descending"
+      ],
+      "focus": {
+        "unchanged": true,
+        "activations": 0
+      }
+    },
+    {
+      "mode": "mouse-use",
+      "case": "departure",
+      "round": 3,
+      "ms": 71.0667910000002,
+      "ok": true,
+      "correctClick": true,
+      "correctRows": true,
+      "correctRead": true,
+      "expected": [
+        "Maple",
+        "Birch",
+        "Tiger",
+        "Atlas",
+        "Delta",
+        "Cedar",
+        "Robin",
+        "Pearl"
+      ],
+      "observed": [
+        "Maple",
+        "Birch",
+        "Tiger",
+        "Atlas",
+        "Delta",
+        "Cedar",
+        "Robin",
+        "Pearl"
+      ],
+      "actual": [
+        "Maple",
+        "Birch",
+        "Tiger",
+        "Atlas",
+        "Delta",
+        "Cedar",
+        "Robin",
+        "Pearl"
+      ],
+      "clicks": [
+        "departure"
+      ],
+      "focus": {
+        "unchanged": true,
+        "activations": 0
+      }
+    },
+    {
+      "mode": "playwright-role",
+      "case": "departure",
+      "round": 3,
+      "ms": 32.53695800000014,
+      "ok": true,
+      "correctClick": true,
+      "correctRows": true,
+      "correctRead": true,
+      "expected": [
+        "Maple",
+        "Birch",
+        "Tiger",
+        "Atlas",
+        "Delta",
+        "Cedar",
+        "Robin",
+        "Pearl"
+      ],
+      "observed": [
+        "Maple",
+        "Birch",
+        "Tiger",
+        "Atlas",
+        "Delta",
+        "Cedar",
+        "Robin",
+        "Pearl"
+      ],
+      "actual": [
+        "Maple",
+        "Birch",
+        "Tiger",
+        "Atlas",
+        "Delta",
+        "Cedar",
+        "Robin",
+        "Pearl"
+      ],
+      "clicks": [
+        "departure"
+      ],
+      "focus": {
+        "unchanged": true,
+        "activations": 0
+      }
+    },
+    {
+      "mode": "mouse-use-stream",
+      "case": "departure",
+      "round": 3,
+      "ms": 4.4650000000001455,
+      "ok": true,
+      "correctClick": true,
+      "correctRows": true,
+      "correctRead": true,
+      "expected": [
+        "Maple",
+        "Birch",
+        "Tiger",
+        "Atlas",
+        "Delta",
+        "Cedar",
+        "Robin",
+        "Pearl"
+      ],
+      "observed": [
+        "Maple",
+        "Birch",
+        "Tiger",
+        "Atlas",
+        "Delta",
+        "Cedar",
+        "Robin",
+        "Pearl"
+      ],
+      "actual": [
+        "Maple",
+        "Birch",
+        "Tiger",
+        "Atlas",
+        "Delta",
+        "Cedar",
+        "Robin",
+        "Pearl"
+      ],
+      "clicks": [
+        "departure"
+      ],
+      "focus": {
+        "unchanged": true,
+        "activations": 0
+      }
+    },
+    {
+      "mode": "playwright-role",
+      "case": "ascending",
+      "round": 4,
+      "ms": 32.4505409999997,
+      "ok": true,
+      "correctClick": true,
+      "correctRows": true,
+      "correctRead": true,
+      "expected": [
+        "Pearl",
+        "Robin",
+        "Delta",
+        "Atlas",
+        "Cedar",
+        "Tiger",
+        "Maple",
+        "Birch"
+      ],
+      "observed": [
+        "Pearl",
+        "Robin",
+        "Delta",
+        "Atlas",
+        "Cedar",
+        "Tiger",
+        "Maple",
+        "Birch"
+      ],
+      "actual": [
+        "Pearl",
+        "Robin",
+        "Delta",
+        "Atlas",
+        "Cedar",
+        "Tiger",
+        "Maple",
+        "Birch"
+      ],
+      "clicks": [
+        "ascending"
+      ],
+      "focus": {
+        "unchanged": true,
+        "activations": 0
+      }
+    },
+    {
+      "mode": "mouse-use-stream",
+      "case": "ascending",
+      "round": 4,
+      "ms": 5.646291999999903,
+      "ok": true,
+      "correctClick": true,
+      "correctRows": true,
+      "correctRead": true,
+      "expected": [
+        "Pearl",
+        "Robin",
+        "Delta",
+        "Atlas",
+        "Cedar",
+        "Tiger",
+        "Maple",
+        "Birch"
+      ],
+      "observed": [
+        "Pearl",
+        "Robin",
+        "Delta",
+        "Atlas",
+        "Cedar",
+        "Tiger",
+        "Maple",
+        "Birch"
+      ],
+      "actual": [
+        "Pearl",
+        "Robin",
+        "Delta",
+        "Atlas",
+        "Cedar",
+        "Tiger",
+        "Maple",
+        "Birch"
+      ],
+      "clicks": [
+        "ascending"
+      ],
+      "focus": {
+        "unchanged": true,
+        "activations": 0
+      }
+    },
+    {
+      "mode": "mouse-use",
+      "case": "ascending",
+      "round": 4,
+      "ms": 67.14479100000017,
+      "ok": true,
+      "correctClick": true,
+      "correctRows": true,
+      "correctRead": true,
+      "expected": [
+        "Pearl",
+        "Robin",
+        "Delta",
+        "Atlas",
+        "Cedar",
+        "Tiger",
+        "Maple",
+        "Birch"
+      ],
+      "observed": [
+        "Pearl",
+        "Robin",
+        "Delta",
+        "Atlas",
+        "Cedar",
+        "Tiger",
+        "Maple",
+        "Birch"
+      ],
+      "actual": [
+        "Pearl",
+        "Robin",
+        "Delta",
+        "Atlas",
+        "Cedar",
+        "Tiger",
+        "Maple",
+        "Birch"
+      ],
+      "clicks": [
+        "ascending"
+      ],
+      "focus": {
+        "unchanged": true,
+        "activations": 0
+      }
+    },
+    {
+      "mode": "playwright-role",
+      "case": "descending",
+      "round": 5,
+      "ms": 29.52604199999996,
+      "ok": true,
+      "correctClick": true,
+      "correctRows": true,
+      "correctRead": true,
+      "expected": [
+        "Birch",
+        "Maple",
+        "Tiger",
+        "Atlas",
+        "Cedar",
+        "Delta",
+        "Robin",
+        "Pearl"
+      ],
+      "observed": [
+        "Birch",
+        "Maple",
+        "Tiger",
+        "Atlas",
+        "Cedar",
+        "Delta",
+        "Robin",
+        "Pearl"
+      ],
+      "actual": [
+        "Birch",
+        "Maple",
+        "Tiger",
+        "Atlas",
+        "Cedar",
+        "Delta",
+        "Robin",
+        "Pearl"
+      ],
+      "clicks": [
+        "descending"
+      ],
+      "focus": {
+        "unchanged": true,
+        "activations": 0
+      }
+    },
+    {
+      "mode": "mouse-use-stream",
+      "case": "descending",
+      "round": 5,
+      "ms": 4.111707999999908,
+      "ok": true,
+      "correctClick": true,
+      "correctRows": true,
+      "correctRead": true,
+      "expected": [
+        "Birch",
+        "Maple",
+        "Tiger",
+        "Atlas",
+        "Cedar",
+        "Delta",
+        "Robin",
+        "Pearl"
+      ],
+      "observed": [
+        "Birch",
+        "Maple",
+        "Tiger",
+        "Atlas",
+        "Cedar",
+        "Delta",
+        "Robin",
+        "Pearl"
+      ],
+      "actual": [
+        "Birch",
+        "Maple",
+        "Tiger",
+        "Atlas",
+        "Cedar",
+        "Delta",
+        "Robin",
+        "Pearl"
+      ],
+      "clicks": [
+        "descending"
+      ],
+      "focus": {
+        "unchanged": true,
+        "activations": 0
+      }
+    },
+    {
+      "mode": "mouse-use",
+      "case": "descending",
+      "round": 5,
+      "ms": 65.11224999999968,
+      "ok": true,
+      "correctClick": true,
+      "correctRows": true,
+      "correctRead": true,
+      "expected": [
+        "Birch",
+        "Maple",
+        "Tiger",
+        "Atlas",
+        "Cedar",
+        "Delta",
+        "Robin",
+        "Pearl"
+      ],
+      "observed": [
+        "Birch",
+        "Maple",
+        "Tiger",
+        "Atlas",
+        "Cedar",
+        "Delta",
+        "Robin",
+        "Pearl"
+      ],
+      "actual": [
+        "Birch",
+        "Maple",
+        "Tiger",
+        "Atlas",
+        "Cedar",
+        "Delta",
+        "Robin",
+        "Pearl"
+      ],
+      "clicks": [
+        "descending"
+      ],
+      "focus": {
+        "unchanged": true,
+        "activations": 0
+      }
+    },
+    {
+      "mode": "playwright-role",
+      "case": "departure",
+      "round": 6,
+      "ms": 35.764666000000034,
+      "ok": true,
+      "correctClick": true,
+      "correctRows": true,
+      "correctRead": true,
+      "expected": [
+        "Birch",
+        "Maple",
+        "Tiger",
+        "Atlas",
+        "Delta",
+        "Cedar",
+        "Robin",
+        "Pearl"
+      ],
+      "observed": [
+        "Birch",
+        "Maple",
+        "Tiger",
+        "Atlas",
+        "Delta",
+        "Cedar",
+        "Robin",
+        "Pearl"
+      ],
+      "actual": [
+        "Birch",
+        "Maple",
+        "Tiger",
+        "Atlas",
+        "Delta",
+        "Cedar",
+        "Robin",
+        "Pearl"
+      ],
+      "clicks": [
+        "departure"
+      ],
+      "focus": {
+        "unchanged": true,
+        "activations": 0
+      }
+    },
+    {
+      "mode": "mouse-use-stream",
+      "case": "departure",
+      "round": 6,
+      "ms": 4.322042000000238,
+      "ok": true,
+      "correctClick": true,
+      "correctRows": true,
+      "correctRead": true,
+      "expected": [
+        "Birch",
+        "Maple",
+        "Tiger",
+        "Atlas",
+        "Delta",
+        "Cedar",
+        "Robin",
+        "Pearl"
+      ],
+      "observed": [
+        "Birch",
+        "Maple",
+        "Tiger",
+        "Atlas",
+        "Delta",
+        "Cedar",
+        "Robin",
+        "Pearl"
+      ],
+      "actual": [
+        "Birch",
+        "Maple",
+        "Tiger",
+        "Atlas",
+        "Delta",
+        "Cedar",
+        "Robin",
+        "Pearl"
+      ],
+      "clicks": [
+        "departure"
+      ],
+      "focus": {
+        "unchanged": true,
+        "activations": 0
+      }
+    },
+    {
+      "mode": "mouse-use",
+      "case": "departure",
+      "round": 6,
+      "ms": 65.75145900000007,
+      "ok": true,
+      "correctClick": true,
+      "correctRows": true,
+      "correctRead": true,
+      "expected": [
+        "Birch",
+        "Maple",
+        "Tiger",
+        "Atlas",
+        "Delta",
+        "Cedar",
+        "Robin",
+        "Pearl"
+      ],
+      "observed": [
+        "Birch",
+        "Maple",
+        "Tiger",
+        "Atlas",
+        "Delta",
+        "Cedar",
+        "Robin",
+        "Pearl"
+      ],
+      "actual": [
+        "Birch",
+        "Maple",
+        "Tiger",
+        "Atlas",
+        "Delta",
+        "Cedar",
+        "Robin",
+        "Pearl"
+      ],
+      "clicks": [
+        "departure"
+      ],
+      "focus": {
+        "unchanged": true,
+        "activations": 0
+      }
+    },
+    {
+      "mode": "mouse-use-stream",
+      "case": "ascending",
+      "round": 7,
+      "ms": 4.418667000000369,
+      "ok": true,
+      "correctClick": true,
+      "correctRows": true,
+      "correctRead": true,
+      "expected": [
+        "Robin",
+        "Pearl",
+        "Delta",
+        "Atlas",
+        "Cedar",
+        "Tiger",
+        "Maple",
+        "Birch"
+      ],
+      "observed": [
+        "Robin",
+        "Pearl",
+        "Delta",
+        "Atlas",
+        "Cedar",
+        "Tiger",
+        "Maple",
+        "Birch"
+      ],
+      "actual": [
+        "Robin",
+        "Pearl",
+        "Delta",
+        "Atlas",
+        "Cedar",
+        "Tiger",
+        "Maple",
+        "Birch"
+      ],
+      "clicks": [
+        "ascending"
+      ],
+      "focus": {
+        "unchanged": true,
+        "activations": 0
+      }
+    },
+    {
+      "mode": "mouse-use",
+      "case": "ascending",
+      "round": 7,
+      "ms": 69.81954099999984,
+      "ok": true,
+      "correctClick": true,
+      "correctRows": true,
+      "correctRead": true,
+      "expected": [
+        "Robin",
+        "Pearl",
+        "Delta",
+        "Atlas",
+        "Cedar",
+        "Tiger",
+        "Maple",
+        "Birch"
+      ],
+      "observed": [
+        "Robin",
+        "Pearl",
+        "Delta",
+        "Atlas",
+        "Cedar",
+        "Tiger",
+        "Maple",
+        "Birch"
+      ],
+      "actual": [
+        "Robin",
+        "Pearl",
+        "Delta",
+        "Atlas",
+        "Cedar",
+        "Tiger",
+        "Maple",
+        "Birch"
+      ],
+      "clicks": [
+        "ascending"
+      ],
+      "focus": {
+        "unchanged": true,
+        "activations": 0
+      }
+    },
+    {
+      "mode": "playwright-role",
+      "case": "ascending",
+      "round": 7,
+      "ms": 35.02237500000001,
+      "ok": true,
+      "correctClick": true,
+      "correctRows": true,
+      "correctRead": true,
+      "expected": [
+        "Robin",
+        "Pearl",
+        "Delta",
+        "Atlas",
+        "Cedar",
+        "Tiger",
+        "Maple",
+        "Birch"
+      ],
+      "observed": [
+        "Robin",
+        "Pearl",
+        "Delta",
+        "Atlas",
+        "Cedar",
+        "Tiger",
+        "Maple",
+        "Birch"
+      ],
+      "actual": [
+        "Robin",
+        "Pearl",
+        "Delta",
+        "Atlas",
+        "Cedar",
+        "Tiger",
+        "Maple",
+        "Birch"
+      ],
+      "clicks": [
+        "ascending"
+      ],
+      "focus": {
+        "unchanged": true,
+        "activations": 0
+      }
+    },
+    {
+      "mode": "mouse-use-stream",
+      "case": "descending",
+      "round": 8,
+      "ms": 4.440707999999631,
+      "ok": true,
+      "correctClick": true,
+      "correctRows": true,
+      "correctRead": true,
+      "expected": [
+        "Birch",
+        "Maple",
+        "Tiger",
+        "Atlas",
+        "Cedar",
+        "Delta",
+        "Pearl",
+        "Robin"
+      ],
+      "observed": [
+        "Birch",
+        "Maple",
+        "Tiger",
+        "Atlas",
+        "Cedar",
+        "Delta",
+        "Pearl",
+        "Robin"
+      ],
+      "actual": [
+        "Birch",
+        "Maple",
+        "Tiger",
+        "Atlas",
+        "Cedar",
+        "Delta",
+        "Pearl",
+        "Robin"
+      ],
+      "clicks": [
+        "descending"
+      ],
+      "focus": {
+        "unchanged": true,
+        "activations": 0
+      }
+    },
+    {
+      "mode": "mouse-use",
+      "case": "descending",
+      "round": 8,
+      "ms": 66.65504099999998,
+      "ok": true,
+      "correctClick": true,
+      "correctRows": true,
+      "correctRead": true,
+      "expected": [
+        "Birch",
+        "Maple",
+        "Tiger",
+        "Atlas",
+        "Cedar",
+        "Delta",
+        "Pearl",
+        "Robin"
+      ],
+      "observed": [
+        "Birch",
+        "Maple",
+        "Tiger",
+        "Atlas",
+        "Cedar",
+        "Delta",
+        "Pearl",
+        "Robin"
+      ],
+      "actual": [
+        "Birch",
+        "Maple",
+        "Tiger",
+        "Atlas",
+        "Cedar",
+        "Delta",
+        "Pearl",
+        "Robin"
+      ],
+      "clicks": [
+        "descending"
+      ],
+      "focus": {
+        "unchanged": true,
+        "activations": 0
+      }
+    },
+    {
+      "mode": "playwright-role",
+      "case": "descending",
+      "round": 8,
+      "ms": 33.32854199999974,
+      "ok": true,
+      "correctClick": true,
+      "correctRows": true,
+      "correctRead": true,
+      "expected": [
+        "Birch",
+        "Maple",
+        "Tiger",
+        "Atlas",
+        "Cedar",
+        "Delta",
+        "Pearl",
+        "Robin"
+      ],
+      "observed": [
+        "Birch",
+        "Maple",
+        "Tiger",
+        "Atlas",
+        "Cedar",
+        "Delta",
+        "Pearl",
+        "Robin"
+      ],
+      "actual": [
+        "Birch",
+        "Maple",
+        "Tiger",
+        "Atlas",
+        "Cedar",
+        "Delta",
+        "Pearl",
+        "Robin"
+      ],
+      "clicks": [
+        "descending"
+      ],
+      "focus": {
+        "unchanged": true,
+        "activations": 0
+      }
+    },
+    {
+      "mode": "mouse-use-stream",
+      "case": "departure",
+      "round": 9,
+      "ms": 6.162041000000045,
+      "ok": true,
+      "correctClick": true,
+      "correctRows": true,
+      "correctRead": true,
+      "expected": [
+        "Maple",
+        "Birch",
+        "Tiger",
+        "Atlas",
+        "Delta",
+        "Cedar",
+        "Robin",
+        "Pearl"
+      ],
+      "observed": [
+        "Maple",
+        "Birch",
+        "Tiger",
+        "Atlas",
+        "Delta",
+        "Cedar",
+        "Robin",
+        "Pearl"
+      ],
+      "actual": [
+        "Maple",
+        "Birch",
+        "Tiger",
+        "Atlas",
+        "Delta",
+        "Cedar",
+        "Robin",
+        "Pearl"
+      ],
+      "clicks": [
+        "departure"
+      ],
+      "focus": {
+        "unchanged": true,
+        "activations": 0
+      }
+    },
+    {
+      "mode": "mouse-use",
+      "case": "departure",
+      "round": 9,
+      "ms": 68.36683300000004,
+      "ok": true,
+      "correctClick": true,
+      "correctRows": true,
+      "correctRead": true,
+      "expected": [
+        "Maple",
+        "Birch",
+        "Tiger",
+        "Atlas",
+        "Delta",
+        "Cedar",
+        "Robin",
+        "Pearl"
+      ],
+      "observed": [
+        "Maple",
+        "Birch",
+        "Tiger",
+        "Atlas",
+        "Delta",
+        "Cedar",
+        "Robin",
+        "Pearl"
+      ],
+      "actual": [
+        "Maple",
+        "Birch",
+        "Tiger",
+        "Atlas",
+        "Delta",
+        "Cedar",
+        "Robin",
+        "Pearl"
+      ],
+      "clicks": [
+        "departure"
+      ],
+      "focus": {
+        "unchanged": true,
+        "activations": 0
+      }
+    },
+    {
+      "mode": "playwright-role",
+      "case": "departure",
+      "round": 9,
+      "ms": 27.763832999999977,
+      "ok": true,
+      "correctClick": true,
+      "correctRows": true,
+      "correctRead": true,
+      "expected": [
+        "Maple",
+        "Birch",
+        "Tiger",
+        "Atlas",
+        "Delta",
+        "Cedar",
+        "Robin",
+        "Pearl"
+      ],
+      "observed": [
+        "Maple",
+        "Birch",
+        "Tiger",
+        "Atlas",
+        "Delta",
+        "Cedar",
+        "Robin",
+        "Pearl"
+      ],
+      "actual": [
+        "Maple",
+        "Birch",
+        "Tiger",
+        "Atlas",
+        "Delta",
+        "Cedar",
+        "Robin",
+        "Pearl"
+      ],
+      "clicks": [
+        "departure"
+      ],
+      "focus": {
+        "unchanged": true,
+        "activations": 0
+      }
+    },
+    {
+      "mode": "mouse-use",
+      "case": "ascending",
+      "round": 10,
+      "ms": 64.85137500000019,
+      "ok": true,
+      "correctClick": true,
+      "correctRows": true,
+      "correctRead": true,
+      "expected": [
+        "Pearl",
+        "Robin",
+        "Delta",
+        "Cedar",
+        "Atlas",
+        "Tiger",
+        "Maple",
+        "Birch"
+      ],
+      "observed": [
+        "Pearl",
+        "Robin",
+        "Delta",
+        "Cedar",
+        "Atlas",
+        "Tiger",
+        "Maple",
+        "Birch"
+      ],
+      "actual": [
+        "Pearl",
+        "Robin",
+        "Delta",
+        "Cedar",
+        "Atlas",
+        "Tiger",
+        "Maple",
+        "Birch"
+      ],
+      "clicks": [
+        "ascending"
+      ],
+      "focus": {
+        "unchanged": true,
+        "activations": 0
+      }
+    },
+    {
+      "mode": "mouse-use-stream",
+      "case": "ascending",
+      "round": 10,
+      "ms": 4.614916999999878,
+      "ok": true,
+      "correctClick": true,
+      "correctRows": true,
+      "correctRead": true,
+      "expected": [
+        "Pearl",
+        "Robin",
+        "Delta",
+        "Cedar",
+        "Atlas",
+        "Tiger",
+        "Maple",
+        "Birch"
+      ],
+      "observed": [
+        "Pearl",
+        "Robin",
+        "Delta",
+        "Cedar",
+        "Atlas",
+        "Tiger",
+        "Maple",
+        "Birch"
+      ],
+      "actual": [
+        "Pearl",
+        "Robin",
+        "Delta",
+        "Cedar",
+        "Atlas",
+        "Tiger",
+        "Maple",
+        "Birch"
+      ],
+      "clicks": [
+        "ascending"
+      ],
+      "focus": {
+        "unchanged": true,
+        "activations": 0
+      }
+    },
+    {
+      "mode": "playwright-role",
+      "case": "ascending",
+      "round": 10,
+      "ms": 36.14708400000018,
+      "ok": true,
+      "correctClick": true,
+      "correctRows": true,
+      "correctRead": true,
+      "expected": [
+        "Pearl",
+        "Robin",
+        "Delta",
+        "Cedar",
+        "Atlas",
+        "Tiger",
+        "Maple",
+        "Birch"
+      ],
+      "observed": [
+        "Pearl",
+        "Robin",
+        "Delta",
+        "Cedar",
+        "Atlas",
+        "Tiger",
+        "Maple",
+        "Birch"
+      ],
+      "actual": [
+        "Pearl",
+        "Robin",
+        "Delta",
+        "Cedar",
+        "Atlas",
+        "Tiger",
+        "Maple",
+        "Birch"
+      ],
+      "clicks": [
+        "ascending"
+      ],
+      "focus": {
+        "unchanged": true,
+        "activations": 0
+      }
+    },
+    {
+      "mode": "mouse-use",
+      "case": "descending",
+      "round": 11,
+      "ms": 67.44670799999994,
+      "ok": true,
+      "correctClick": true,
+      "correctRows": true,
+      "correctRead": true,
+      "expected": [
+        "Birch",
+        "Maple",
+        "Tiger",
+        "Cedar",
+        "Atlas",
+        "Delta",
+        "Pearl",
+        "Robin"
+      ],
+      "observed": [
+        "Birch",
+        "Maple",
+        "Tiger",
+        "Cedar",
+        "Atlas",
+        "Delta",
+        "Pearl",
+        "Robin"
+      ],
+      "actual": [
+        "Birch",
+        "Maple",
+        "Tiger",
+        "Cedar",
+        "Atlas",
+        "Delta",
+        "Pearl",
+        "Robin"
+      ],
+      "clicks": [
+        "descending"
+      ],
+      "focus": {
+        "unchanged": true,
+        "activations": 0
+      }
+    },
+    {
+      "mode": "mouse-use-stream",
+      "case": "descending",
+      "round": 11,
+      "ms": 3.88012499999968,
+      "ok": true,
+      "correctClick": true,
+      "correctRows": true,
+      "correctRead": true,
+      "expected": [
+        "Birch",
+        "Maple",
+        "Tiger",
+        "Cedar",
+        "Atlas",
+        "Delta",
+        "Pearl",
+        "Robin"
+      ],
+      "observed": [
+        "Birch",
+        "Maple",
+        "Tiger",
+        "Cedar",
+        "Atlas",
+        "Delta",
+        "Pearl",
+        "Robin"
+      ],
+      "actual": [
+        "Birch",
+        "Maple",
+        "Tiger",
+        "Cedar",
+        "Atlas",
+        "Delta",
+        "Pearl",
+        "Robin"
+      ],
+      "clicks": [
+        "descending"
+      ],
+      "focus": {
+        "unchanged": true,
+        "activations": 0
+      }
+    },
+    {
+      "mode": "playwright-role",
+      "case": "descending",
+      "round": 11,
+      "ms": 33.29791599999953,
+      "ok": true,
+      "correctClick": true,
+      "correctRows": true,
+      "correctRead": true,
+      "expected": [
+        "Birch",
+        "Maple",
+        "Tiger",
+        "Cedar",
+        "Atlas",
+        "Delta",
+        "Pearl",
+        "Robin"
+      ],
+      "observed": [
+        "Birch",
+        "Maple",
+        "Tiger",
+        "Cedar",
+        "Atlas",
+        "Delta",
+        "Pearl",
+        "Robin"
+      ],
+      "actual": [
+        "Birch",
+        "Maple",
+        "Tiger",
+        "Cedar",
+        "Atlas",
+        "Delta",
+        "Pearl",
+        "Robin"
+      ],
+      "clicks": [
+        "descending"
+      ],
+      "focus": {
+        "unchanged": true,
+        "activations": 0
+      }
+    },
+    {
+      "mode": "mouse-use",
+      "case": "departure",
+      "round": 12,
+      "ms": 64.74566700000014,
+      "ok": true,
+      "correctClick": true,
+      "correctRows": true,
+      "correctRead": true,
+      "expected": [
+        "Birch",
+        "Maple",
+        "Tiger",
+        "Atlas",
+        "Delta",
+        "Cedar",
+        "Robin",
+        "Pearl"
+      ],
+      "observed": [
+        "Birch",
+        "Maple",
+        "Tiger",
+        "Atlas",
+        "Delta",
+        "Cedar",
+        "Robin",
+        "Pearl"
+      ],
+      "actual": [
+        "Birch",
+        "Maple",
+        "Tiger",
+        "Atlas",
+        "Delta",
+        "Cedar",
+        "Robin",
+        "Pearl"
+      ],
+      "clicks": [
+        "departure"
+      ],
+      "focus": {
+        "unchanged": true,
+        "activations": 0
+      }
+    },
+    {
+      "mode": "mouse-use-stream",
+      "case": "departure",
+      "round": 12,
+      "ms": 4.469082999999955,
+      "ok": true,
+      "correctClick": true,
+      "correctRows": true,
+      "correctRead": true,
+      "expected": [
+        "Birch",
+        "Maple",
+        "Tiger",
+        "Atlas",
+        "Delta",
+        "Cedar",
+        "Robin",
+        "Pearl"
+      ],
+      "observed": [
+        "Birch",
+        "Maple",
+        "Tiger",
+        "Atlas",
+        "Delta",
+        "Cedar",
+        "Robin",
+        "Pearl"
+      ],
+      "actual": [
+        "Birch",
+        "Maple",
+        "Tiger",
+        "Atlas",
+        "Delta",
+        "Cedar",
+        "Robin",
+        "Pearl"
+      ],
+      "clicks": [
+        "departure"
+      ],
+      "focus": {
+        "unchanged": true,
+        "activations": 0
+      }
+    },
+    {
+      "mode": "playwright-role",
+      "case": "departure",
+      "round": 12,
+      "ms": 38.555875000000015,
+      "ok": true,
+      "correctClick": true,
+      "correctRows": true,
+      "correctRead": true,
+      "expected": [
+        "Birch",
+        "Maple",
+        "Tiger",
+        "Atlas",
+        "Delta",
+        "Cedar",
+        "Robin",
+        "Pearl"
+      ],
+      "observed": [
+        "Birch",
+        "Maple",
+        "Tiger",
+        "Atlas",
+        "Delta",
+        "Cedar",
+        "Robin",
+        "Pearl"
+      ],
+      "actual": [
+        "Birch",
+        "Maple",
+        "Tiger",
+        "Atlas",
+        "Delta",
+        "Cedar",
+        "Robin",
+        "Pearl"
+      ],
+      "clicks": [
+        "departure"
+      ],
+      "focus": {
+        "unchanged": true,
+        "activations": 0
+      }
+    },
+    {
+      "mode": "mouse-use-stream",
+      "case": "ascending",
+      "round": 13,
+      "ms": 3.8652090000005046,
+      "ok": true,
+      "correctClick": true,
+      "correctRows": true,
+      "correctRead": true,
+      "expected": [
+        "Robin",
+        "Pearl",
+        "Delta",
+        "Atlas",
+        "Cedar",
+        "Tiger",
+        "Maple",
+        "Birch"
+      ],
+      "observed": [
+        "Robin",
+        "Pearl",
+        "Delta",
+        "Atlas",
+        "Cedar",
+        "Tiger",
+        "Maple",
+        "Birch"
+      ],
+      "actual": [
+        "Robin",
+        "Pearl",
+        "Delta",
+        "Atlas",
+        "Cedar",
+        "Tiger",
+        "Maple",
+        "Birch"
+      ],
+      "clicks": [
+        "ascending"
+      ],
+      "focus": {
+        "unchanged": true,
+        "activations": 0
+      }
+    },
+    {
+      "mode": "playwright-role",
+      "case": "ascending",
+      "round": 13,
+      "ms": 37.3842080000004,
+      "ok": true,
+      "correctClick": true,
+      "correctRows": true,
+      "correctRead": true,
+      "expected": [
+        "Robin",
+        "Pearl",
+        "Delta",
+        "Atlas",
+        "Cedar",
+        "Tiger",
+        "Maple",
+        "Birch"
+      ],
+      "observed": [
+        "Robin",
+        "Pearl",
+        "Delta",
+        "Atlas",
+        "Cedar",
+        "Tiger",
+        "Maple",
+        "Birch"
+      ],
+      "actual": [
+        "Robin",
+        "Pearl",
+        "Delta",
+        "Atlas",
+        "Cedar",
+        "Tiger",
+        "Maple",
+        "Birch"
+      ],
+      "clicks": [
+        "ascending"
+      ],
+      "focus": {
+        "unchanged": true,
+        "activations": 0
+      }
+    },
+    {
+      "mode": "mouse-use",
+      "case": "ascending",
+      "round": 13,
+      "ms": 69.41991599999983,
+      "ok": true,
+      "correctClick": true,
+      "correctRows": true,
+      "correctRead": true,
+      "expected": [
+        "Robin",
+        "Pearl",
+        "Delta",
+        "Atlas",
+        "Cedar",
+        "Tiger",
+        "Maple",
+        "Birch"
+      ],
+      "observed": [
+        "Robin",
+        "Pearl",
+        "Delta",
+        "Atlas",
+        "Cedar",
+        "Tiger",
+        "Maple",
+        "Birch"
+      ],
+      "actual": [
+        "Robin",
+        "Pearl",
+        "Delta",
+        "Atlas",
+        "Cedar",
+        "Tiger",
+        "Maple",
+        "Birch"
+      ],
+      "clicks": [
+        "ascending"
+      ],
+      "focus": {
+        "unchanged": true,
+        "activations": 0
+      }
+    },
+    {
+      "mode": "mouse-use-stream",
+      "case": "descending",
+      "round": 14,
+      "ms": 4.551332999999431,
+      "ok": true,
+      "correctClick": true,
+      "correctRows": true,
+      "correctRead": true,
+      "expected": [
+        "Birch",
+        "Maple",
+        "Tiger",
+        "Cedar",
+        "Atlas",
+        "Delta",
+        "Pearl",
+        "Robin"
+      ],
+      "observed": [
+        "Birch",
+        "Maple",
+        "Tiger",
+        "Cedar",
+        "Atlas",
+        "Delta",
+        "Pearl",
+        "Robin"
+      ],
+      "actual": [
+        "Birch",
+        "Maple",
+        "Tiger",
+        "Cedar",
+        "Atlas",
+        "Delta",
+        "Pearl",
+        "Robin"
+      ],
+      "clicks": [
+        "descending"
+      ],
+      "focus": {
+        "unchanged": true,
+        "activations": 0
+      }
+    },
+    {
+      "mode": "playwright-role",
+      "case": "descending",
+      "round": 14,
+      "ms": 31.00995899999998,
+      "ok": true,
+      "correctClick": true,
+      "correctRows": true,
+      "correctRead": true,
+      "expected": [
+        "Birch",
+        "Maple",
+        "Tiger",
+        "Cedar",
+        "Atlas",
+        "Delta",
+        "Pearl",
+        "Robin"
+      ],
+      "observed": [
+        "Birch",
+        "Maple",
+        "Tiger",
+        "Cedar",
+        "Atlas",
+        "Delta",
+        "Pearl",
+        "Robin"
+      ],
+      "actual": [
+        "Birch",
+        "Maple",
+        "Tiger",
+        "Cedar",
+        "Atlas",
+        "Delta",
+        "Pearl",
+        "Robin"
+      ],
+      "clicks": [
+        "descending"
+      ],
+      "focus": {
+        "unchanged": true,
+        "activations": 0
+      }
+    },
+    {
+      "mode": "mouse-use",
+      "case": "descending",
+      "round": 14,
+      "ms": 64.76733299999978,
+      "ok": true,
+      "correctClick": true,
+      "correctRows": true,
+      "correctRead": true,
+      "expected": [
+        "Birch",
+        "Maple",
+        "Tiger",
+        "Cedar",
+        "Atlas",
+        "Delta",
+        "Pearl",
+        "Robin"
+      ],
+      "observed": [
+        "Birch",
+        "Maple",
+        "Tiger",
+        "Cedar",
+        "Atlas",
+        "Delta",
+        "Pearl",
+        "Robin"
+      ],
+      "actual": [
+        "Birch",
+        "Maple",
+        "Tiger",
+        "Cedar",
+        "Atlas",
+        "Delta",
+        "Pearl",
+        "Robin"
+      ],
+      "clicks": [
+        "descending"
+      ],
+      "focus": {
+        "unchanged": true,
+        "activations": 0
+      }
+    },
+    {
+      "mode": "mouse-use-stream",
+      "case": "departure",
+      "round": 15,
+      "ms": 3.875292000000627,
+      "ok": true,
+      "correctClick": true,
+      "correctRows": true,
+      "correctRead": true,
+      "expected": [
+        "Maple",
+        "Birch",
+        "Tiger",
+        "Atlas",
+        "Delta",
+        "Cedar",
+        "Robin",
+        "Pearl"
+      ],
+      "observed": [
+        "Maple",
+        "Birch",
+        "Tiger",
+        "Atlas",
+        "Delta",
+        "Cedar",
+        "Robin",
+        "Pearl"
+      ],
+      "actual": [
+        "Maple",
+        "Birch",
+        "Tiger",
+        "Atlas",
+        "Delta",
+        "Cedar",
+        "Robin",
+        "Pearl"
+      ],
+      "clicks": [
+        "departure"
+      ],
+      "focus": {
+        "unchanged": true,
+        "activations": 0
+      }
+    },
+    {
+      "mode": "playwright-role",
+      "case": "departure",
+      "round": 15,
+      "ms": 37.42262500000015,
+      "ok": true,
+      "correctClick": true,
+      "correctRows": true,
+      "correctRead": true,
+      "expected": [
+        "Maple",
+        "Birch",
+        "Tiger",
+        "Atlas",
+        "Delta",
+        "Cedar",
+        "Robin",
+        "Pearl"
+      ],
+      "observed": [
+        "Maple",
+        "Birch",
+        "Tiger",
+        "Atlas",
+        "Delta",
+        "Cedar",
+        "Robin",
+        "Pearl"
+      ],
+      "actual": [
+        "Maple",
+        "Birch",
+        "Tiger",
+        "Atlas",
+        "Delta",
+        "Cedar",
+        "Robin",
+        "Pearl"
+      ],
+      "clicks": [
+        "departure"
+      ],
+      "focus": {
+        "unchanged": true,
+        "activations": 0
+      }
+    },
+    {
+      "mode": "mouse-use",
+      "case": "departure",
+      "round": 15,
+      "ms": 67.44258300000001,
+      "ok": true,
+      "correctClick": true,
+      "correctRows": true,
+      "correctRead": true,
+      "expected": [
+        "Maple",
+        "Birch",
+        "Tiger",
+        "Atlas",
+        "Delta",
+        "Cedar",
+        "Robin",
+        "Pearl"
+      ],
+      "observed": [
+        "Maple",
+        "Birch",
+        "Tiger",
+        "Atlas",
+        "Delta",
+        "Cedar",
+        "Robin",
+        "Pearl"
+      ],
+      "actual": [
+        "Maple",
+        "Birch",
+        "Tiger",
+        "Atlas",
+        "Delta",
+        "Cedar",
+        "Robin",
+        "Pearl"
+      ],
+      "clicks": [
+        "departure"
+      ],
+      "focus": {
+        "unchanged": true,
+        "activations": 0
+      }
+    },
+    {
+      "mode": "playwright-role",
+      "case": "ascending",
+      "round": 16,
+      "ms": 21.535750000000007,
+      "ok": true,
+      "correctClick": true,
+      "correctRows": true,
+      "correctRead": true,
+      "expected": [
+        "Robin",
+        "Pearl",
+        "Delta",
+        "Atlas",
+        "Cedar",
+        "Tiger",
+        "Maple",
+        "Birch"
+      ],
+      "observed": [
+        "Robin",
+        "Pearl",
+        "Delta",
+        "Atlas",
+        "Cedar",
+        "Tiger",
+        "Maple",
+        "Birch"
+      ],
+      "actual": [
+        "Robin",
+        "Pearl",
+        "Delta",
+        "Atlas",
+        "Cedar",
+        "Tiger",
+        "Maple",
+        "Birch"
+      ],
+      "clicks": [
+        "ascending"
+      ],
+      "focus": {
+        "unchanged": true,
+        "activations": 0
+      }
+    },
+    {
+      "mode": "mouse-use",
+      "case": "ascending",
+      "round": 16,
+      "ms": 64.92408299999988,
+      "ok": true,
+      "correctClick": true,
+      "correctRows": true,
+      "correctRead": true,
+      "expected": [
+        "Robin",
+        "Pearl",
+        "Delta",
+        "Atlas",
+        "Cedar",
+        "Tiger",
+        "Maple",
+        "Birch"
+      ],
+      "observed": [
+        "Robin",
+        "Pearl",
+        "Delta",
+        "Atlas",
+        "Cedar",
+        "Tiger",
+        "Maple",
+        "Birch"
+      ],
+      "actual": [
+        "Robin",
+        "Pearl",
+        "Delta",
+        "Atlas",
+        "Cedar",
+        "Tiger",
+        "Maple",
+        "Birch"
+      ],
+      "clicks": [
+        "ascending"
+      ],
+      "focus": {
+        "unchanged": true,
+        "activations": 0
+      }
+    },
+    {
+      "mode": "mouse-use-stream",
+      "case": "ascending",
+      "round": 16,
+      "ms": 4.575082999999722,
+      "ok": true,
+      "correctClick": true,
+      "correctRows": true,
+      "correctRead": true,
+      "expected": [
+        "Robin",
+        "Pearl",
+        "Delta",
+        "Atlas",
+        "Cedar",
+        "Tiger",
+        "Maple",
+        "Birch"
+      ],
+      "observed": [
+        "Robin",
+        "Pearl",
+        "Delta",
+        "Atlas",
+        "Cedar",
+        "Tiger",
+        "Maple",
+        "Birch"
+      ],
+      "actual": [
+        "Robin",
+        "Pearl",
+        "Delta",
+        "Atlas",
+        "Cedar",
+        "Tiger",
+        "Maple",
+        "Birch"
+      ],
+      "clicks": [
+        "ascending"
+      ],
+      "focus": {
+        "unchanged": true,
+        "activations": 0
+      }
+    },
+    {
+      "mode": "playwright-role",
+      "case": "descending",
+      "round": 17,
+      "ms": 36.89570899999944,
+      "ok": true,
+      "correctClick": true,
+      "correctRows": true,
+      "correctRead": true,
+      "expected": [
+        "Birch",
+        "Maple",
+        "Tiger",
+        "Cedar",
+        "Atlas",
+        "Delta",
+        "Robin",
+        "Pearl"
+      ],
+      "observed": [
+        "Birch",
+        "Maple",
+        "Tiger",
+        "Cedar",
+        "Atlas",
+        "Delta",
+        "Robin",
+        "Pearl"
+      ],
+      "actual": [
+        "Birch",
+        "Maple",
+        "Tiger",
+        "Cedar",
+        "Atlas",
+        "Delta",
+        "Robin",
+        "Pearl"
+      ],
+      "clicks": [
+        "descending"
+      ],
+      "focus": {
+        "unchanged": true,
+        "activations": 0
+      }
+    },
+    {
+      "mode": "mouse-use",
+      "case": "descending",
+      "round": 17,
+      "ms": 103.6427079999994,
+      "ok": true,
+      "correctClick": true,
+      "correctRows": true,
+      "correctRead": true,
+      "expected": [
+        "Birch",
+        "Maple",
+        "Tiger",
+        "Cedar",
+        "Atlas",
+        "Delta",
+        "Robin",
+        "Pearl"
+      ],
+      "observed": [
+        "Birch",
+        "Maple",
+        "Tiger",
+        "Cedar",
+        "Atlas",
+        "Delta",
+        "Robin",
+        "Pearl"
+      ],
+      "actual": [
+        "Birch",
+        "Maple",
+        "Tiger",
+        "Cedar",
+        "Atlas",
+        "Delta",
+        "Robin",
+        "Pearl"
+      ],
+      "clicks": [
+        "descending"
+      ],
+      "focus": {
+        "unchanged": true,
+        "activations": 0
+      }
+    },
+    {
+      "mode": "mouse-use-stream",
+      "case": "descending",
+      "round": 17,
+      "ms": 7.121374999999716,
+      "ok": true,
+      "correctClick": true,
+      "correctRows": true,
+      "correctRead": true,
+      "expected": [
+        "Birch",
+        "Maple",
+        "Tiger",
+        "Cedar",
+        "Atlas",
+        "Delta",
+        "Robin",
+        "Pearl"
+      ],
+      "observed": [
+        "Birch",
+        "Maple",
+        "Tiger",
+        "Cedar",
+        "Atlas",
+        "Delta",
+        "Robin",
+        "Pearl"
+      ],
+      "actual": [
+        "Birch",
+        "Maple",
+        "Tiger",
+        "Cedar",
+        "Atlas",
+        "Delta",
+        "Robin",
+        "Pearl"
+      ],
+      "clicks": [
+        "descending"
+      ],
+      "focus": {
+        "unchanged": true,
+        "activations": 0
+      }
+    },
+    {
+      "mode": "playwright-role",
+      "case": "departure",
+      "round": 18,
+      "ms": 37.54512500000055,
+      "ok": true,
+      "correctClick": true,
+      "correctRows": true,
+      "correctRead": true,
+      "expected": [
+        "Birch",
+        "Maple",
+        "Tiger",
+        "Atlas",
+        "Delta",
+        "Cedar",
+        "Robin",
+        "Pearl"
+      ],
+      "observed": [
+        "Birch",
+        "Maple",
+        "Tiger",
+        "Atlas",
+        "Delta",
+        "Cedar",
+        "Robin",
+        "Pearl"
+      ],
+      "actual": [
+        "Birch",
+        "Maple",
+        "Tiger",
+        "Atlas",
+        "Delta",
+        "Cedar",
+        "Robin",
+        "Pearl"
+      ],
+      "clicks": [
+        "departure"
+      ],
+      "focus": {
+        "unchanged": true,
+        "activations": 0
+      }
+    },
+    {
+      "mode": "mouse-use",
+      "case": "departure",
+      "round": 18,
+      "ms": 78.0493749999996,
+      "ok": true,
+      "correctClick": true,
+      "correctRows": true,
+      "correctRead": true,
+      "expected": [
+        "Birch",
+        "Maple",
+        "Tiger",
+        "Atlas",
+        "Delta",
+        "Cedar",
+        "Robin",
+        "Pearl"
+      ],
+      "observed": [
+        "Birch",
+        "Maple",
+        "Tiger",
+        "Atlas",
+        "Delta",
+        "Cedar",
+        "Robin",
+        "Pearl"
+      ],
+      "actual": [
+        "Birch",
+        "Maple",
+        "Tiger",
+        "Atlas",
+        "Delta",
+        "Cedar",
+        "Robin",
+        "Pearl"
+      ],
+      "clicks": [
+        "departure"
+      ],
+      "focus": {
+        "unchanged": true,
+        "activations": 0
+      }
+    },
+    {
+      "mode": "mouse-use-stream",
+      "case": "departure",
+      "round": 18,
+      "ms": 4.781958000000486,
+      "ok": true,
+      "correctClick": true,
+      "correctRows": true,
+      "correctRead": true,
+      "expected": [
+        "Birch",
+        "Maple",
+        "Tiger",
+        "Atlas",
+        "Delta",
+        "Cedar",
+        "Robin",
+        "Pearl"
+      ],
+      "observed": [
+        "Birch",
+        "Maple",
+        "Tiger",
+        "Atlas",
+        "Delta",
+        "Cedar",
+        "Robin",
+        "Pearl"
+      ],
+      "actual": [
+        "Birch",
+        "Maple",
+        "Tiger",
+        "Atlas",
+        "Delta",
+        "Cedar",
+        "Robin",
+        "Pearl"
+      ],
+      "clicks": [
+        "departure"
+      ],
+      "focus": {
+        "unchanged": true,
+        "activations": 0
+      }
+    },
+    {
+      "mode": "mouse-use",
+      "case": "ascending",
+      "round": 19,
+      "ms": 76.47775000000001,
+      "ok": true,
+      "correctClick": true,
+      "correctRows": true,
+      "correctRead": true,
+      "expected": [
+        "Pearl",
+        "Robin",
+        "Delta",
+        "Cedar",
+        "Atlas",
+        "Tiger",
+        "Maple",
+        "Birch"
+      ],
+      "observed": [
+        "Pearl",
+        "Robin",
+        "Delta",
+        "Cedar",
+        "Atlas",
+        "Tiger",
+        "Maple",
+        "Birch"
+      ],
+      "actual": [
+        "Pearl",
+        "Robin",
+        "Delta",
+        "Cedar",
+        "Atlas",
+        "Tiger",
+        "Maple",
+        "Birch"
+      ],
+      "clicks": [
+        "ascending"
+      ],
+      "focus": {
+        "unchanged": true,
+        "activations": 0
+      }
+    },
+    {
+      "mode": "playwright-role",
+      "case": "ascending",
+      "round": 19,
+      "ms": 34.97295799999938,
+      "ok": true,
+      "correctClick": true,
+      "correctRows": true,
+      "correctRead": true,
+      "expected": [
+        "Pearl",
+        "Robin",
+        "Delta",
+        "Cedar",
+        "Atlas",
+        "Tiger",
+        "Maple",
+        "Birch"
+      ],
+      "observed": [
+        "Pearl",
+        "Robin",
+        "Delta",
+        "Cedar",
+        "Atlas",
+        "Tiger",
+        "Maple",
+        "Birch"
+      ],
+      "actual": [
+        "Pearl",
+        "Robin",
+        "Delta",
+        "Cedar",
+        "Atlas",
+        "Tiger",
+        "Maple",
+        "Birch"
+      ],
+      "clicks": [
+        "ascending"
+      ],
+      "focus": {
+        "unchanged": true,
+        "activations": 0
+      }
+    },
+    {
+      "mode": "mouse-use-stream",
+      "case": "ascending",
+      "round": 19,
+      "ms": 5.667957999999999,
+      "ok": true,
+      "correctClick": true,
+      "correctRows": true,
+      "correctRead": true,
+      "expected": [
+        "Pearl",
+        "Robin",
+        "Delta",
+        "Cedar",
+        "Atlas",
+        "Tiger",
+        "Maple",
+        "Birch"
+      ],
+      "observed": [
+        "Pearl",
+        "Robin",
+        "Delta",
+        "Cedar",
+        "Atlas",
+        "Tiger",
+        "Maple",
+        "Birch"
+      ],
+      "actual": [
+        "Pearl",
+        "Robin",
+        "Delta",
+        "Cedar",
+        "Atlas",
+        "Tiger",
+        "Maple",
+        "Birch"
+      ],
+      "clicks": [
+        "ascending"
+      ],
+      "focus": {
+        "unchanged": true,
+        "activations": 0
+      }
+    },
+    {
+      "mode": "mouse-use",
+      "case": "descending",
+      "round": 20,
+      "ms": 76.93929099999968,
+      "ok": true,
+      "correctClick": true,
+      "correctRows": true,
+      "correctRead": true,
+      "expected": [
+        "Birch",
+        "Maple",
+        "Tiger",
+        "Atlas",
+        "Cedar",
+        "Delta",
+        "Robin",
+        "Pearl"
+      ],
+      "observed": [
+        "Birch",
+        "Maple",
+        "Tiger",
+        "Atlas",
+        "Cedar",
+        "Delta",
+        "Robin",
+        "Pearl"
+      ],
+      "actual": [
+        "Birch",
+        "Maple",
+        "Tiger",
+        "Atlas",
+        "Cedar",
+        "Delta",
+        "Robin",
+        "Pearl"
+      ],
+      "clicks": [
+        "descending"
+      ],
+      "focus": {
+        "unchanged": true,
+        "activations": 0
+      }
+    },
+    {
+      "mode": "playwright-role",
+      "case": "descending",
+      "round": 20,
+      "ms": 35.95783399999982,
+      "ok": true,
+      "correctClick": true,
+      "correctRows": true,
+      "correctRead": true,
+      "expected": [
+        "Birch",
+        "Maple",
+        "Tiger",
+        "Atlas",
+        "Cedar",
+        "Delta",
+        "Robin",
+        "Pearl"
+      ],
+      "observed": [
+        "Birch",
+        "Maple",
+        "Tiger",
+        "Atlas",
+        "Cedar",
+        "Delta",
+        "Robin",
+        "Pearl"
+      ],
+      "actual": [
+        "Birch",
+        "Maple",
+        "Tiger",
+        "Atlas",
+        "Cedar",
+        "Delta",
+        "Robin",
+        "Pearl"
+      ],
+      "clicks": [
+        "descending"
+      ],
+      "focus": {
+        "unchanged": true,
+        "activations": 0
+      }
+    },
+    {
+      "mode": "mouse-use-stream",
+      "case": "descending",
+      "round": 20,
+      "ms": 4.718125000000327,
+      "ok": true,
+      "correctClick": true,
+      "correctRows": true,
+      "correctRead": true,
+      "expected": [
+        "Birch",
+        "Maple",
+        "Tiger",
+        "Atlas",
+        "Cedar",
+        "Delta",
+        "Robin",
+        "Pearl"
+      ],
+      "observed": [
+        "Birch",
+        "Maple",
+        "Tiger",
+        "Atlas",
+        "Cedar",
+        "Delta",
+        "Robin",
+        "Pearl"
+      ],
+      "actual": [
+        "Birch",
+        "Maple",
+        "Tiger",
+        "Atlas",
+        "Cedar",
+        "Delta",
+        "Robin",
+        "Pearl"
+      ],
+      "clicks": [
+        "descending"
+      ],
+      "focus": {
+        "unchanged": true,
+        "activations": 0
+      }
+    },
+    {
+      "mode": "mouse-use",
+      "case": "departure",
+      "round": 21,
+      "ms": 78.58616700000039,
+      "ok": true,
+      "correctClick": true,
+      "correctRows": true,
+      "correctRead": true,
+      "expected": [
+        "Birch",
+        "Maple",
+        "Tiger",
+        "Atlas",
+        "Delta",
+        "Cedar",
+        "Robin",
+        "Pearl"
+      ],
+      "observed": [
+        "Birch",
+        "Maple",
+        "Tiger",
+        "Atlas",
+        "Delta",
+        "Cedar",
+        "Robin",
+        "Pearl"
+      ],
+      "actual": [
+        "Birch",
+        "Maple",
+        "Tiger",
+        "Atlas",
+        "Delta",
+        "Cedar",
+        "Robin",
+        "Pearl"
+      ],
+      "clicks": [
+        "departure"
+      ],
+      "focus": {
+        "unchanged": true,
+        "activations": 0
+      }
+    },
+    {
+      "mode": "playwright-role",
+      "case": "departure",
+      "round": 21,
+      "ms": 34.42000000000007,
+      "ok": true,
+      "correctClick": true,
+      "correctRows": true,
+      "correctRead": true,
+      "expected": [
+        "Birch",
+        "Maple",
+        "Tiger",
+        "Atlas",
+        "Delta",
+        "Cedar",
+        "Robin",
+        "Pearl"
+      ],
+      "observed": [
+        "Birch",
+        "Maple",
+        "Tiger",
+        "Atlas",
+        "Delta",
+        "Cedar",
+        "Robin",
+        "Pearl"
+      ],
+      "actual": [
+        "Birch",
+        "Maple",
+        "Tiger",
+        "Atlas",
+        "Delta",
+        "Cedar",
+        "Robin",
+        "Pearl"
+      ],
+      "clicks": [
+        "departure"
+      ],
+      "focus": {
+        "unchanged": true,
+        "activations": 0
+      }
+    },
+    {
+      "mode": "mouse-use-stream",
+      "case": "departure",
+      "round": 21,
+      "ms": 5.121874999999818,
+      "ok": true,
+      "correctClick": true,
+      "correctRows": true,
+      "correctRead": true,
+      "expected": [
+        "Birch",
+        "Maple",
+        "Tiger",
+        "Atlas",
+        "Delta",
+        "Cedar",
+        "Robin",
+        "Pearl"
+      ],
+      "observed": [
+        "Birch",
+        "Maple",
+        "Tiger",
+        "Atlas",
+        "Delta",
+        "Cedar",
+        "Robin",
+        "Pearl"
+      ],
+      "actual": [
+        "Birch",
+        "Maple",
+        "Tiger",
+        "Atlas",
+        "Delta",
+        "Cedar",
+        "Robin",
+        "Pearl"
+      ],
+      "clicks": [
+        "departure"
+      ],
+      "focus": {
+        "unchanged": true,
+        "activations": 0
+      }
+    },
+    {
+      "mode": "playwright-role",
+      "case": "ascending",
+      "round": 22,
+      "ms": 35.26350000000002,
+      "ok": true,
+      "correctClick": true,
+      "correctRows": true,
+      "correctRead": true,
+      "expected": [
+        "Robin",
+        "Pearl",
+        "Delta",
+        "Cedar",
+        "Atlas",
+        "Tiger",
+        "Maple",
+        "Birch"
+      ],
+      "observed": [
+        "Robin",
+        "Pearl",
+        "Delta",
+        "Cedar",
+        "Atlas",
+        "Tiger",
+        "Maple",
+        "Birch"
+      ],
+      "actual": [
+        "Robin",
+        "Pearl",
+        "Delta",
+        "Cedar",
+        "Atlas",
+        "Tiger",
+        "Maple",
+        "Birch"
+      ],
+      "clicks": [
+        "ascending"
+      ],
+      "focus": {
+        "unchanged": true,
+        "activations": 0
+      }
+    },
+    {
+      "mode": "mouse-use-stream",
+      "case": "ascending",
+      "round": 22,
+      "ms": 6.399042000000009,
+      "ok": true,
+      "correctClick": true,
+      "correctRows": true,
+      "correctRead": true,
+      "expected": [
+        "Robin",
+        "Pearl",
+        "Delta",
+        "Cedar",
+        "Atlas",
+        "Tiger",
+        "Maple",
+        "Birch"
+      ],
+      "observed": [
+        "Robin",
+        "Pearl",
+        "Delta",
+        "Cedar",
+        "Atlas",
+        "Tiger",
+        "Maple",
+        "Birch"
+      ],
+      "actual": [
+        "Robin",
+        "Pearl",
+        "Delta",
+        "Cedar",
+        "Atlas",
+        "Tiger",
+        "Maple",
+        "Birch"
+      ],
+      "clicks": [
+        "ascending"
+      ],
+      "focus": {
+        "unchanged": true,
+        "activations": 0
+      }
+    },
+    {
+      "mode": "mouse-use",
+      "case": "ascending",
+      "round": 22,
+      "ms": 82.74854199999936,
+      "ok": true,
+      "correctClick": true,
+      "correctRows": true,
+      "correctRead": true,
+      "expected": [
+        "Robin",
+        "Pearl",
+        "Delta",
+        "Cedar",
+        "Atlas",
+        "Tiger",
+        "Maple",
+        "Birch"
+      ],
+      "observed": [
+        "Robin",
+        "Pearl",
+        "Delta",
+        "Cedar",
+        "Atlas",
+        "Tiger",
+        "Maple",
+        "Birch"
+      ],
+      "actual": [
+        "Robin",
+        "Pearl",
+        "Delta",
+        "Cedar",
+        "Atlas",
+        "Tiger",
+        "Maple",
+        "Birch"
+      ],
+      "clicks": [
+        "ascending"
+      ],
+      "focus": {
+        "unchanged": true,
+        "activations": 0
+      }
+    },
+    {
+      "mode": "playwright-role",
+      "case": "descending",
+      "round": 23,
+      "ms": 25.69274999999925,
+      "ok": true,
+      "correctClick": true,
+      "correctRows": true,
+      "correctRead": true,
+      "expected": [
+        "Birch",
+        "Maple",
+        "Tiger",
+        "Atlas",
+        "Cedar",
+        "Delta",
+        "Pearl",
+        "Robin"
+      ],
+      "observed": [
+        "Birch",
+        "Maple",
+        "Tiger",
+        "Atlas",
+        "Cedar",
+        "Delta",
+        "Pearl",
+        "Robin"
+      ],
+      "actual": [
+        "Birch",
+        "Maple",
+        "Tiger",
+        "Atlas",
+        "Cedar",
+        "Delta",
+        "Pearl",
+        "Robin"
+      ],
+      "clicks": [
+        "descending"
+      ],
+      "focus": {
+        "unchanged": true,
+        "activations": 0
+      }
+    },
+    {
+      "mode": "mouse-use-stream",
+      "case": "descending",
+      "round": 23,
+      "ms": 4.8550420000001395,
+      "ok": true,
+      "correctClick": true,
+      "correctRows": true,
+      "correctRead": true,
+      "expected": [
+        "Birch",
+        "Maple",
+        "Tiger",
+        "Atlas",
+        "Cedar",
+        "Delta",
+        "Pearl",
+        "Robin"
+      ],
+      "observed": [
+        "Birch",
+        "Maple",
+        "Tiger",
+        "Atlas",
+        "Cedar",
+        "Delta",
+        "Pearl",
+        "Robin"
+      ],
+      "actual": [
+        "Birch",
+        "Maple",
+        "Tiger",
+        "Atlas",
+        "Cedar",
+        "Delta",
+        "Pearl",
+        "Robin"
+      ],
+      "clicks": [
+        "descending"
+      ],
+      "focus": {
+        "unchanged": true,
+        "activations": 0
+      }
+    },
+    {
+      "mode": "mouse-use",
+      "case": "descending",
+      "round": 23,
+      "ms": 101.74429200000031,
+      "ok": true,
+      "correctClick": true,
+      "correctRows": true,
+      "correctRead": true,
+      "expected": [
+        "Birch",
+        "Maple",
+        "Tiger",
+        "Atlas",
+        "Cedar",
+        "Delta",
+        "Pearl",
+        "Robin"
+      ],
+      "observed": [
+        "Birch",
+        "Maple",
+        "Tiger",
+        "Atlas",
+        "Cedar",
+        "Delta",
+        "Pearl",
+        "Robin"
+      ],
+      "actual": [
+        "Birch",
+        "Maple",
+        "Tiger",
+        "Atlas",
+        "Cedar",
+        "Delta",
+        "Pearl",
+        "Robin"
+      ],
+      "clicks": [
+        "descending"
+      ],
+      "focus": {
+        "unchanged": true,
+        "activations": 0
+      }
+    },
+    {
+      "mode": "playwright-role",
+      "case": "departure",
+      "round": 24,
+      "ms": 27.75129199999992,
+      "ok": true,
+      "correctClick": true,
+      "correctRows": true,
+      "correctRead": true,
+      "expected": [
+        "Maple",
+        "Birch",
+        "Tiger",
+        "Atlas",
+        "Delta",
+        "Cedar",
+        "Robin",
+        "Pearl"
+      ],
+      "observed": [
+        "Maple",
+        "Birch",
+        "Tiger",
+        "Atlas",
+        "Delta",
+        "Cedar",
+        "Robin",
+        "Pearl"
+      ],
+      "actual": [
+        "Maple",
+        "Birch",
+        "Tiger",
+        "Atlas",
+        "Delta",
+        "Cedar",
+        "Robin",
+        "Pearl"
+      ],
+      "clicks": [
+        "departure"
+      ],
+      "focus": {
+        "unchanged": true,
+        "activations": 0
+      }
+    },
+    {
+      "mode": "mouse-use-stream",
+      "case": "departure",
+      "round": 24,
+      "ms": 4.900209000000359,
+      "ok": true,
+      "correctClick": true,
+      "correctRows": true,
+      "correctRead": true,
+      "expected": [
+        "Maple",
+        "Birch",
+        "Tiger",
+        "Atlas",
+        "Delta",
+        "Cedar",
+        "Robin",
+        "Pearl"
+      ],
+      "observed": [
+        "Maple",
+        "Birch",
+        "Tiger",
+        "Atlas",
+        "Delta",
+        "Cedar",
+        "Robin",
+        "Pearl"
+      ],
+      "actual": [
+        "Maple",
+        "Birch",
+        "Tiger",
+        "Atlas",
+        "Delta",
+        "Cedar",
+        "Robin",
+        "Pearl"
+      ],
+      "clicks": [
+        "departure"
+      ],
+      "focus": {
+        "unchanged": true,
+        "activations": 0
+      }
+    },
+    {
+      "mode": "mouse-use",
+      "case": "departure",
+      "round": 24,
+      "ms": 85.3911250000001,
+      "ok": true,
+      "correctClick": true,
+      "correctRows": true,
+      "correctRead": true,
+      "expected": [
+        "Maple",
+        "Birch",
+        "Tiger",
+        "Atlas",
+        "Delta",
+        "Cedar",
+        "Robin",
+        "Pearl"
+      ],
+      "observed": [
+        "Maple",
+        "Birch",
+        "Tiger",
+        "Atlas",
+        "Delta",
+        "Cedar",
+        "Robin",
+        "Pearl"
+      ],
+      "actual": [
+        "Maple",
+        "Birch",
+        "Tiger",
+        "Atlas",
+        "Delta",
+        "Cedar",
+        "Robin",
+        "Pearl"
+      ],
+      "clicks": [
+        "departure"
+      ],
+      "focus": {
+        "unchanged": true,
+        "activations": 0
+      }
+    },
+    {
+      "mode": "mouse-use-stream",
+      "case": "ascending",
+      "round": 25,
+      "ms": 5.5735410000006596,
+      "ok": true,
+      "correctClick": true,
+      "correctRows": true,
+      "correctRead": true,
+      "expected": [
+        "Robin",
+        "Pearl",
+        "Delta",
+        "Atlas",
+        "Cedar",
+        "Tiger",
+        "Maple",
+        "Birch"
+      ],
+      "observed": [
+        "Robin",
+        "Pearl",
+        "Delta",
+        "Atlas",
+        "Cedar",
+        "Tiger",
+        "Maple",
+        "Birch"
+      ],
+      "actual": [
+        "Robin",
+        "Pearl",
+        "Delta",
+        "Atlas",
+        "Cedar",
+        "Tiger",
+        "Maple",
+        "Birch"
+      ],
+      "clicks": [
+        "ascending"
+      ],
+      "focus": {
+        "unchanged": true,
+        "activations": 0
+      }
+    },
+    {
+      "mode": "mouse-use",
+      "case": "ascending",
+      "round": 25,
+      "ms": 84.40270799999962,
+      "ok": true,
+      "correctClick": true,
+      "correctRows": true,
+      "correctRead": true,
+      "expected": [
+        "Robin",
+        "Pearl",
+        "Delta",
+        "Atlas",
+        "Cedar",
+        "Tiger",
+        "Maple",
+        "Birch"
+      ],
+      "observed": [
+        "Robin",
+        "Pearl",
+        "Delta",
+        "Atlas",
+        "Cedar",
+        "Tiger",
+        "Maple",
+        "Birch"
+      ],
+      "actual": [
+        "Robin",
+        "Pearl",
+        "Delta",
+        "Atlas",
+        "Cedar",
+        "Tiger",
+        "Maple",
+        "Birch"
+      ],
+      "clicks": [
+        "ascending"
+      ],
+      "focus": {
+        "unchanged": true,
+        "activations": 0
+      }
+    },
+    {
+      "mode": "playwright-role",
+      "case": "ascending",
+      "round": 25,
+      "ms": 28.061249999999745,
+      "ok": true,
+      "correctClick": true,
+      "correctRows": true,
+      "correctRead": true,
+      "expected": [
+        "Robin",
+        "Pearl",
+        "Delta",
+        "Atlas",
+        "Cedar",
+        "Tiger",
+        "Maple",
+        "Birch"
+      ],
+      "observed": [
+        "Robin",
+        "Pearl",
+        "Delta",
+        "Atlas",
+        "Cedar",
+        "Tiger",
+        "Maple",
+        "Birch"
+      ],
+      "actual": [
+        "Robin",
+        "Pearl",
+        "Delta",
+        "Atlas",
+        "Cedar",
+        "Tiger",
+        "Maple",
+        "Birch"
+      ],
+      "clicks": [
+        "ascending"
+      ],
+      "focus": {
+        "unchanged": true,
+        "activations": 0
+      }
+    },
+    {
+      "mode": "mouse-use-stream",
+      "case": "descending",
+      "round": 26,
+      "ms": 5.124667000000045,
+      "ok": true,
+      "correctClick": true,
+      "correctRows": true,
+      "correctRead": true,
+      "expected": [
+        "Birch",
+        "Maple",
+        "Tiger",
+        "Cedar",
+        "Atlas",
+        "Delta",
+        "Robin",
+        "Pearl"
+      ],
+      "observed": [
+        "Birch",
+        "Maple",
+        "Tiger",
+        "Cedar",
+        "Atlas",
+        "Delta",
+        "Robin",
+        "Pearl"
+      ],
+      "actual": [
+        "Birch",
+        "Maple",
+        "Tiger",
+        "Cedar",
+        "Atlas",
+        "Delta",
+        "Robin",
+        "Pearl"
+      ],
+      "clicks": [
+        "descending"
+      ],
+      "focus": {
+        "unchanged": true,
+        "activations": 0
+      }
+    },
+    {
+      "mode": "mouse-use",
+      "case": "descending",
+      "round": 26,
+      "ms": 74.53291700000045,
+      "ok": true,
+      "correctClick": true,
+      "correctRows": true,
+      "correctRead": true,
+      "expected": [
+        "Birch",
+        "Maple",
+        "Tiger",
+        "Cedar",
+        "Atlas",
+        "Delta",
+        "Robin",
+        "Pearl"
+      ],
+      "observed": [
+        "Birch",
+        "Maple",
+        "Tiger",
+        "Cedar",
+        "Atlas",
+        "Delta",
+        "Robin",
+        "Pearl"
+      ],
+      "actual": [
+        "Birch",
+        "Maple",
+        "Tiger",
+        "Cedar",
+        "Atlas",
+        "Delta",
+        "Robin",
+        "Pearl"
+      ],
+      "clicks": [
+        "descending"
+      ],
+      "focus": {
+        "unchanged": true,
+        "activations": 0
+      }
+    },
+    {
+      "mode": "playwright-role",
+      "case": "descending",
+      "round": 26,
+      "ms": 21.676124999999956,
+      "ok": true,
+      "correctClick": true,
+      "correctRows": true,
+      "correctRead": true,
+      "expected": [
+        "Birch",
+        "Maple",
+        "Tiger",
+        "Cedar",
+        "Atlas",
+        "Delta",
+        "Robin",
+        "Pearl"
+      ],
+      "observed": [
+        "Birch",
+        "Maple",
+        "Tiger",
+        "Cedar",
+        "Atlas",
+        "Delta",
+        "Robin",
+        "Pearl"
+      ],
+      "actual": [
+        "Birch",
+        "Maple",
+        "Tiger",
+        "Cedar",
+        "Atlas",
+        "Delta",
+        "Robin",
+        "Pearl"
+      ],
+      "clicks": [
+        "descending"
+      ],
+      "focus": {
+        "unchanged": true,
+        "activations": 0
+      }
+    },
+    {
+      "mode": "mouse-use-stream",
+      "case": "departure",
+      "round": 27,
+      "ms": 4.77020900000025,
+      "ok": true,
+      "correctClick": true,
+      "correctRows": true,
+      "correctRead": true,
+      "expected": [
+        "Maple",
+        "Birch",
+        "Tiger",
+        "Atlas",
+        "Delta",
+        "Cedar",
+        "Robin",
+        "Pearl"
+      ],
+      "observed": [
+        "Maple",
+        "Birch",
+        "Tiger",
+        "Atlas",
+        "Delta",
+        "Cedar",
+        "Robin",
+        "Pearl"
+      ],
+      "actual": [
+        "Maple",
+        "Birch",
+        "Tiger",
+        "Atlas",
+        "Delta",
+        "Cedar",
+        "Robin",
+        "Pearl"
+      ],
+      "clicks": [
+        "departure"
+      ],
+      "focus": {
+        "unchanged": true,
+        "activations": 0
+      }
+    },
+    {
+      "mode": "mouse-use",
+      "case": "departure",
+      "round": 27,
+      "ms": 71.37195799999972,
+      "ok": true,
+      "correctClick": true,
+      "correctRows": true,
+      "correctRead": true,
+      "expected": [
+        "Maple",
+        "Birch",
+        "Tiger",
+        "Atlas",
+        "Delta",
+        "Cedar",
+        "Robin",
+        "Pearl"
+      ],
+      "observed": [
+        "Maple",
+        "Birch",
+        "Tiger",
+        "Atlas",
+        "Delta",
+        "Cedar",
+        "Robin",
+        "Pearl"
+      ],
+      "actual": [
+        "Maple",
+        "Birch",
+        "Tiger",
+        "Atlas",
+        "Delta",
+        "Cedar",
+        "Robin",
+        "Pearl"
+      ],
+      "clicks": [
+        "departure"
+      ],
+      "focus": {
+        "unchanged": true,
+        "activations": 0
+      }
+    },
+    {
+      "mode": "playwright-role",
+      "case": "departure",
+      "round": 27,
+      "ms": 28.293958000000202,
+      "ok": true,
+      "correctClick": true,
+      "correctRows": true,
+      "correctRead": true,
+      "expected": [
+        "Maple",
+        "Birch",
+        "Tiger",
+        "Atlas",
+        "Delta",
+        "Cedar",
+        "Robin",
+        "Pearl"
+      ],
+      "observed": [
+        "Maple",
+        "Birch",
+        "Tiger",
+        "Atlas",
+        "Delta",
+        "Cedar",
+        "Robin",
+        "Pearl"
+      ],
+      "actual": [
+        "Maple",
+        "Birch",
+        "Tiger",
+        "Atlas",
+        "Delta",
+        "Cedar",
+        "Robin",
+        "Pearl"
+      ],
+      "clicks": [
+        "departure"
+      ],
+      "focus": {
+        "unchanged": true,
+        "activations": 0
+      }
+    },
+    {
+      "mode": "mouse-use",
+      "case": "ascending",
+      "round": 28,
+      "ms": 80.7588340000002,
+      "ok": true,
+      "correctClick": true,
+      "correctRows": true,
+      "correctRead": true,
+      "expected": [
+        "Robin",
+        "Pearl",
+        "Delta",
+        "Atlas",
+        "Cedar",
+        "Tiger",
+        "Maple",
+        "Birch"
+      ],
+      "observed": [
+        "Robin",
+        "Pearl",
+        "Delta",
+        "Atlas",
+        "Cedar",
+        "Tiger",
+        "Maple",
+        "Birch"
+      ],
+      "actual": [
+        "Robin",
+        "Pearl",
+        "Delta",
+        "Atlas",
+        "Cedar",
+        "Tiger",
+        "Maple",
+        "Birch"
+      ],
+      "clicks": [
+        "ascending"
+      ],
+      "focus": {
+        "unchanged": true,
+        "activations": 0
+      }
+    },
+    {
+      "mode": "mouse-use-stream",
+      "case": "ascending",
+      "round": 28,
+      "ms": 3.9070419999998194,
+      "ok": true,
+      "correctClick": true,
+      "correctRows": true,
+      "correctRead": true,
+      "expected": [
+        "Robin",
+        "Pearl",
+        "Delta",
+        "Atlas",
+        "Cedar",
+        "Tiger",
+        "Maple",
+        "Birch"
+      ],
+      "observed": [
+        "Robin",
+        "Pearl",
+        "Delta",
+        "Atlas",
+        "Cedar",
+        "Tiger",
+        "Maple",
+        "Birch"
+      ],
+      "actual": [
+        "Robin",
+        "Pearl",
+        "Delta",
+        "Atlas",
+        "Cedar",
+        "Tiger",
+        "Maple",
+        "Birch"
+      ],
+      "clicks": [
+        "ascending"
+      ],
+      "focus": {
+        "unchanged": true,
+        "activations": 0
+      }
+    },
+    {
+      "mode": "playwright-role",
+      "case": "ascending",
+      "round": 28,
+      "ms": 36.933250000000044,
+      "ok": true,
+      "correctClick": true,
+      "correctRows": true,
+      "correctRead": true,
+      "expected": [
+        "Robin",
+        "Pearl",
+        "Delta",
+        "Atlas",
+        "Cedar",
+        "Tiger",
+        "Maple",
+        "Birch"
+      ],
+      "observed": [
+        "Robin",
+        "Pearl",
+        "Delta",
+        "Atlas",
+        "Cedar",
+        "Tiger",
+        "Maple",
+        "Birch"
+      ],
+      "actual": [
+        "Robin",
+        "Pearl",
+        "Delta",
+        "Atlas",
+        "Cedar",
+        "Tiger",
+        "Maple",
+        "Birch"
+      ],
+      "clicks": [
+        "ascending"
+      ],
+      "focus": {
+        "unchanged": true,
+        "activations": 0
+      }
+    },
+    {
+      "mode": "mouse-use",
+      "case": "descending",
+      "round": 29,
+      "ms": 70.36149999999998,
+      "ok": true,
+      "correctClick": true,
+      "correctRows": true,
+      "correctRead": true,
+      "expected": [
+        "Birch",
+        "Maple",
+        "Tiger",
+        "Atlas",
+        "Cedar",
+        "Delta",
+        "Pearl",
+        "Robin"
+      ],
+      "observed": [
+        "Birch",
+        "Maple",
+        "Tiger",
+        "Atlas",
+        "Cedar",
+        "Delta",
+        "Pearl",
+        "Robin"
+      ],
+      "actual": [
+        "Birch",
+        "Maple",
+        "Tiger",
+        "Atlas",
+        "Cedar",
+        "Delta",
+        "Pearl",
+        "Robin"
+      ],
+      "clicks": [
+        "descending"
+      ],
+      "focus": {
+        "unchanged": true,
+        "activations": 0
+      }
+    },
+    {
+      "mode": "mouse-use-stream",
+      "case": "descending",
+      "round": 29,
+      "ms": 5.046832999999424,
+      "ok": true,
+      "correctClick": true,
+      "correctRows": true,
+      "correctRead": true,
+      "expected": [
+        "Birch",
+        "Maple",
+        "Tiger",
+        "Atlas",
+        "Cedar",
+        "Delta",
+        "Pearl",
+        "Robin"
+      ],
+      "observed": [
+        "Birch",
+        "Maple",
+        "Tiger",
+        "Atlas",
+        "Cedar",
+        "Delta",
+        "Pearl",
+        "Robin"
+      ],
+      "actual": [
+        "Birch",
+        "Maple",
+        "Tiger",
+        "Atlas",
+        "Cedar",
+        "Delta",
+        "Pearl",
+        "Robin"
+      ],
+      "clicks": [
+        "descending"
+      ],
+      "focus": {
+        "unchanged": true,
+        "activations": 0
+      }
+    },
+    {
+      "mode": "playwright-role",
+      "case": "descending",
+      "round": 29,
+      "ms": 27.1532500000003,
+      "ok": true,
+      "correctClick": true,
+      "correctRows": true,
+      "correctRead": true,
+      "expected": [
+        "Birch",
+        "Maple",
+        "Tiger",
+        "Atlas",
+        "Cedar",
+        "Delta",
+        "Pearl",
+        "Robin"
+      ],
+      "observed": [
+        "Birch",
+        "Maple",
+        "Tiger",
+        "Atlas",
+        "Cedar",
+        "Delta",
+        "Pearl",
+        "Robin"
+      ],
+      "actual": [
+        "Birch",
+        "Maple",
+        "Tiger",
+        "Atlas",
+        "Cedar",
+        "Delta",
+        "Pearl",
+        "Robin"
+      ],
+      "clicks": [
+        "descending"
+      ],
+      "focus": {
+        "unchanged": true,
+        "activations": 0
+      }
+    },
+    {
+      "mode": "mouse-use",
+      "case": "departure",
+      "round": 30,
+      "ms": 65.19758299999921,
+      "ok": true,
+      "correctClick": true,
+      "correctRows": true,
+      "correctRead": true,
+      "expected": [
+        "Birch",
+        "Maple",
+        "Tiger",
+        "Atlas",
+        "Delta",
+        "Cedar",
+        "Robin",
+        "Pearl"
+      ],
+      "observed": [
+        "Birch",
+        "Maple",
+        "Tiger",
+        "Atlas",
+        "Delta",
+        "Cedar",
+        "Robin",
+        "Pearl"
+      ],
+      "actual": [
+        "Birch",
+        "Maple",
+        "Tiger",
+        "Atlas",
+        "Delta",
+        "Cedar",
+        "Robin",
+        "Pearl"
+      ],
+      "clicks": [
+        "departure"
+      ],
+      "focus": {
+        "unchanged": true,
+        "activations": 0
+      }
+    },
+    {
+      "mode": "mouse-use-stream",
+      "case": "departure",
+      "round": 30,
+      "ms": 3.8400000000001455,
+      "ok": true,
+      "correctClick": true,
+      "correctRows": true,
+      "correctRead": true,
+      "expected": [
+        "Birch",
+        "Maple",
+        "Tiger",
+        "Atlas",
+        "Delta",
+        "Cedar",
+        "Robin",
+        "Pearl"
+      ],
+      "observed": [
+        "Birch",
+        "Maple",
+        "Tiger",
+        "Atlas",
+        "Delta",
+        "Cedar",
+        "Robin",
+        "Pearl"
+      ],
+      "actual": [
+        "Birch",
+        "Maple",
+        "Tiger",
+        "Atlas",
+        "Delta",
+        "Cedar",
+        "Robin",
+        "Pearl"
+      ],
+      "clicks": [
+        "departure"
+      ],
+      "focus": {
+        "unchanged": true,
+        "activations": 0
+      }
+    },
+    {
+      "mode": "playwright-role",
+      "case": "departure",
+      "round": 30,
+      "ms": 36.78691699999945,
+      "ok": true,
+      "correctClick": true,
+      "correctRows": true,
+      "correctRead": true,
+      "expected": [
+        "Birch",
+        "Maple",
+        "Tiger",
+        "Atlas",
+        "Delta",
+        "Cedar",
+        "Robin",
+        "Pearl"
+      ],
+      "observed": [
+        "Birch",
+        "Maple",
+        "Tiger",
+        "Atlas",
+        "Delta",
+        "Cedar",
+        "Robin",
+        "Pearl"
+      ],
+      "actual": [
+        "Birch",
+        "Maple",
+        "Tiger",
+        "Atlas",
+        "Delta",
+        "Cedar",
+        "Robin",
+        "Pearl"
+      ],
+      "clicks": [
+        "departure"
+      ],
+      "focus": {
+        "unchanged": true,
+        "activations": 0
+      }
+    },
+    {
+      "mode": "mouse-use-stream",
+      "case": "ascending",
+      "round": 31,
+      "ms": 4.0294999999996435,
+      "ok": true,
+      "correctClick": true,
+      "correctRows": true,
+      "correctRead": true,
+      "expected": [
+        "Pearl",
+        "Robin",
+        "Delta",
+        "Cedar",
+        "Atlas",
+        "Tiger",
+        "Maple",
+        "Birch"
+      ],
+      "observed": [
+        "Pearl",
+        "Robin",
+        "Delta",
+        "Cedar",
+        "Atlas",
+        "Tiger",
+        "Maple",
+        "Birch"
+      ],
+      "actual": [
+        "Pearl",
+        "Robin",
+        "Delta",
+        "Cedar",
+        "Atlas",
+        "Tiger",
+        "Maple",
+        "Birch"
+      ],
+      "clicks": [
+        "ascending"
+      ],
+      "focus": {
+        "unchanged": true,
+        "activations": 0
+      }
+    },
+    {
+      "mode": "playwright-role",
+      "case": "ascending",
+      "round": 31,
+      "ms": 20.69629200000054,
+      "ok": true,
+      "correctClick": true,
+      "correctRows": true,
+      "correctRead": true,
+      "expected": [
+        "Pearl",
+        "Robin",
+        "Delta",
+        "Cedar",
+        "Atlas",
+        "Tiger",
+        "Maple",
+        "Birch"
+      ],
+      "observed": [
+        "Pearl",
+        "Robin",
+        "Delta",
+        "Cedar",
+        "Atlas",
+        "Tiger",
+        "Maple",
+        "Birch"
+      ],
+      "actual": [
+        "Pearl",
+        "Robin",
+        "Delta",
+        "Cedar",
+        "Atlas",
+        "Tiger",
+        "Maple",
+        "Birch"
+      ],
+      "clicks": [
+        "ascending"
+      ],
+      "focus": {
+        "unchanged": true,
+        "activations": 0
+      }
+    },
+    {
+      "mode": "mouse-use",
+      "case": "ascending",
+      "round": 31,
+      "ms": 65.29700000000048,
+      "ok": true,
+      "correctClick": true,
+      "correctRows": true,
+      "correctRead": true,
+      "expected": [
+        "Pearl",
+        "Robin",
+        "Delta",
+        "Cedar",
+        "Atlas",
+        "Tiger",
+        "Maple",
+        "Birch"
+      ],
+      "observed": [
+        "Pearl",
+        "Robin",
+        "Delta",
+        "Cedar",
+        "Atlas",
+        "Tiger",
+        "Maple",
+        "Birch"
+      ],
+      "actual": [
+        "Pearl",
+        "Robin",
+        "Delta",
+        "Cedar",
+        "Atlas",
+        "Tiger",
+        "Maple",
+        "Birch"
+      ],
+      "clicks": [
+        "ascending"
+      ],
+      "focus": {
+        "unchanged": true,
+        "activations": 0
+      }
+    },
+    {
+      "mode": "mouse-use-stream",
+      "case": "descending",
+      "round": 32,
+      "ms": 4.574291999999332,
+      "ok": true,
+      "correctClick": true,
+      "correctRows": true,
+      "correctRead": true,
+      "expected": [
+        "Birch",
+        "Maple",
+        "Tiger",
+        "Cedar",
+        "Atlas",
+        "Delta",
+        "Robin",
+        "Pearl"
+      ],
+      "observed": [
+        "Birch",
+        "Maple",
+        "Tiger",
+        "Cedar",
+        "Atlas",
+        "Delta",
+        "Robin",
+        "Pearl"
+      ],
+      "actual": [
+        "Birch",
+        "Maple",
+        "Tiger",
+        "Cedar",
+        "Atlas",
+        "Delta",
+        "Robin",
+        "Pearl"
+      ],
+      "clicks": [
+        "descending"
+      ],
+      "focus": {
+        "unchanged": true,
+        "activations": 0
+      }
+    },
+    {
+      "mode": "playwright-role",
+      "case": "descending",
+      "round": 32,
+      "ms": 37.33666700000049,
+      "ok": true,
+      "correctClick": true,
+      "correctRows": true,
+      "correctRead": true,
+      "expected": [
+        "Birch",
+        "Maple",
+        "Tiger",
+        "Cedar",
+        "Atlas",
+        "Delta",
+        "Robin",
+        "Pearl"
+      ],
+      "observed": [
+        "Birch",
+        "Maple",
+        "Tiger",
+        "Cedar",
+        "Atlas",
+        "Delta",
+        "Robin",
+        "Pearl"
+      ],
+      "actual": [
+        "Birch",
+        "Maple",
+        "Tiger",
+        "Cedar",
+        "Atlas",
+        "Delta",
+        "Robin",
+        "Pearl"
+      ],
+      "clicks": [
+        "descending"
+      ],
+      "focus": {
+        "unchanged": true,
+        "activations": 0
+      }
+    },
+    {
+      "mode": "mouse-use",
+      "case": "descending",
+      "round": 32,
+      "ms": 65.79658300000028,
+      "ok": true,
+      "correctClick": true,
+      "correctRows": true,
+      "correctRead": true,
+      "expected": [
+        "Birch",
+        "Maple",
+        "Tiger",
+        "Cedar",
+        "Atlas",
+        "Delta",
+        "Robin",
+        "Pearl"
+      ],
+      "observed": [
+        "Birch",
+        "Maple",
+        "Tiger",
+        "Cedar",
+        "Atlas",
+        "Delta",
+        "Robin",
+        "Pearl"
+      ],
+      "actual": [
+        "Birch",
+        "Maple",
+        "Tiger",
+        "Cedar",
+        "Atlas",
+        "Delta",
+        "Robin",
+        "Pearl"
+      ],
+      "clicks": [
+        "descending"
+      ],
+      "focus": {
+        "unchanged": true,
+        "activations": 0
+      }
+    },
+    {
+      "mode": "mouse-use-stream",
+      "case": "departure",
+      "round": 33,
+      "ms": 3.9350420000000668,
+      "ok": true,
+      "correctClick": true,
+      "correctRows": true,
+      "correctRead": true,
+      "expected": [
+        "Birch",
+        "Maple",
+        "Tiger",
+        "Atlas",
+        "Delta",
+        "Cedar",
+        "Robin",
+        "Pearl"
+      ],
+      "observed": [
+        "Birch",
+        "Maple",
+        "Tiger",
+        "Atlas",
+        "Delta",
+        "Cedar",
+        "Robin",
+        "Pearl"
+      ],
+      "actual": [
+        "Birch",
+        "Maple",
+        "Tiger",
+        "Atlas",
+        "Delta",
+        "Cedar",
+        "Robin",
+        "Pearl"
+      ],
+      "clicks": [
+        "departure"
+      ],
+      "focus": {
+        "unchanged": true,
+        "activations": 0
+      }
+    },
+    {
+      "mode": "playwright-role",
+      "case": "departure",
+      "round": 33,
+      "ms": 36.21595799999977,
+      "ok": true,
+      "correctClick": true,
+      "correctRows": true,
+      "correctRead": true,
+      "expected": [
+        "Birch",
+        "Maple",
+        "Tiger",
+        "Atlas",
+        "Delta",
+        "Cedar",
+        "Robin",
+        "Pearl"
+      ],
+      "observed": [
+        "Birch",
+        "Maple",
+        "Tiger",
+        "Atlas",
+        "Delta",
+        "Cedar",
+        "Robin",
+        "Pearl"
+      ],
+      "actual": [
+        "Birch",
+        "Maple",
+        "Tiger",
+        "Atlas",
+        "Delta",
+        "Cedar",
+        "Robin",
+        "Pearl"
+      ],
+      "clicks": [
+        "departure"
+      ],
+      "focus": {
+        "unchanged": true,
+        "activations": 0
+      }
+    },
+    {
+      "mode": "mouse-use",
+      "case": "departure",
+      "round": 33,
+      "ms": 64.36304099999961,
+      "ok": true,
+      "correctClick": true,
+      "correctRows": true,
+      "correctRead": true,
+      "expected": [
+        "Birch",
+        "Maple",
+        "Tiger",
+        "Atlas",
+        "Delta",
+        "Cedar",
+        "Robin",
+        "Pearl"
+      ],
+      "observed": [
+        "Birch",
+        "Maple",
+        "Tiger",
+        "Atlas",
+        "Delta",
+        "Cedar",
+        "Robin",
+        "Pearl"
+      ],
+      "actual": [
+        "Birch",
+        "Maple",
+        "Tiger",
+        "Atlas",
+        "Delta",
+        "Cedar",
+        "Robin",
+        "Pearl"
+      ],
+      "clicks": [
+        "departure"
+      ],
+      "focus": {
+        "unchanged": true,
+        "activations": 0
+      }
+    },
+    {
+      "mode": "playwright-role",
+      "case": "ascending",
+      "round": 34,
+      "ms": 28.901749999999993,
+      "ok": true,
+      "correctClick": true,
+      "correctRows": true,
+      "correctRead": true,
+      "expected": [
+        "Pearl",
+        "Robin",
+        "Delta",
+        "Atlas",
+        "Cedar",
+        "Tiger",
+        "Maple",
+        "Birch"
+      ],
+      "observed": [
+        "Pearl",
+        "Robin",
+        "Delta",
+        "Atlas",
+        "Cedar",
+        "Tiger",
+        "Maple",
+        "Birch"
+      ],
+      "actual": [
+        "Pearl",
+        "Robin",
+        "Delta",
+        "Atlas",
+        "Cedar",
+        "Tiger",
+        "Maple",
+        "Birch"
+      ],
+      "clicks": [
+        "ascending"
+      ],
+      "focus": {
+        "unchanged": true,
+        "activations": 0
+      }
+    },
+    {
+      "mode": "mouse-use",
+      "case": "ascending",
+      "round": 34,
+      "ms": 65.64962500000001,
+      "ok": true,
+      "correctClick": true,
+      "correctRows": true,
+      "correctRead": true,
+      "expected": [
+        "Pearl",
+        "Robin",
+        "Delta",
+        "Atlas",
+        "Cedar",
+        "Tiger",
+        "Maple",
+        "Birch"
+      ],
+      "observed": [
+        "Pearl",
+        "Robin",
+        "Delta",
+        "Atlas",
+        "Cedar",
+        "Tiger",
+        "Maple",
+        "Birch"
+      ],
+      "actual": [
+        "Pearl",
+        "Robin",
+        "Delta",
+        "Atlas",
+        "Cedar",
+        "Tiger",
+        "Maple",
+        "Birch"
+      ],
+      "clicks": [
+        "ascending"
+      ],
+      "focus": {
+        "unchanged": true,
+        "activations": 0
+      }
+    },
+    {
+      "mode": "mouse-use-stream",
+      "case": "ascending",
+      "round": 34,
+      "ms": 4.417000000000371,
+      "ok": true,
+      "correctClick": true,
+      "correctRows": true,
+      "correctRead": true,
+      "expected": [
+        "Pearl",
+        "Robin",
+        "Delta",
+        "Atlas",
+        "Cedar",
+        "Tiger",
+        "Maple",
+        "Birch"
+      ],
+      "observed": [
+        "Pearl",
+        "Robin",
+        "Delta",
+        "Atlas",
+        "Cedar",
+        "Tiger",
+        "Maple",
+        "Birch"
+      ],
+      "actual": [
+        "Pearl",
+        "Robin",
+        "Delta",
+        "Atlas",
+        "Cedar",
+        "Tiger",
+        "Maple",
+        "Birch"
+      ],
+      "clicks": [
+        "ascending"
+      ],
+      "focus": {
+        "unchanged": true,
+        "activations": 0
+      }
+    },
+    {
+      "mode": "playwright-role",
+      "case": "descending",
+      "round": 35,
+      "ms": 31.765542000000096,
+      "ok": true,
+      "correctClick": true,
+      "correctRows": true,
+      "correctRead": true,
+      "expected": [
+        "Birch",
+        "Maple",
+        "Tiger",
+        "Cedar",
+        "Atlas",
+        "Delta",
+        "Pearl",
+        "Robin"
+      ],
+      "observed": [
+        "Birch",
+        "Maple",
+        "Tiger",
+        "Cedar",
+        "Atlas",
+        "Delta",
+        "Pearl",
+        "Robin"
+      ],
+      "actual": [
+        "Birch",
+        "Maple",
+        "Tiger",
+        "Cedar",
+        "Atlas",
+        "Delta",
+        "Pearl",
+        "Robin"
+      ],
+      "clicks": [
+        "descending"
+      ],
+      "focus": {
+        "unchanged": true,
+        "activations": 0
+      }
+    },
+    {
+      "mode": "mouse-use",
+      "case": "descending",
+      "round": 35,
+      "ms": 67.1747919999998,
+      "ok": true,
+      "correctClick": true,
+      "correctRows": true,
+      "correctRead": true,
+      "expected": [
+        "Birch",
+        "Maple",
+        "Tiger",
+        "Cedar",
+        "Atlas",
+        "Delta",
+        "Pearl",
+        "Robin"
+      ],
+      "observed": [
+        "Birch",
+        "Maple",
+        "Tiger",
+        "Cedar",
+        "Atlas",
+        "Delta",
+        "Pearl",
+        "Robin"
+      ],
+      "actual": [
+        "Birch",
+        "Maple",
+        "Tiger",
+        "Cedar",
+        "Atlas",
+        "Delta",
+        "Pearl",
+        "Robin"
+      ],
+      "clicks": [
+        "descending"
+      ],
+      "focus": {
+        "unchanged": true,
+        "activations": 0
+      }
+    },
+    {
+      "mode": "mouse-use-stream",
+      "case": "descending",
+      "round": 35,
+      "ms": 4.039542000000438,
+      "ok": true,
+      "correctClick": true,
+      "correctRows": true,
+      "correctRead": true,
+      "expected": [
+        "Birch",
+        "Maple",
+        "Tiger",
+        "Cedar",
+        "Atlas",
+        "Delta",
+        "Pearl",
+        "Robin"
+      ],
+      "observed": [
+        "Birch",
+        "Maple",
+        "Tiger",
+        "Cedar",
+        "Atlas",
+        "Delta",
+        "Pearl",
+        "Robin"
+      ],
+      "actual": [
+        "Birch",
+        "Maple",
+        "Tiger",
+        "Cedar",
+        "Atlas",
+        "Delta",
+        "Pearl",
+        "Robin"
+      ],
+      "clicks": [
+        "descending"
+      ],
+      "focus": {
+        "unchanged": true,
+        "activations": 0
+      }
+    },
+    {
+      "mode": "playwright-role",
+      "case": "departure",
+      "round": 36,
+      "ms": 33.82579200000055,
+      "ok": true,
+      "correctClick": true,
+      "correctRows": true,
+      "correctRead": true,
+      "expected": [
+        "Maple",
+        "Birch",
+        "Tiger",
+        "Atlas",
+        "Delta",
+        "Cedar",
+        "Robin",
+        "Pearl"
+      ],
+      "observed": [
+        "Maple",
+        "Birch",
+        "Tiger",
+        "Atlas",
+        "Delta",
+        "Cedar",
+        "Robin",
+        "Pearl"
+      ],
+      "actual": [
+        "Maple",
+        "Birch",
+        "Tiger",
+        "Atlas",
+        "Delta",
+        "Cedar",
+        "Robin",
+        "Pearl"
+      ],
+      "clicks": [
+        "departure"
+      ],
+      "focus": {
+        "unchanged": true,
+        "activations": 0
+      }
+    },
+    {
+      "mode": "mouse-use",
+      "case": "departure",
+      "round": 36,
+      "ms": 64.92558300000019,
+      "ok": true,
+      "correctClick": true,
+      "correctRows": true,
+      "correctRead": true,
+      "expected": [
+        "Maple",
+        "Birch",
+        "Tiger",
+        "Atlas",
+        "Delta",
+        "Cedar",
+        "Robin",
+        "Pearl"
+      ],
+      "observed": [
+        "Maple",
+        "Birch",
+        "Tiger",
+        "Atlas",
+        "Delta",
+        "Cedar",
+        "Robin",
+        "Pearl"
+      ],
+      "actual": [
+        "Maple",
+        "Birch",
+        "Tiger",
+        "Atlas",
+        "Delta",
+        "Cedar",
+        "Robin",
+        "Pearl"
+      ],
+      "clicks": [
+        "departure"
+      ],
+      "focus": {
+        "unchanged": true,
+        "activations": 0
+      }
+    },
+    {
+      "mode": "mouse-use-stream",
+      "case": "departure",
+      "round": 36,
+      "ms": 4.75800000000072,
+      "ok": true,
+      "correctClick": true,
+      "correctRows": true,
+      "correctRead": true,
+      "expected": [
+        "Maple",
+        "Birch",
+        "Tiger",
+        "Atlas",
+        "Delta",
+        "Cedar",
+        "Robin",
+        "Pearl"
+      ],
+      "observed": [
+        "Maple",
+        "Birch",
+        "Tiger",
+        "Atlas",
+        "Delta",
+        "Cedar",
+        "Robin",
+        "Pearl"
+      ],
+      "actual": [
+        "Maple",
+        "Birch",
+        "Tiger",
+        "Atlas",
+        "Delta",
+        "Cedar",
+        "Robin",
+        "Pearl"
+      ],
+      "clicks": [
+        "departure"
+      ],
+      "focus": {
+        "unchanged": true,
+        "activations": 0
+      }
+    }
+  ],
+  "warmups": [
+    {
+      "mode": "mouse-use",
+      "case": "departure",
+      "round": 0,
+      "ms": 83.23237500000005,
+      "ok": true,
+      "correctClick": true,
+      "correctRows": true,
+      "correctRead": true,
+      "expected": [
+        "Birch",
+        "Maple",
+        "Tiger",
+        "Atlas",
+        "Delta",
+        "Cedar",
+        "Robin",
+        "Pearl"
+      ],
+      "observed": [
+        "Birch",
+        "Maple",
+        "Tiger",
+        "Atlas",
+        "Delta",
+        "Cedar",
+        "Robin",
+        "Pearl"
+      ],
+      "actual": [
+        "Birch",
+        "Maple",
+        "Tiger",
+        "Atlas",
+        "Delta",
+        "Cedar",
+        "Robin",
+        "Pearl"
+      ],
+      "clicks": [
+        "departure"
+      ],
+      "focus": {
+        "unchanged": true,
+        "activations": 0
+      }
+    },
+    {
+      "mode": "playwright-role",
+      "case": "departure",
+      "round": 0,
+      "ms": 63.1655410000003,
+      "ok": true,
+      "correctClick": true,
+      "correctRows": true,
+      "correctRead": true,
+      "expected": [
+        "Birch",
+        "Maple",
+        "Tiger",
+        "Atlas",
+        "Delta",
+        "Cedar",
+        "Robin",
+        "Pearl"
+      ],
+      "observed": [
+        "Birch",
+        "Maple",
+        "Tiger",
+        "Atlas",
+        "Delta",
+        "Cedar",
+        "Robin",
+        "Pearl"
+      ],
+      "actual": [
+        "Birch",
+        "Maple",
+        "Tiger",
+        "Atlas",
+        "Delta",
+        "Cedar",
+        "Robin",
+        "Pearl"
+      ],
+      "clicks": [
+        "departure"
+      ],
+      "focus": {
+        "unchanged": true,
+        "activations": 0
+      }
+    },
+    {
+      "mode": "mouse-use-stream",
+      "case": "departure",
+      "round": 0,
+      "ms": 36.91483300000027,
+      "ok": true,
+      "correctClick": true,
+      "correctRows": true,
+      "correctRead": true,
+      "expected": [
+        "Birch",
+        "Maple",
+        "Tiger",
+        "Atlas",
+        "Delta",
+        "Cedar",
+        "Robin",
+        "Pearl"
+      ],
+      "observed": [
+        "Birch",
+        "Maple",
+        "Tiger",
+        "Atlas",
+        "Delta",
+        "Cedar",
+        "Robin",
+        "Pearl"
+      ],
+      "actual": [
+        "Birch",
+        "Maple",
+        "Tiger",
+        "Atlas",
+        "Delta",
+        "Cedar",
+        "Robin",
+        "Pearl"
+      ],
+      "clicks": [
+        "departure"
+      ],
+      "focus": {
+        "unchanged": true,
+        "activations": 0
+      }
+    }
+  ],
+  "rounds": 36,
+  "seed": 20261201,
+  "rowCount": 8,
+  "methods": {
+    "mouse-use": "Native CLI exact button snapshot then click with synchronous named table readback.",
+    "playwright-role": "Persistent Playwright role/name click then named table innerText.",
+    "mouse-use-stream": "Same two commands over stdin/stdout of one session-pinned CLI process."
+  },
+  "timing": "Monotonic elapsed time from locating the named button to reading back all row identities. Excludes test resets, independent full-order/click oracle, browser startup and one per-method warmup. Includes per-command CLI startup as applicable. Foreground tab parked before each sample and its state checked afterwards; all methods receive the same target tab. The stream first starts in its separately recorded warmup."
+}

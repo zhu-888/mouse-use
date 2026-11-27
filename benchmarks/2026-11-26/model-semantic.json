@@ -1,0 +1,253 @@
+{
+  "method": "Model reads button names from the real CLI snapshot, chooses the name and transcribes rows returned by click-and-wait.",
+  "timing": "From requesting the unfiltered button snapshot until submission of all eight names read by the agent. Includes model and tool round trips. BrowserMs includes both native CLI calls.",
+  "browser": "Chrome/156.0.8078.4",
+  "samples": [
+    {
+      "round": 1,
+      "case": "ascending",
+      "ms": 10996.099083,
+      "browserMs": 190.9105010000003,
+      "ok": true,
+      "chosen": "Price ascending",
+      "observed": [
+        "Pearl",
+        "Robin",
+        "Delta",
+        "Cedar",
+        "Atlas",
+        "Tiger",
+        "Maple",
+        "Birch"
+      ],
+      "clicks": [
+        "ascending"
+      ],
+      "rows": [
+        "Pearl",
+        "Robin",
+        "Delta",
+        "Cedar",
+        "Atlas",
+        "Tiger",
+        "Maple",
+        "Birch"
+      ],
+      "expected": [
+        "Pearl",
+        "Robin",
+        "Delta",
+        "Cedar",
+        "Atlas",
+        "Tiger",
+        "Maple",
+        "Birch"
+      ]
+    },
+    {
+      "round": 2,
+      "case": "descending",
+      "ms": 5040.06725,
+      "browserMs": 141.75320900000224,
+      "ok": true,
+      "chosen": "Price descending",
+      "observed": [
+        "Birch",
+        "Maple",
+        "Tiger",
+        "Cedar",
+        "Atlas",
+        "Delta",
+        "Robin",
+        "Pearl"
+      ],
+      "clicks": [
+        "descending"
+      ],
+      "rows": [
+        "Birch",
+        "Maple",
+        "Tiger",
+        "Cedar",
+        "Atlas",
+        "Delta",
+        "Robin",
+        "Pearl"
+      ],
+      "expected": [
+        "Birch",
+        "Maple",
+        "Tiger",
+        "Cedar",
+        "Atlas",
+        "Delta",
+        "Robin",
+        "Pearl"
+      ]
+    },
+    {
+      "round": 3,
+      "case": "departure",
+      "ms": 8058.651291000002,
+      "browserMs": 153.2035419999993,
+      "ok": true,
+      "chosen": "Departure time",
+      "observed": [
+        "Maple",
+        "Birch",
+        "Tiger",
+        "Atlas",
+        "Delta",
+        "Cedar",
+        "Robin",
+        "Pearl"
+      ],
+      "clicks": [
+        "departure"
+      ],
+      "rows": [
+        "Maple",
+        "Birch",
+        "Tiger",
+        "Atlas",
+        "Delta",
+        "Cedar",
+        "Robin",
+        "Pearl"
+      ],
+      "expected": [
+        "Maple",
+        "Birch",
+        "Tiger",
+        "Atlas",
+        "Delta",
+        "Cedar",
+        "Robin",
+        "Pearl"
+      ]
+    },
+    {
+      "round": 4,
+      "case": "ascending",
+      "ms": 7640.207666999999,
+      "browserMs": 140.67141700000138,
+      "ok": true,
+      "chosen": "Price ascending",
+      "observed": [
+        "Pearl",
+        "Robin",
+        "Delta",
+        "Atlas",
+        "Cedar",
+        "Tiger",
+        "Maple",
+        "Birch"
+      ],
+      "clicks": [
+        "ascending"
+      ],
+      "rows": [
+        "Pearl",
+        "Robin",
+        "Delta",
+        "Atlas",
+        "Cedar",
+        "Tiger",
+        "Maple",
+        "Birch"
+      ],
+      "expected": [
+        "Pearl",
+        "Robin",
+        "Delta",
+        "Atlas",
+        "Cedar",
+        "Tiger",
+        "Maple",
+        "Birch"
+      ]
+    },
+    {
+      "round": 5,
+      "case": "descending",
+      "ms": 5102.744832999997,
+      "browserMs": 110.79504199999792,
+      "ok": true,
+      "chosen": "Price descending",
+      "observed": [
+        "Birch",
+        "Maple",
+        "Tiger",
+        "Atlas",
+        "Cedar",
+        "Delta",
+        "Robin",
+        "Pearl"
+      ],
+      "clicks": [
+        "descending"
+      ],
+      "rows": [
+        "Birch",
+        "Maple",
+        "Tiger",
+        "Atlas",
+        "Cedar",
+        "Delta",
+        "Robin",
+        "Pearl"
+      ],
+      "expected": [
+        "Birch",
+        "Maple",
+        "Tiger",
+        "Atlas",
+        "Cedar",
+        "Delta",
+        "Robin",
+        "Pearl"
+      ]
+    },
+    {
+      "round": 6,
+      "case": "departure",
+      "ms": 6221.694416999999,
+      "browserMs": 100.60325000000012,
+      "ok": true,
+      "chosen": "Departure time",
+      "observed": [
+        "Birch",
+        "Maple",
+        "Tiger",
+        "Atlas",
+        "Delta",
+        "Cedar",
+        "Robin",
+        "Pearl"
+      ],
+      "clicks": [
+        "departure"
+      ],
+      "rows": [
+        "Birch",
+        "Maple",
+        "Tiger",
+        "Atlas",
+        "Delta",
+        "Cedar",
+        "Robin",
+        "Pearl"
+      ],
+      "expected": [
+        "Birch",
+        "Maple",
+        "Tiger",
+        "Atlas",
+        "Delta",
+        "Cedar",
+        "Robin",
+        "Pearl"
+      ]
+    }
+  ]
+}

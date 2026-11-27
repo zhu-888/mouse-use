@@ -1,0 +1,2599 @@
+{
+  "started": "2026-11-25T14:47:32.390Z",
+  "finished": "2026-11-25T14:47:32.850Z",
+  "browser": "Chrome/156.0.8078.4",
+  "firstSeedIndex": 7000,
+  "rounds": 24,
+  "method": "24 paired fresh fixture seeds, alternating first controller. A warm Python program imports native.mouse_use.Client once and performs both API calls in-process. Its test harness sends one task and receives one ordered list. A warm stream receives two production JSONL commands via its existing process. Outer time includes the controller round trips and full row extraction in both modes; setup, audit, foreground checks and the recorded warmup are excluded. Python internal time includes both native socket requests and row extraction. Outer-minus-internal is benchmark framing/IPC. No new process launches occur in measured pairs.",
+  "summaries": {
+    "python-import": {
+      "correct": 24,
+      "endToEndMs": {
+        "n": 24,
+        "p50": 4.041750000000093,
+        "p95": 9.76675000000023
+      }
+    },
+    "warm-stream": {
+      "correct": 24,
+      "endToEndMs": {
+        "n": 24,
+        "p50": 3.8996870000000854,
+        "p95": 7.802209000000403
+      }
+    }
+  },
+  "pythonTaskMs": {
+    "n": 24,
+    "p50": 3.922729,
+    "p95": 9.68125
+  },
+  "pythonAPIMs": {
+    "n": 24,
+    "p50": 3.914187,
+    "p95": 9.675083
+  },
+  "pythonHarnessMs": {
+    "n": 24,
+    "p50": 0.101041999999957,
+    "p95": 0.1862499999997853
+  },
+  "exits": [
+    0,
+    0
+  ],
+  "warmups": [
+    {
+      "pair": 0,
+      "seedIndex": 6999,
+      "mode": "warm-stream",
+      "operation": "ascending",
+      "label": "Price ascending",
+      "ms": 43.612583000000086,
+      "observed": [
+        "Robin",
+        "Pearl",
+        "Delta",
+        "Atlas",
+        "Cedar",
+        "Tiger",
+        "Maple",
+        "Birch"
+      ],
+      "expected": [
+        "Robin",
+        "Pearl",
+        "Delta",
+        "Atlas",
+        "Cedar",
+        "Tiger",
+        "Maple",
+        "Birch"
+      ],
+      "audit": {
+        "clicks": [
+          "ascending"
+        ],
+        "rows": [
+          "Robin",
+          "Pearl",
+          "Delta",
+          "Atlas",
+          "Cedar",
+          "Tiger",
+          "Maple",
+          "Birch"
+        ]
+      },
+      "focus": {
+        "unchanged": true,
+        "activations": 0
+      },
+      "ok": true
+    },
+    {
+      "pair": 0,
+      "seedIndex": 6999,
+      "mode": "python-import",
+      "operation": "ascending",
+      "label": "Price ascending",
+      "ms": 34.02691700000014,
+      "observed": [
+        "Robin",
+        "Pearl",
+        "Delta",
+        "Atlas",
+        "Cedar",
+        "Tiger",
+        "Maple",
+        "Birch"
+      ],
+      "expected": [
+        "Robin",
+        "Pearl",
+        "Delta",
+        "Atlas",
+        "Cedar",
+        "Tiger",
+        "Maple",
+        "Birch"
+      ],
+      "audit": {
+        "clicks": [
+          "ascending"
+        ],
+        "rows": [
+          "Robin",
+          "Pearl",
+          "Delta",
+          "Atlas",
+          "Cedar",
+          "Tiger",
+          "Maple",
+          "Birch"
+        ]
+      },
+      "focus": {
+        "unchanged": true,
+        "activations": 0
+      },
+      "ok": true,
+      "python": {
+        "snapshotMs": 2.534084,
+        "clickAndReadMs": 2.067916,
+        "pythonTaskMs": 4.645667
+      },
+      "harnessMs": 29.38125000000014
+    }
+  ],
+  "samples": [
+    {
+      "pair": 1,
+      "seedIndex": 7000,
+      "mode": "python-import",
+      "operation": "descending",
+      "label": "Price descending",
+      "ms": 4.096708000000035,
+      "observed": [
+        "Birch",
+        "Maple",
+        "Tiger",
+        "Cedar",
+        "Atlas",
+        "Delta",
+        "Robin",
+        "Pearl"
+      ],
+      "expected": [
+        "Birch",
+        "Maple",
+        "Tiger",
+        "Cedar",
+        "Atlas",
+        "Delta",
+        "Robin",
+        "Pearl"
+      ],
+      "audit": {
+        "clicks": [
+          "descending"
+        ],
+        "rows": [
+          "Birch",
+          "Maple",
+          "Tiger",
+          "Cedar",
+          "Atlas",
+          "Delta",
+          "Robin",
+          "Pearl"
+        ]
+      },
+      "focus": {
+        "unchanged": true,
+        "activations": 0
+      },
+      "ok": true,
+      "python": {
+        "snapshotMs": 2.055,
+        "clickAndReadMs": 1.918583,
+        "pythonTaskMs": 3.980792
+      },
+      "harnessMs": 0.11591600000003499
+    },
+    {
+      "pair": 1,
+      "seedIndex": 7000,
+      "mode": "warm-stream",
+      "operation": "descending",
+      "label": "Price descending",
+      "ms": 4.254666999999699,
+      "observed": [
+        "Birch",
+        "Maple",
+        "Tiger",
+        "Cedar",
+        "Atlas",
+        "Delta",
+        "Robin",
+        "Pearl"
+      ],
+      "expected": [
+        "Birch",
+        "Maple",
+        "Tiger",
+        "Cedar",
+        "Atlas",
+        "Delta",
+        "Robin",
+        "Pearl"
+      ],
+      "audit": {
+        "clicks": [
+          "descending"
+        ],
+        "rows": [
+          "Birch",
+          "Maple",
+          "Tiger",
+          "Cedar",
+          "Atlas",
+          "Delta",
+          "Robin",
+          "Pearl"
+        ]
+      },
+      "focus": {
+        "unchanged": true,
+        "activations": 0
+      },
+      "ok": true
+    },
+    {
+      "pair": 2,
+      "seedIndex": 7001,
+      "mode": "warm-stream",
+      "operation": "departure",
+      "label": "Departure time",
+      "ms": 7.802209000000403,
+      "observed": [
+        "Maple",
+        "Birch",
+        "Tiger",
+        "Atlas",
+        "Delta",
+        "Cedar",
+        "Robin",
+        "Pearl"
+      ],
+      "expected": [
+        "Maple",
+        "Birch",
+        "Tiger",
+        "Atlas",
+        "Delta",
+        "Cedar",
+        "Robin",
+        "Pearl"
+      ],
+      "audit": {
+        "clicks": [
+          "departure"
+        ],
+        "rows": [
+          "Maple",
+          "Birch",
+          "Tiger",
+          "Atlas",
+          "Delta",
+          "Cedar",
+          "Robin",
+          "Pearl"
+        ]
+      },
+      "focus": {
+        "unchanged": true,
+        "activations": 0
+      },
+      "ok": true
+    },
+    {
+      "pair": 2,
+      "seedIndex": 7001,
+      "mode": "python-import",
+      "operation": "departure",
+      "label": "Departure time",
+      "ms": 4.631584000000203,
+      "observed": [
+        "Maple",
+        "Birch",
+        "Tiger",
+        "Atlas",
+        "Delta",
+        "Cedar",
+        "Robin",
+        "Pearl"
+      ],
+      "expected": [
+        "Maple",
+        "Birch",
+        "Tiger",
+        "Atlas",
+        "Delta",
+        "Cedar",
+        "Robin",
+        "Pearl"
+      ],
+      "audit": {
+        "clicks": [
+          "departure"
+        ],
+        "rows": [
+          "Maple",
+          "Birch",
+          "Tiger",
+          "Atlas",
+          "Delta",
+          "Cedar",
+          "Robin",
+          "Pearl"
+        ]
+      },
+      "focus": {
+        "unchanged": true,
+        "activations": 0
+      },
+      "ok": true,
+      "python": {
+        "snapshotMs": 2.052375,
+        "clickAndReadMs": 2.360209,
+        "pythonTaskMs": 4.420833
+      },
+      "harnessMs": 0.21075100000020264
+    },
+    {
+      "pair": 3,
+      "seedIndex": 7002,
+      "mode": "python-import",
+      "operation": "ascending",
+      "label": "Price ascending",
+      "ms": 6.960999999999785,
+      "observed": [
+        "Robin",
+        "Pearl",
+        "Delta",
+        "Cedar",
+        "Atlas",
+        "Tiger",
+        "Maple",
+        "Birch"
+      ],
+      "expected": [
+        "Robin",
+        "Pearl",
+        "Delta",
+        "Cedar",
+        "Atlas",
+        "Tiger",
+        "Maple",
+        "Birch"
+      ],
+      "audit": {
+        "clicks": [
+          "ascending"
+        ],
+        "rows": [
+          "Robin",
+          "Pearl",
+          "Delta",
+          "Cedar",
+          "Atlas",
+          "Tiger",
+          "Maple",
+          "Birch"
+        ]
+      },
+      "focus": {
+        "unchanged": true,
+        "activations": 0
+      },
+      "ok": true,
+      "python": {
+        "snapshotMs": 4.7415,
+        "clickAndReadMs": 2.026584,
+        "pythonTaskMs": 6.77475
+      },
+      "harnessMs": 0.1862499999997853
+    },
+    {
+      "pair": 3,
+      "seedIndex": 7002,
+      "mode": "warm-stream",
+      "operation": "ascending",
+      "label": "Price ascending",
+      "ms": 4.101874999999836,
+      "observed": [
+        "Robin",
+        "Pearl",
+        "Delta",
+        "Cedar",
+        "Atlas",
+        "Tiger",
+        "Maple",
+        "Birch"
+      ],
+      "expected": [
+        "Robin",
+        "Pearl",
+        "Delta",
+        "Cedar",
+        "Atlas",
+        "Tiger",
+        "Maple",
+        "Birch"
+      ],
+      "audit": {
+        "clicks": [
+          "ascending"
+        ],
+        "rows": [
+          "Robin",
+          "Pearl",
+          "Delta",
+          "Cedar",
+          "Atlas",
+          "Tiger",
+          "Maple",
+          "Birch"
+        ]
+      },
+      "focus": {
+        "unchanged": true,
+        "activations": 0
+      },
+      "ok": true
+    },
+    {
+      "pair": 4,
+      "seedIndex": 7003,
+      "mode": "warm-stream",
+      "operation": "descending",
+      "label": "Price descending",
+      "ms": 7.8709170000001905,
+      "observed": [
+        "Birch",
+        "Maple",
+        "Tiger",
+        "Cedar",
+        "Atlas",
+        "Delta",
+        "Robin",
+        "Pearl"
+      ],
+      "expected": [
+        "Birch",
+        "Maple",
+        "Tiger",
+        "Cedar",
+        "Atlas",
+        "Delta",
+        "Robin",
+        "Pearl"
+      ],
+      "audit": {
+        "clicks": [
+          "descending"
+        ],
+        "rows": [
+          "Birch",
+          "Maple",
+          "Tiger",
+          "Cedar",
+          "Atlas",
+          "Delta",
+          "Robin",
+          "Pearl"
+        ]
+      },
+      "focus": {
+        "unchanged": true,
+        "activations": 0
+      },
+      "ok": true
+    },
+    {
+      "pair": 4,
+      "seedIndex": 7003,
+      "mode": "python-import",
+      "operation": "descending",
+      "label": "Price descending",
+      "ms": 3.850167000000056,
+      "observed": [
+        "Birch",
+        "Maple",
+        "Tiger",
+        "Cedar",
+        "Atlas",
+        "Delta",
+        "Robin",
+        "Pearl"
+      ],
+      "expected": [
+        "Birch",
+        "Maple",
+        "Tiger",
+        "Cedar",
+        "Atlas",
+        "Delta",
+        "Robin",
+        "Pearl"
+      ],
+      "audit": {
+        "clicks": [
+          "descending"
+        ],
+        "rows": [
+          "Birch",
+          "Maple",
+          "Tiger",
+          "Cedar",
+          "Atlas",
+          "Delta",
+          "Robin",
+          "Pearl"
+        ]
+      },
+      "focus": {
+        "unchanged": true,
+        "activations": 0
+      },
+      "ok": true,
+      "python": {
+        "snapshotMs": 1.900583,
+        "clickAndReadMs": 1.830209,
+        "pythonTaskMs": 3.737208
+      },
+      "harnessMs": 0.11295900000005599
+    },
+    {
+      "pair": 5,
+      "seedIndex": 7004,
+      "mode": "python-import",
+      "operation": "departure",
+      "label": "Departure time",
+      "ms": 5.069916999999805,
+      "observed": [
+        "Maple",
+        "Birch",
+        "Tiger",
+        "Atlas",
+        "Delta",
+        "Cedar",
+        "Robin",
+        "Pearl"
+      ],
+      "expected": [
+        "Maple",
+        "Birch",
+        "Tiger",
+        "Atlas",
+        "Delta",
+        "Cedar",
+        "Robin",
+        "Pearl"
+      ],
+      "audit": {
+        "clicks": [
+          "departure"
+        ],
+        "rows": [
+          "Maple",
+          "Birch",
+          "Tiger",
+          "Atlas",
+          "Delta",
+          "Cedar",
+          "Robin",
+          "Pearl"
+        ]
+      },
+      "focus": {
+        "unchanged": true,
+        "activations": 0
+      },
+      "ok": true,
+      "python": {
+        "snapshotMs": 3.310291,
+        "clickAndReadMs": 1.622,
+        "pythonTaskMs": 4.938
+      },
+      "harnessMs": 0.1319169999998051
+    },
+    {
+      "pair": 5,
+      "seedIndex": 7004,
+      "mode": "warm-stream",
+      "operation": "departure",
+      "label": "Departure time",
+      "ms": 3.0847499999999854,
+      "observed": [
+        "Maple",
+        "Birch",
+        "Tiger",
+        "Atlas",
+        "Delta",
+        "Cedar",
+        "Robin",
+        "Pearl"
+      ],
+      "expected": [
+        "Maple",
+        "Birch",
+        "Tiger",
+        "Atlas",
+        "Delta",
+        "Cedar",
+        "Robin",
+        "Pearl"
+      ],
+      "audit": {
+        "clicks": [
+          "departure"
+        ],
+        "rows": [
+          "Maple",
+          "Birch",
+          "Tiger",
+          "Atlas",
+          "Delta",
+          "Cedar",
+          "Robin",
+          "Pearl"
+        ]
+      },
+      "focus": {
+        "unchanged": true,
+        "activations": 0
+      },
+      "ok": true
+    },
+    {
+      "pair": 6,
+      "seedIndex": 7005,
+      "mode": "warm-stream",
+      "operation": "ascending",
+      "label": "Price ascending",
+      "ms": 3.529041999999663,
+      "observed": [
+        "Pearl",
+        "Robin",
+        "Delta",
+        "Cedar",
+        "Atlas",
+        "Tiger",
+        "Maple",
+        "Birch"
+      ],
+      "expected": [
+        "Pearl",
+        "Robin",
+        "Delta",
+        "Cedar",
+        "Atlas",
+        "Tiger",
+        "Maple",
+        "Birch"
+      ],
+      "audit": {
+        "clicks": [
+          "ascending"
+        ],
+        "rows": [
+          "Pearl",
+          "Robin",
+          "Delta",
+          "Cedar",
+          "Atlas",
+          "Tiger",
+          "Maple",
+          "Birch"
+        ]
+      },
+      "focus": {
+        "unchanged": true,
+        "activations": 0
+      },
+      "ok": true
+    },
+    {
+      "pair": 6,
+      "seedIndex": 7005,
+      "mode": "python-import",
+      "operation": "ascending",
+      "label": "Price ascending",
+      "ms": 3.8999579999999696,
+      "observed": [
+        "Pearl",
+        "Robin",
+        "Delta",
+        "Cedar",
+        "Atlas",
+        "Tiger",
+        "Maple",
+        "Birch"
+      ],
+      "expected": [
+        "Pearl",
+        "Robin",
+        "Delta",
+        "Cedar",
+        "Atlas",
+        "Tiger",
+        "Maple",
+        "Birch"
+      ],
+      "audit": {
+        "clicks": [
+          "ascending"
+        ],
+        "rows": [
+          "Pearl",
+          "Robin",
+          "Delta",
+          "Cedar",
+          "Atlas",
+          "Tiger",
+          "Maple",
+          "Birch"
+        ]
+      },
+      "focus": {
+        "unchanged": true,
+        "activations": 0
+      },
+      "ok": true,
+      "python": {
+        "snapshotMs": 2.010375,
+        "clickAndReadMs": 1.796417,
+        "pythonTaskMs": 3.812958
+      },
+      "harnessMs": 0.08699999999996955
+    },
+    {
+      "pair": 7,
+      "seedIndex": 7006,
+      "mode": "python-import",
+      "operation": "descending",
+      "label": "Price descending",
+      "ms": 3.7691249999998035,
+      "observed": [
+        "Birch",
+        "Maple",
+        "Tiger",
+        "Cedar",
+        "Atlas",
+        "Delta",
+        "Pearl",
+        "Robin"
+      ],
+      "expected": [
+        "Birch",
+        "Maple",
+        "Tiger",
+        "Cedar",
+        "Atlas",
+        "Delta",
+        "Pearl",
+        "Robin"
+      ],
+      "audit": {
+        "clicks": [
+          "descending"
+        ],
+        "rows": [
+          "Birch",
+          "Maple",
+          "Tiger",
+          "Cedar",
+          "Atlas",
+          "Delta",
+          "Pearl",
+          "Robin"
+        ]
+      },
+      "focus": {
+        "unchanged": true,
+        "activations": 0
+      },
+      "ok": true,
+      "python": {
+        "snapshotMs": 2.035334,
+        "clickAndReadMs": 1.656292,
+        "pythonTaskMs": 3.698209
+      },
+      "harnessMs": 0.07091599999980369
+    },
+    {
+      "pair": 7,
+      "seedIndex": 7006,
+      "mode": "warm-stream",
+      "operation": "descending",
+      "label": "Price descending",
+      "ms": 3.821958999999879,
+      "observed": [
+        "Birch",
+        "Maple",
+        "Tiger",
+        "Cedar",
+        "Atlas",
+        "Delta",
+        "Pearl",
+        "Robin"
+      ],
+      "expected": [
+        "Birch",
+        "Maple",
+        "Tiger",
+        "Cedar",
+        "Atlas",
+        "Delta",
+        "Pearl",
+        "Robin"
+      ],
+      "audit": {
+        "clicks": [
+          "descending"
+        ],
+        "rows": [
+          "Birch",
+          "Maple",
+          "Tiger",
+          "Cedar",
+          "Atlas",
+          "Delta",
+          "Pearl",
+          "Robin"
+        ]
+      },
+      "focus": {
+        "unchanged": true,
+        "activations": 0
+      },
+      "ok": true
+    },
+    {
+      "pair": 8,
+      "seedIndex": 7007,
+      "mode": "warm-stream",
+      "operation": "departure",
+      "label": "Departure time",
+      "ms": 4.035917000000154,
+      "observed": [
+        "Maple",
+        "Birch",
+        "Tiger",
+        "Atlas",
+        "Delta",
+        "Cedar",
+        "Robin",
+        "Pearl"
+      ],
+      "expected": [
+        "Maple",
+        "Birch",
+        "Tiger",
+        "Atlas",
+        "Delta",
+        "Cedar",
+        "Robin",
+        "Pearl"
+      ],
+      "audit": {
+        "clicks": [
+          "departure"
+        ],
+        "rows": [
+          "Maple",
+          "Birch",
+          "Tiger",
+          "Atlas",
+          "Delta",
+          "Cedar",
+          "Robin",
+          "Pearl"
+        ]
+      },
+      "focus": {
+        "unchanged": true,
+        "activations": 0
+      },
+      "ok": true
+    },
+    {
+      "pair": 8,
+      "seedIndex": 7007,
+      "mode": "python-import",
+      "operation": "departure",
+      "label": "Departure time",
+      "ms": 3.443499999999858,
+      "observed": [
+        "Maple",
+        "Birch",
+        "Tiger",
+        "Atlas",
+        "Delta",
+        "Cedar",
+        "Robin",
+        "Pearl"
+      ],
+      "expected": [
+        "Maple",
+        "Birch",
+        "Tiger",
+        "Atlas",
+        "Delta",
+        "Cedar",
+        "Robin",
+        "Pearl"
+      ],
+      "audit": {
+        "clicks": [
+          "departure"
+        ],
+        "rows": [
+          "Maple",
+          "Birch",
+          "Tiger",
+          "Atlas",
+          "Delta",
+          "Cedar",
+          "Robin",
+          "Pearl"
+        ]
+      },
+      "focus": {
+        "unchanged": true,
+        "activations": 0
+      },
+      "ok": true,
+      "python": {
+        "snapshotMs": 1.624208,
+        "clickAndReadMs": 1.723042,
+        "pythonTaskMs": 3.354375
+      },
+      "harnessMs": 0.08912499999985801
+    },
+    {
+      "pair": 9,
+      "seedIndex": 7008,
+      "mode": "python-import",
+      "operation": "ascending",
+      "label": "Price ascending",
+      "ms": 4.071957999999995,
+      "observed": [
+        "Robin",
+        "Pearl",
+        "Delta",
+        "Atlas",
+        "Cedar",
+        "Tiger",
+        "Maple",
+        "Birch"
+      ],
+      "expected": [
+        "Robin",
+        "Pearl",
+        "Delta",
+        "Atlas",
+        "Cedar",
+        "Tiger",
+        "Maple",
+        "Birch"
+      ],
+      "audit": {
+        "clicks": [
+          "ascending"
+        ],
+        "rows": [
+          "Robin",
+          "Pearl",
+          "Delta",
+          "Atlas",
+          "Cedar",
+          "Tiger",
+          "Maple",
+          "Birch"
+        ]
+      },
+      "focus": {
+        "unchanged": true,
+        "activations": 0
+      },
+      "ok": true,
+      "python": {
+        "snapshotMs": 2.053792,
+        "clickAndReadMs": 1.893791,
+        "pythonTaskMs": 3.958417
+      },
+      "harnessMs": 0.11354099999999523
+    },
+    {
+      "pair": 9,
+      "seedIndex": 7008,
+      "mode": "warm-stream",
+      "operation": "ascending",
+      "label": "Price ascending",
+      "ms": 4.374124999999822,
+      "observed": [
+        "Robin",
+        "Pearl",
+        "Delta",
+        "Atlas",
+        "Cedar",
+        "Tiger",
+        "Maple",
+        "Birch"
+      ],
+      "expected": [
+        "Robin",
+        "Pearl",
+        "Delta",
+        "Atlas",
+        "Cedar",
+        "Tiger",
+        "Maple",
+        "Birch"
+      ],
+      "audit": {
+        "clicks": [
+          "ascending"
+        ],
+        "rows": [
+          "Robin",
+          "Pearl",
+          "Delta",
+          "Atlas",
+          "Cedar",
+          "Tiger",
+          "Maple",
+          "Birch"
+        ]
+      },
+      "focus": {
+        "unchanged": true,
+        "activations": 0
+      },
+      "ok": true
+    },
+    {
+      "pair": 10,
+      "seedIndex": 7009,
+      "mode": "warm-stream",
+      "operation": "descending",
+      "label": "Price descending",
+      "ms": 3.3882089999997334,
+      "observed": [
+        "Birch",
+        "Maple",
+        "Tiger",
+        "Atlas",
+        "Cedar",
+        "Delta",
+        "Robin",
+        "Pearl"
+      ],
+      "expected": [
+        "Birch",
+        "Maple",
+        "Tiger",
+        "Atlas",
+        "Cedar",
+        "Delta",
+        "Robin",
+        "Pearl"
+      ],
+      "audit": {
+        "clicks": [
+          "descending"
+        ],
+        "rows": [
+          "Birch",
+          "Maple",
+          "Tiger",
+          "Atlas",
+          "Cedar",
+          "Delta",
+          "Robin",
+          "Pearl"
+        ]
+      },
+      "focus": {
+        "unchanged": true,
+        "activations": 0
+      },
+      "ok": true
+    },
+    {
+      "pair": 10,
+      "seedIndex": 7009,
+      "mode": "python-import",
+      "operation": "descending",
+      "label": "Price descending",
+      "ms": 3.1051250000000437,
+      "observed": [
+        "Birch",
+        "Maple",
+        "Tiger",
+        "Atlas",
+        "Cedar",
+        "Delta",
+        "Robin",
+        "Pearl"
+      ],
+      "expected": [
+        "Birch",
+        "Maple",
+        "Tiger",
+        "Atlas",
+        "Cedar",
+        "Delta",
+        "Robin",
+        "Pearl"
+      ],
+      "audit": {
+        "clicks": [
+          "descending"
+        ],
+        "rows": [
+          "Birch",
+          "Maple",
+          "Tiger",
+          "Atlas",
+          "Cedar",
+          "Delta",
+          "Robin",
+          "Pearl"
+        ]
+      },
+      "focus": {
+        "unchanged": true,
+        "activations": 0
+      },
+      "ok": true,
+      "python": {
+        "snapshotMs": 1.47375,
+        "clickAndReadMs": 1.551917,
+        "pythonTaskMs": 3.031708
+      },
+      "harnessMs": 0.07341700000004359
+    },
+    {
+      "pair": 11,
+      "seedIndex": 7010,
+      "mode": "python-import",
+      "operation": "departure",
+      "label": "Departure time",
+      "ms": 3.0784170000001723,
+      "observed": [
+        "Birch",
+        "Maple",
+        "Tiger",
+        "Atlas",
+        "Delta",
+        "Cedar",
+        "Robin",
+        "Pearl"
+      ],
+      "expected": [
+        "Birch",
+        "Maple",
+        "Tiger",
+        "Atlas",
+        "Delta",
+        "Cedar",
+        "Robin",
+        "Pearl"
+      ],
+      "audit": {
+        "clicks": [
+          "departure"
+        ],
+        "rows": [
+          "Birch",
+          "Maple",
+          "Tiger",
+          "Atlas",
+          "Delta",
+          "Cedar",
+          "Robin",
+          "Pearl"
+        ]
+      },
+      "focus": {
+        "unchanged": true,
+        "activations": 0
+      },
+      "ok": true,
+      "python": {
+        "snapshotMs": 1.456167,
+        "clickAndReadMs": 1.535541,
+        "pythonTaskMs": 2.99725
+      },
+      "harnessMs": 0.08116700000017207
+    },
+    {
+      "pair": 11,
+      "seedIndex": 7010,
+      "mode": "warm-stream",
+      "operation": "departure",
+      "label": "Departure time",
+      "ms": 3.3542919999999867,
+      "observed": [
+        "Birch",
+        "Maple",
+        "Tiger",
+        "Atlas",
+        "Delta",
+        "Cedar",
+        "Robin",
+        "Pearl"
+      ],
+      "expected": [
+        "Birch",
+        "Maple",
+        "Tiger",
+        "Atlas",
+        "Delta",
+        "Cedar",
+        "Robin",
+        "Pearl"
+      ],
+      "audit": {
+        "clicks": [
+          "departure"
+        ],
+        "rows": [
+          "Birch",
+          "Maple",
+          "Tiger",
+          "Atlas",
+          "Delta",
+          "Cedar",
+          "Robin",
+          "Pearl"
+        ]
+      },
+      "focus": {
+        "unchanged": true,
+        "activations": 0
+      },
+      "ok": true
+    },
+    {
+      "pair": 12,
+      "seedIndex": 7011,
+      "mode": "warm-stream",
+      "operation": "ascending",
+      "label": "Price ascending",
+      "ms": 3.87441600000011,
+      "observed": [
+        "Pearl",
+        "Robin",
+        "Delta",
+        "Atlas",
+        "Cedar",
+        "Tiger",
+        "Maple",
+        "Birch"
+      ],
+      "expected": [
+        "Pearl",
+        "Robin",
+        "Delta",
+        "Atlas",
+        "Cedar",
+        "Tiger",
+        "Maple",
+        "Birch"
+      ],
+      "audit": {
+        "clicks": [
+          "ascending"
+        ],
+        "rows": [
+          "Pearl",
+          "Robin",
+          "Delta",
+          "Atlas",
+          "Cedar",
+          "Tiger",
+          "Maple",
+          "Birch"
+        ]
+      },
+      "focus": {
+        "unchanged": true,
+        "activations": 0
+      },
+      "ok": true
+    },
+    {
+      "pair": 12,
+      "seedIndex": 7011,
+      "mode": "python-import",
+      "operation": "ascending",
+      "label": "Price ascending",
+      "ms": 4.445459000000028,
+      "observed": [
+        "Pearl",
+        "Robin",
+        "Delta",
+        "Atlas",
+        "Cedar",
+        "Tiger",
+        "Maple",
+        "Birch"
+      ],
+      "expected": [
+        "Pearl",
+        "Robin",
+        "Delta",
+        "Atlas",
+        "Cedar",
+        "Tiger",
+        "Maple",
+        "Birch"
+      ],
+      "audit": {
+        "clicks": [
+          "ascending"
+        ],
+        "rows": [
+          "Pearl",
+          "Robin",
+          "Delta",
+          "Atlas",
+          "Cedar",
+          "Tiger",
+          "Maple",
+          "Birch"
+        ]
+      },
+      "focus": {
+        "unchanged": true,
+        "activations": 0
+      },
+      "ok": true,
+      "python": {
+        "snapshotMs": 2.196958,
+        "clickAndReadMs": 2.080917,
+        "pythonTaskMs": 4.285833
+      },
+      "harnessMs": 0.1596260000000278
+    },
+    {
+      "pair": 13,
+      "seedIndex": 7012,
+      "mode": "python-import",
+      "operation": "descending",
+      "label": "Price descending",
+      "ms": 4.0115420000001905,
+      "observed": [
+        "Birch",
+        "Maple",
+        "Tiger",
+        "Atlas",
+        "Cedar",
+        "Delta",
+        "Pearl",
+        "Robin"
+      ],
+      "expected": [
+        "Birch",
+        "Maple",
+        "Tiger",
+        "Atlas",
+        "Cedar",
+        "Delta",
+        "Pearl",
+        "Robin"
+      ],
+      "audit": {
+        "clicks": [
+          "descending"
+        ],
+        "rows": [
+          "Birch",
+          "Maple",
+          "Tiger",
+          "Atlas",
+          "Cedar",
+          "Delta",
+          "Pearl",
+          "Robin"
+        ]
+      },
+      "focus": {
+        "unchanged": true,
+        "activations": 0
+      },
+      "ok": true,
+      "python": {
+        "snapshotMs": 1.884083,
+        "clickAndReadMs": 1.996708,
+        "pythonTaskMs": 3.887041
+      },
+      "harnessMs": 0.12450100000019049
+    },
+    {
+      "pair": 13,
+      "seedIndex": 7012,
+      "mode": "warm-stream",
+      "operation": "descending",
+      "label": "Price descending",
+      "ms": 3.9249580000000606,
+      "observed": [
+        "Birch",
+        "Maple",
+        "Tiger",
+        "Atlas",
+        "Cedar",
+        "Delta",
+        "Pearl",
+        "Robin"
+      ],
+      "expected": [
+        "Birch",
+        "Maple",
+        "Tiger",
+        "Atlas",
+        "Cedar",
+        "Delta",
+        "Pearl",
+        "Robin"
+      ],
+      "audit": {
+        "clicks": [
+          "descending"
+        ],
+        "rows": [
+          "Birch",
+          "Maple",
+          "Tiger",
+          "Atlas",
+          "Cedar",
+          "Delta",
+          "Pearl",
+          "Robin"
+        ]
+      },
+      "focus": {
+        "unchanged": true,
+        "activations": 0
+      },
+      "ok": true
+    },
+    {
+      "pair": 14,
+      "seedIndex": 7013,
+      "mode": "warm-stream",
+      "operation": "departure",
+      "label": "Departure time",
+      "ms": 3.603417000000263,
+      "observed": [
+        "Birch",
+        "Maple",
+        "Tiger",
+        "Atlas",
+        "Delta",
+        "Cedar",
+        "Robin",
+        "Pearl"
+      ],
+      "expected": [
+        "Birch",
+        "Maple",
+        "Tiger",
+        "Atlas",
+        "Delta",
+        "Cedar",
+        "Robin",
+        "Pearl"
+      ],
+      "audit": {
+        "clicks": [
+          "departure"
+        ],
+        "rows": [
+          "Birch",
+          "Maple",
+          "Tiger",
+          "Atlas",
+          "Delta",
+          "Cedar",
+          "Robin",
+          "Pearl"
+        ]
+      },
+      "focus": {
+        "unchanged": true,
+        "activations": 0
+      },
+      "ok": true
+    },
+    {
+      "pair": 14,
+      "seedIndex": 7013,
+      "mode": "python-import",
+      "operation": "departure",
+      "label": "Departure time",
+      "ms": 9.76675000000023,
+      "observed": [
+        "Birch",
+        "Maple",
+        "Tiger",
+        "Atlas",
+        "Delta",
+        "Cedar",
+        "Robin",
+        "Pearl"
+      ],
+      "expected": [
+        "Birch",
+        "Maple",
+        "Tiger",
+        "Atlas",
+        "Delta",
+        "Cedar",
+        "Robin",
+        "Pearl"
+      ],
+      "audit": {
+        "clicks": [
+          "departure"
+        ],
+        "rows": [
+          "Birch",
+          "Maple",
+          "Tiger",
+          "Atlas",
+          "Delta",
+          "Cedar",
+          "Robin",
+          "Pearl"
+        ]
+      },
+      "focus": {
+        "unchanged": true,
+        "activations": 0
+      },
+      "ok": true,
+      "python": {
+        "snapshotMs": 7.83225,
+        "clickAndReadMs": 1.842833,
+        "pythonTaskMs": 9.68125
+      },
+      "harnessMs": 0.08550000000022884
+    },
+    {
+      "pair": 15,
+      "seedIndex": 7014,
+      "mode": "python-import",
+      "operation": "ascending",
+      "label": "Price ascending",
+      "ms": 6.94116699999995,
+      "observed": [
+        "Robin",
+        "Pearl",
+        "Delta",
+        "Cedar",
+        "Atlas",
+        "Tiger",
+        "Maple",
+        "Birch"
+      ],
+      "expected": [
+        "Robin",
+        "Pearl",
+        "Delta",
+        "Cedar",
+        "Atlas",
+        "Tiger",
+        "Maple",
+        "Birch"
+      ],
+      "audit": {
+        "clicks": [
+          "ascending"
+        ],
+        "rows": [
+          "Robin",
+          "Pearl",
+          "Delta",
+          "Cedar",
+          "Atlas",
+          "Tiger",
+          "Maple",
+          "Birch"
+        ]
+      },
+      "focus": {
+        "unchanged": true,
+        "activations": 0
+      },
+      "ok": true,
+      "python": {
+        "snapshotMs": 4.597875,
+        "clickAndReadMs": 2.208375,
+        "pythonTaskMs": 6.814375
+      },
+      "harnessMs": 0.12679199999995028
+    },
+    {
+      "pair": 15,
+      "seedIndex": 7014,
+      "mode": "warm-stream",
+      "operation": "ascending",
+      "label": "Price ascending",
+      "ms": 4.025375000000167,
+      "observed": [
+        "Robin",
+        "Pearl",
+        "Delta",
+        "Cedar",
+        "Atlas",
+        "Tiger",
+        "Maple",
+        "Birch"
+      ],
+      "expected": [
+        "Robin",
+        "Pearl",
+        "Delta",
+        "Cedar",
+        "Atlas",
+        "Tiger",
+        "Maple",
+        "Birch"
+      ],
+      "audit": {
+        "clicks": [
+          "ascending"
+        ],
+        "rows": [
+          "Robin",
+          "Pearl",
+          "Delta",
+          "Cedar",
+          "Atlas",
+          "Tiger",
+          "Maple",
+          "Birch"
+        ]
+      },
+      "focus": {
+        "unchanged": true,
+        "activations": 0
+      },
+      "ok": true
+    },
+    {
+      "pair": 16,
+      "seedIndex": 7015,
+      "mode": "warm-stream",
+      "operation": "descending",
+      "label": "Price descending",
+      "ms": 4.458791999999903,
+      "observed": [
+        "Birch",
+        "Maple",
+        "Tiger",
+        "Atlas",
+        "Cedar",
+        "Delta",
+        "Pearl",
+        "Robin"
+      ],
+      "expected": [
+        "Birch",
+        "Maple",
+        "Tiger",
+        "Atlas",
+        "Cedar",
+        "Delta",
+        "Pearl",
+        "Robin"
+      ],
+      "audit": {
+        "clicks": [
+          "descending"
+        ],
+        "rows": [
+          "Birch",
+          "Maple",
+          "Tiger",
+          "Atlas",
+          "Cedar",
+          "Delta",
+          "Pearl",
+          "Robin"
+        ]
+      },
+      "focus": {
+        "unchanged": true,
+        "activations": 0
+      },
+      "ok": true
+    },
+    {
+      "pair": 16,
+      "seedIndex": 7015,
+      "mode": "python-import",
+      "operation": "descending",
+      "label": "Price descending",
+      "ms": 4.203665999999885,
+      "observed": [
+        "Birch",
+        "Maple",
+        "Tiger",
+        "Atlas",
+        "Cedar",
+        "Delta",
+        "Pearl",
+        "Robin"
+      ],
+      "expected": [
+        "Birch",
+        "Maple",
+        "Tiger",
+        "Atlas",
+        "Cedar",
+        "Delta",
+        "Pearl",
+        "Robin"
+      ],
+      "audit": {
+        "clicks": [
+          "descending"
+        ],
+        "rows": [
+          "Birch",
+          "Maple",
+          "Tiger",
+          "Atlas",
+          "Cedar",
+          "Delta",
+          "Pearl",
+          "Robin"
+        ]
+      },
+      "focus": {
+        "unchanged": true,
+        "activations": 0
+      },
+      "ok": true,
+      "python": {
+        "snapshotMs": 1.904917,
+        "clickAndReadMs": 2.153792,
+        "pythonTaskMs": 4.068792
+      },
+      "harnessMs": 0.13487399999988448
+    },
+    {
+      "pair": 17,
+      "seedIndex": 7016,
+      "mode": "python-import",
+      "operation": "departure",
+      "label": "Departure time",
+      "ms": 3.5715000000000146,
+      "observed": [
+        "Birch",
+        "Maple",
+        "Tiger",
+        "Atlas",
+        "Delta",
+        "Cedar",
+        "Robin",
+        "Pearl"
+      ],
+      "expected": [
+        "Birch",
+        "Maple",
+        "Tiger",
+        "Atlas",
+        "Delta",
+        "Cedar",
+        "Robin",
+        "Pearl"
+      ],
+      "audit": {
+        "clicks": [
+          "departure"
+        ],
+        "rows": [
+          "Birch",
+          "Maple",
+          "Tiger",
+          "Atlas",
+          "Delta",
+          "Cedar",
+          "Robin",
+          "Pearl"
+        ]
+      },
+      "focus": {
+        "unchanged": true,
+        "activations": 0
+      },
+      "ok": true,
+      "python": {
+        "snapshotMs": 1.767416,
+        "clickAndReadMs": 1.730208,
+        "pythonTaskMs": 3.502916
+      },
+      "harnessMs": 0.06858400000001463
+    },
+    {
+      "pair": 17,
+      "seedIndex": 7016,
+      "mode": "warm-stream",
+      "operation": "departure",
+      "label": "Departure time",
+      "ms": 3.6515839999997297,
+      "observed": [
+        "Birch",
+        "Maple",
+        "Tiger",
+        "Atlas",
+        "Delta",
+        "Cedar",
+        "Robin",
+        "Pearl"
+      ],
+      "expected": [
+        "Birch",
+        "Maple",
+        "Tiger",
+        "Atlas",
+        "Delta",
+        "Cedar",
+        "Robin",
+        "Pearl"
+      ],
+      "audit": {
+        "clicks": [
+          "departure"
+        ],
+        "rows": [
+          "Birch",
+          "Maple",
+          "Tiger",
+          "Atlas",
+          "Delta",
+          "Cedar",
+          "Robin",
+          "Pearl"
+        ]
+      },
+      "focus": {
+        "unchanged": true,
+        "activations": 0
+      },
+      "ok": true
+    },
+    {
+      "pair": 18,
+      "seedIndex": 7017,
+      "mode": "warm-stream",
+      "operation": "ascending",
+      "label": "Price ascending",
+      "ms": 3.5503340000000208,
+      "observed": [
+        "Pearl",
+        "Robin",
+        "Delta",
+        "Cedar",
+        "Atlas",
+        "Tiger",
+        "Maple",
+        "Birch"
+      ],
+      "expected": [
+        "Pearl",
+        "Robin",
+        "Delta",
+        "Cedar",
+        "Atlas",
+        "Tiger",
+        "Maple",
+        "Birch"
+      ],
+      "audit": {
+        "clicks": [
+          "ascending"
+        ],
+        "rows": [
+          "Pearl",
+          "Robin",
+          "Delta",
+          "Cedar",
+          "Atlas",
+          "Tiger",
+          "Maple",
+          "Birch"
+        ]
+      },
+      "focus": {
+        "unchanged": true,
+        "activations": 0
+      },
+      "ok": true
+    },
+    {
+      "pair": 18,
+      "seedIndex": 7017,
+      "mode": "python-import",
+      "operation": "ascending",
+      "label": "Price ascending",
+      "ms": 4.345291999999972,
+      "observed": [
+        "Pearl",
+        "Robin",
+        "Delta",
+        "Cedar",
+        "Atlas",
+        "Tiger",
+        "Maple",
+        "Birch"
+      ],
+      "expected": [
+        "Pearl",
+        "Robin",
+        "Delta",
+        "Cedar",
+        "Atlas",
+        "Tiger",
+        "Maple",
+        "Birch"
+      ],
+      "audit": {
+        "clicks": [
+          "ascending"
+        ],
+        "rows": [
+          "Pearl",
+          "Robin",
+          "Delta",
+          "Cedar",
+          "Atlas",
+          "Tiger",
+          "Maple",
+          "Birch"
+        ]
+      },
+      "focus": {
+        "unchanged": true,
+        "activations": 0
+      },
+      "ok": true,
+      "python": {
+        "snapshotMs": 2.237917,
+        "clickAndReadMs": 1.931,
+        "pythonTaskMs": 4.176167
+      },
+      "harnessMs": 0.16912499999997177
+    },
+    {
+      "pair": 19,
+      "seedIndex": 7018,
+      "mode": "python-import",
+      "operation": "descending",
+      "label": "Price descending",
+      "ms": 10.48008400000026,
+      "observed": [
+        "Birch",
+        "Maple",
+        "Tiger",
+        "Cedar",
+        "Atlas",
+        "Delta",
+        "Robin",
+        "Pearl"
+      ],
+      "expected": [
+        "Birch",
+        "Maple",
+        "Tiger",
+        "Cedar",
+        "Atlas",
+        "Delta",
+        "Robin",
+        "Pearl"
+      ],
+      "audit": {
+        "clicks": [
+          "descending"
+        ],
+        "rows": [
+          "Birch",
+          "Maple",
+          "Tiger",
+          "Cedar",
+          "Atlas",
+          "Delta",
+          "Robin",
+          "Pearl"
+        ]
+      },
+      "focus": {
+        "unchanged": true,
+        "activations": 0
+      },
+      "ok": true,
+      "python": {
+        "snapshotMs": 8.338416,
+        "clickAndReadMs": 1.949417,
+        "pythonTaskMs": 10.294958
+      },
+      "harnessMs": 0.18512600000026147
+    },
+    {
+      "pair": 19,
+      "seedIndex": 7018,
+      "mode": "warm-stream",
+      "operation": "descending",
+      "label": "Price descending",
+      "ms": 3.45699999999988,
+      "observed": [
+        "Birch",
+        "Maple",
+        "Tiger",
+        "Cedar",
+        "Atlas",
+        "Delta",
+        "Robin",
+        "Pearl"
+      ],
+      "expected": [
+        "Birch",
+        "Maple",
+        "Tiger",
+        "Cedar",
+        "Atlas",
+        "Delta",
+        "Robin",
+        "Pearl"
+      ],
+      "audit": {
+        "clicks": [
+          "descending"
+        ],
+        "rows": [
+          "Birch",
+          "Maple",
+          "Tiger",
+          "Cedar",
+          "Atlas",
+          "Delta",
+          "Robin",
+          "Pearl"
+        ]
+      },
+      "focus": {
+        "unchanged": true,
+        "activations": 0
+      },
+      "ok": true
+    },
+    {
+      "pair": 20,
+      "seedIndex": 7019,
+      "mode": "warm-stream",
+      "operation": "departure",
+      "label": "Departure time",
+      "ms": 3.242750000000342,
+      "observed": [
+        "Birch",
+        "Maple",
+        "Tiger",
+        "Atlas",
+        "Delta",
+        "Cedar",
+        "Robin",
+        "Pearl"
+      ],
+      "expected": [
+        "Birch",
+        "Maple",
+        "Tiger",
+        "Atlas",
+        "Delta",
+        "Cedar",
+        "Robin",
+        "Pearl"
+      ],
+      "audit": {
+        "clicks": [
+          "departure"
+        ],
+        "rows": [
+          "Birch",
+          "Maple",
+          "Tiger",
+          "Atlas",
+          "Delta",
+          "Cedar",
+          "Robin",
+          "Pearl"
+        ]
+      },
+      "focus": {
+        "unchanged": true,
+        "activations": 0
+      },
+      "ok": true
+    },
+    {
+      "pair": 20,
+      "seedIndex": 7019,
+      "mode": "python-import",
+      "operation": "departure",
+      "label": "Departure time",
+      "ms": 3.026249999999891,
+      "observed": [
+        "Birch",
+        "Maple",
+        "Tiger",
+        "Atlas",
+        "Delta",
+        "Cedar",
+        "Robin",
+        "Pearl"
+      ],
+      "expected": [
+        "Birch",
+        "Maple",
+        "Tiger",
+        "Atlas",
+        "Delta",
+        "Cedar",
+        "Robin",
+        "Pearl"
+      ],
+      "audit": {
+        "clicks": [
+          "departure"
+        ],
+        "rows": [
+          "Birch",
+          "Maple",
+          "Tiger",
+          "Atlas",
+          "Delta",
+          "Cedar",
+          "Robin",
+          "Pearl"
+        ]
+      },
+      "focus": {
+        "unchanged": true,
+        "activations": 0
+      },
+      "ok": true,
+      "python": {
+        "snapshotMs": 1.42425,
+        "clickAndReadMs": 1.529791,
+        "pythonTaskMs": 2.960958
+      },
+      "harnessMs": 0.06529199999989066
+    },
+    {
+      "pair": 21,
+      "seedIndex": 7020,
+      "mode": "python-import",
+      "operation": "ascending",
+      "label": "Price ascending",
+      "ms": 5.40908300000001,
+      "observed": [
+        "Pearl",
+        "Robin",
+        "Delta",
+        "Atlas",
+        "Cedar",
+        "Tiger",
+        "Maple",
+        "Birch"
+      ],
+      "expected": [
+        "Pearl",
+        "Robin",
+        "Delta",
+        "Atlas",
+        "Cedar",
+        "Tiger",
+        "Maple",
+        "Birch"
+      ],
+      "audit": {
+        "clicks": [
+          "ascending"
+        ],
+        "rows": [
+          "Pearl",
+          "Robin",
+          "Delta",
+          "Atlas",
+          "Cedar",
+          "Tiger",
+          "Maple",
+          "Birch"
+        ]
+      },
+      "focus": {
+        "unchanged": true,
+        "activations": 0
+      },
+      "ok": true,
+      "python": {
+        "snapshotMs": 3.367125,
+        "clickAndReadMs": 1.9465,
+        "pythonTaskMs": 5.320917
+      },
+      "harnessMs": 0.08816600000000996
+    },
+    {
+      "pair": 21,
+      "seedIndex": 7020,
+      "mode": "warm-stream",
+      "operation": "ascending",
+      "label": "Price ascending",
+      "ms": 3.958042000000205,
+      "observed": [
+        "Pearl",
+        "Robin",
+        "Delta",
+        "Atlas",
+        "Cedar",
+        "Tiger",
+        "Maple",
+        "Birch"
+      ],
+      "expected": [
+        "Pearl",
+        "Robin",
+        "Delta",
+        "Atlas",
+        "Cedar",
+        "Tiger",
+        "Maple",
+        "Birch"
+      ],
+      "audit": {
+        "clicks": [
+          "ascending"
+        ],
+        "rows": [
+          "Pearl",
+          "Robin",
+          "Delta",
+          "Atlas",
+          "Cedar",
+          "Tiger",
+          "Maple",
+          "Birch"
+        ]
+      },
+      "focus": {
+        "unchanged": true,
+        "activations": 0
+      },
+      "ok": true
+    },
+    {
+      "pair": 22,
+      "seedIndex": 7021,
+      "mode": "warm-stream",
+      "operation": "descending",
+      "label": "Price descending",
+      "ms": 4.321459000000232,
+      "observed": [
+        "Birch",
+        "Maple",
+        "Tiger",
+        "Cedar",
+        "Atlas",
+        "Delta",
+        "Robin",
+        "Pearl"
+      ],
+      "expected": [
+        "Birch",
+        "Maple",
+        "Tiger",
+        "Cedar",
+        "Atlas",
+        "Delta",
+        "Robin",
+        "Pearl"
+      ],
+      "audit": {
+        "clicks": [
+          "descending"
+        ],
+        "rows": [
+          "Birch",
+          "Maple",
+          "Tiger",
+          "Cedar",
+          "Atlas",
+          "Delta",
+          "Robin",
+          "Pearl"
+        ]
+      },
+      "focus": {
+        "unchanged": true,
+        "activations": 0
+      },
+      "ok": true
+    },
+    {
+      "pair": 22,
+      "seedIndex": 7021,
+      "mode": "python-import",
+      "operation": "descending",
+      "label": "Price descending",
+      "ms": 3.3248750000002474,
+      "observed": [
+        "Birch",
+        "Maple",
+        "Tiger",
+        "Cedar",
+        "Atlas",
+        "Delta",
+        "Robin",
+        "Pearl"
+      ],
+      "expected": [
+        "Birch",
+        "Maple",
+        "Tiger",
+        "Cedar",
+        "Atlas",
+        "Delta",
+        "Robin",
+        "Pearl"
+      ],
+      "audit": {
+        "clicks": [
+          "descending"
+        ],
+        "rows": [
+          "Birch",
+          "Maple",
+          "Tiger",
+          "Cedar",
+          "Atlas",
+          "Delta",
+          "Robin",
+          "Pearl"
+        ]
+      },
+      "focus": {
+        "unchanged": true,
+        "activations": 0
+      },
+      "ok": true,
+      "python": {
+        "snapshotMs": 1.597417,
+        "clickAndReadMs": 1.632792,
+        "pythonTaskMs": 3.236375
+      },
+      "harnessMs": 0.0885000000002476
+    },
+    {
+      "pair": 23,
+      "seedIndex": 7022,
+      "mode": "python-import",
+      "operation": "departure",
+      "label": "Departure time",
+      "ms": 3.172541999999794,
+      "observed": [
+        "Maple",
+        "Birch",
+        "Tiger",
+        "Atlas",
+        "Delta",
+        "Cedar",
+        "Robin",
+        "Pearl"
+      ],
+      "expected": [
+        "Maple",
+        "Birch",
+        "Tiger",
+        "Atlas",
+        "Delta",
+        "Cedar",
+        "Robin",
+        "Pearl"
+      ],
+      "audit": {
+        "clicks": [
+          "departure"
+        ],
+        "rows": [
+          "Maple",
+          "Birch",
+          "Tiger",
+          "Atlas",
+          "Delta",
+          "Cedar",
+          "Robin",
+          "Pearl"
+        ]
+      },
+      "focus": {
+        "unchanged": true,
+        "activations": 0
+      },
+      "ok": true,
+      "python": {
+        "snapshotMs": 1.515083,
+        "clickAndReadMs": 1.580333,
+        "pythonTaskMs": 3.100708
+      },
+      "harnessMs": 0.0718339999997939
+    },
+    {
+      "pair": 23,
+      "seedIndex": 7022,
+      "mode": "warm-stream",
+      "operation": "departure",
+      "label": "Departure time",
+      "ms": 4.000790999999936,
+      "observed": [
+        "Maple",
+        "Birch",
+        "Tiger",
+        "Atlas",
+        "Delta",
+        "Cedar",
+        "Robin",
+        "Pearl"
+      ],
+      "expected": [
+        "Maple",
+        "Birch",
+        "Tiger",
+        "Atlas",
+        "Delta",
+        "Cedar",
+        "Robin",
+        "Pearl"
+      ],
+      "audit": {
+        "clicks": [
+          "departure"
+        ],
+        "rows": [
+          "Maple",
+          "Birch",
+          "Tiger",
+          "Atlas",
+          "Delta",
+          "Cedar",
+          "Robin",
+          "Pearl"
+        ]
+      },
+      "focus": {
+        "unchanged": true,
+        "activations": 0
+      },
+      "ok": true
+    },
+    {
+      "pair": 24,
+      "seedIndex": 7023,
+      "mode": "warm-stream",
+      "operation": "ascending",
+      "label": "Price ascending",
+      "ms": 3.0799999999999272,
+      "observed": [
+        "Robin",
+        "Pearl",
+        "Delta",
+        "Atlas",
+        "Cedar",
+        "Tiger",
+        "Maple",
+        "Birch"
+      ],
+      "expected": [
+        "Robin",
+        "Pearl",
+        "Delta",
+        "Atlas",
+        "Cedar",
+        "Tiger",
+        "Maple",
+        "Birch"
+      ],
+      "audit": {
+        "clicks": [
+          "ascending"
+        ],
+        "rows": [
+          "Robin",
+          "Pearl",
+          "Delta",
+          "Atlas",
+          "Cedar",
+          "Tiger",
+          "Maple",
+          "Birch"
+        ]
+      },
+      "focus": {
+        "unchanged": true,
+        "activations": 0
+      },
+      "ok": true
+    },
+    {
+      "pair": 24,
+      "seedIndex": 7023,
+      "mode": "python-import",
+      "operation": "ascending",
+      "label": "Price ascending",
+      "ms": 3.069666000000325,
+      "observed": [
+        "Robin",
+        "Pearl",
+        "Delta",
+        "Atlas",
+        "Cedar",
+        "Tiger",
+        "Maple",
+        "Birch"
+      ],
+      "expected": [
+        "Robin",
+        "Pearl",
+        "Delta",
+        "Atlas",
+        "Cedar",
+        "Tiger",
+        "Maple",
+        "Birch"
+      ],
+      "audit": {
+        "clicks": [
+          "ascending"
+        ],
+        "rows": [
+          "Robin",
+          "Pearl",
+          "Delta",
+          "Atlas",
+          "Cedar",
+          "Tiger",
+          "Maple",
+          "Birch"
+        ]
+      },
+      "focus": {
+        "unchanged": true,
+        "activations": 0
+      },
+      "ok": true,
+      "python": {
+        "snapshotMs": 1.363,
+        "clickAndReadMs": 1.612958,
+        "pythonTaskMs": 2.982583
+      },
+      "harnessMs": 0.08708300000032487
+    }
+  ]
+}

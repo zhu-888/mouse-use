@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Flight table</title>
+<style>
+  * { box-sizing: border-box }
+  body { font: 20px -apple-system, sans-serif; background: white; color: #102237; margin: 0 }
+  main { width: 880px }
+  h1 { font-size: 30px; margin: 0 0 20px }
+  nav { display: flex; gap: 22px; margin-bottom: 18px }
+  button { font: inherit; font-size: 21px; padding: 10px 17px; background: white;
+    border: 1px solid #536675; border-radius: 5px; color: #102237 }
+  table { width: 100%; border-collapse: collapse; table-layout: fixed; text-align: left }
+  th, td { padding: 7px 14px; border-bottom: 1px solid #d7dde2; font-variant-numeric: tabular-nums }
+  th { background: #e8edf1 }
+</style>
+<main>
+  <h1>Flight table</h1>
+  <nav aria-label="Sort flights">
+    <button id="ascending">Price ascending</button>
+    <button id="descending">Price descending</button>
+    <button id="departure">Departure time</button>
+  </nav>
+  <table aria-label="Flight list">
+    <thead><tr><th>Flight</th><th>Fare (AUD)</th><th>Departure</th></tr></thead>
+    <tbody></tbody>
+  </table>
+</main>
+<script>
+  const tbody = document.querySelector('tbody');
+  const nav = document.querySelector('nav');
+  let clicks = [];
+  window.resetFlightTable = ({rows, positions, left, top}) => {
+    clicks = [];
+    document.querySelector('main').style.margin = top + 'px 0 0 ' + left + 'px';
+    for (const id of positions) nav.append(document.getElementById(id));
+    tbody.replaceChildren();
+    for (const flight of rows) {
+      const row = tbody.insertRow();
+      row.insertCell().textContent = flight.name;
+      row.insertCell().textContent = (flight.cents / 100).toLocaleString('en-AU', {
+        style: 'currency', currency: 'AUD',
+      });
+      row.insertCell().textContent = flight.time;
+    }
+  };
+  nav.addEventListener('click', event => {
+    const id = event.target.closest('button')?.id;
+    if (!id) return;
+    clicks.push(id);
+    const rows = Array.from(tbody.rows);
+    function key(row) {
+      if (id === 'departure') return Number(row.cells[2].textContent.replace(':', ''));
+      return Number(row.cells[1].textContent.replace(/[^\d.]/g, ''));
+    }
+    rows.sort((a, b) => (key(a) - key(b)) * (id === 'descending' ? -1 : 1));
+    tbody.append(...rows);
+  });
+  window.auditFlightTable = () => ({
+    clicks: [...clicks],
+    rows: Array.from(tbody.rows, row => row.cells[0].textContent),
+  });
+</script>
+</html>

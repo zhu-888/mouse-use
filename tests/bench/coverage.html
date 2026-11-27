@@ -1,0 +1,81 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>行为与范围测试</title>
+<section aria-label="航班">
+  <select aria-label="舱位"><option>全部舱位</option><option>经济舱</option><option>商务舱</option></select>
+  <button id="flights">应用筛选</button>
+  <output aria-label="可售航班" id="offers">尚未筛选</output>
+  <ol id="rows"></ol>
+</section>
+<section aria-label="酒店"><button id="hotels">应用筛选</button></section>
+<label>旅客备注<input id="note"></label>
+<button id="load">加载票规</button>
+<button id="details" hidden>查看票规</button>
+<output id="rule" aria-label="票规结果">待查询</output>
+<button id="once">登记一次</button>
+<button id="off" disabled>停售价格</button>
+<button id="hide" hidden>隐藏价格</button>
+<button id="gesture">确认手势</button>
+<div id="component"></div>
+<iframe id="frame" title="行李规则" srcdoc="<button onclick=&quot;parent.countAction('frame')&quot;>框内行李额度</button>"></iframe>
+<canvas id="map" width="160" height="40"></canvas>
+<script>
+  const byId = id => document.getElementById(id);
+  let rows = [];
+  let lag = 0;
+  let timers = [];
+  const panel = byId('component').attachShadow({mode:'open'});
+  panel.innerHTML = '<button>组件内税费</button>';
+  panel.querySelector('button').onclick = () => countAction('shadow');
+  const pen = byId('map').getContext('2d');
+  pen.font = '17px sans-serif';
+  pen.fillText('地图图钉', 10, 24);
+  byId('map').onclick = () => countAction('canvas');
+  window.countAction = key => window.audit.push(key);
+  document.querySelector('select').onchange = () => countAction('cabin-change');
+  byId('note').oninput = () => countAction('note-input');
+  byId('note').onchange = () => countAction('note-change');
+  for (const id of ['hotels','once','off','hide']) byId(id).onclick = () => countAction(id);
+  byId('gesture').onclick = event => { countAction('gesture'); if (event.isTrusted) window.confirmed = true; };
+  byId('flights').onclick = () => {
+    countAction('flights');
+    const seat = document.querySelector('select').value;
+    const matching = rows.filter(row => row.cabin === seat && row.fare !== null);
+    const items = matching.map(row => {
+      const item = document.createElement('li');
+      item.dataset.flight = row.flight;
+      item.dataset.amount = String(row.fare);
+      item.textContent = row.flight + ' ' + row.fare;
+      return item;
+    });
+    byId('rows').replaceChildren(...items);
+    byId('offers').textContent = items.map(item => item.textContent).join(' / ');
+  };
+  const later = fn => timers.push(setTimeout(fn, lag));
+  byId('load').onclick = () => {
+    countAction('load');
+    window.waitTrace.push(performance.now());
+    later(() => { byId('details').hidden = false; window.waitTrace.push(performance.now()); });
+  };
+  byId('details').onclick = () => {
+    countAction('details');
+    window.waitTrace.push(performance.now());
+    later(() => { byId('rule').textContent = '已显示'; window.waitTrace.push(performance.now()); });
+  };
+  window.resetCoverage = args => {
+    timers.forEach(clearTimeout);
+    timers = [];
+    rows = args.rows || [];
+    lag = args.lag || 0;
+    window.audit = [];
+    window.waitTrace = [];
+    window.confirmed = false;
+    byId('note').value = '';
+    document.querySelector('select').value = '全部舱位';
+    byId('rows').replaceChildren();
+    byId('offers').textContent = '尚未筛选';
+    byId('details').hidden = true;
+    byId('rule').textContent = '待查询';
+  };
+  window.resetCoverage({});
+</script>

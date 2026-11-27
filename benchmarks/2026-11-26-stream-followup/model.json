@@ -1,0 +1,586 @@
+{
+  "browser": "Chrome/156.0.8078.4",
+  "startedReadyMs": 34.76591600000006,
+  "seedRounds": [
+    60,
+    61,
+    62,
+    63,
+    64,
+    65
+  ],
+  "timing": "Monotonic time from the first snapshot/PNG request after start until model submission of the row fields; engineMs sums the two native stream operations, or two PNG captures and one coordinate click. Startup, fixture reset and oracle excluded. Prompt, tool round trips, reading the observations and transcription are included in ms.",
+  "method": "Same chat-model operator. Six paired cases, three in each first-look order. The second exposure uses the same fixture as the first. The pixel route uses browser PNGs and coordinate clicks, not a hosted Computer Use API. Small descriptive sample.",
+  "samples": [
+    {
+      "trial": 1,
+      "pair": 1,
+      "route": "stream",
+      "operation": "ascending",
+      "rank": 2,
+      "ms": 3883.9918750000006,
+      "engineMs": 19.5278330000001,
+      "answer": "Robin 471.73 18:08",
+      "expected": "Robin 471.73 18:08",
+      "chosen": "Price ascending",
+      "clicks": [
+        "ascending"
+      ],
+      "rows": [
+        "Pearl",
+        "Robin",
+        "Delta",
+        "Cedar",
+        "Atlas",
+        "Tiger",
+        "Maple",
+        "Birch"
+      ],
+      "expectedOrder": [
+        "Pearl",
+        "Robin",
+        "Delta",
+        "Cedar",
+        "Atlas",
+        "Tiger",
+        "Maple",
+        "Birch"
+      ],
+      "focus": {
+        "unchanged": true,
+        "activations": 0
+      },
+      "checks": {
+        "click": true,
+        "order": true,
+        "answer": true,
+        "background": true
+      },
+      "ok": true
+    },
+    {
+      "trial": 2,
+      "pair": 2,
+      "route": "pixels",
+      "operation": "descending",
+      "rank": 7,
+      "ms": 8215.120167000001,
+      "engineMs": 134.36720799999966,
+      "answer": "Robin 473.46 18:09",
+      "expected": "Robin 473.46 18:09",
+      "coords": [
+        132,
+        116
+      ],
+      "clicks": [
+        "descending"
+      ],
+      "rows": [
+        "Birch",
+        "Maple",
+        "Tiger",
+        "Atlas",
+        "Cedar",
+        "Delta",
+        "Robin",
+        "Pearl"
+      ],
+      "expectedOrder": [
+        "Birch",
+        "Maple",
+        "Tiger",
+        "Atlas",
+        "Cedar",
+        "Delta",
+        "Robin",
+        "Pearl"
+      ],
+      "focus": {
+        "unchanged": true,
+        "activations": 0
+      },
+      "checks": {
+        "click": true,
+        "order": true,
+        "answer": true,
+        "background": true
+      },
+      "ok": true
+    },
+    {
+      "trial": 3,
+      "pair": 3,
+      "route": "stream",
+      "operation": "departure",
+      "rank": 1,
+      "ms": 4793.974416000001,
+      "engineMs": 166.40145899999698,
+      "answer": "Maple 1304.54 06:50",
+      "expected": "Maple 1304.54 06:50",
+      "chosen": "Departure time",
+      "clicks": [
+        "departure"
+      ],
+      "rows": [
+        "Maple",
+        "Birch",
+        "Tiger",
+        "Atlas",
+        "Delta",
+        "Cedar",
+        "Robin",
+        "Pearl"
+      ],
+      "expectedOrder": [
+        "Maple",
+        "Birch",
+        "Tiger",
+        "Atlas",
+        "Delta",
+        "Cedar",
+        "Robin",
+        "Pearl"
+      ],
+      "focus": {
+        "unchanged": true,
+        "activations": 0
+      },
+      "checks": {
+        "click": true,
+        "order": true,
+        "answer": true,
+        "background": true
+      },
+      "ok": true
+    },
+    {
+      "trial": 4,
+      "pair": 4,
+      "route": "pixels",
+      "operation": "ascending",
+      "rank": 5,
+      "ms": 7005.63825,
+      "engineMs": 123.94112499999756,
+      "answer": "Cedar 832.17 16:36",
+      "expected": "Cedar 832.17 16:36",
+      "coords": [
+        175,
+        126
+      ],
+      "clicks": [
+        "ascending"
+      ],
+      "rows": [
+        "Robin",
+        "Pearl",
+        "Delta",
+        "Atlas",
+        "Cedar",
+        "Tiger",
+        "Maple",
+        "Birch"
+      ],
+      "expectedOrder": [
+        "Robin",
+        "Pearl",
+        "Delta",
+        "Atlas",
+        "Cedar",
+        "Tiger",
+        "Maple",
+        "Birch"
+      ],
+      "focus": {
+        "unchanged": true,
+        "activations": 0
+      },
+      "checks": {
+        "click": true,
+        "order": true,
+        "answer": true,
+        "background": true
+      },
+      "ok": true
+    },
+    {
+      "trial": 5,
+      "pair": 5,
+      "route": "stream",
+      "operation": "descending",
+      "rank": 4,
+      "ms": 4575.744959,
+      "engineMs": 57.68550000000323,
+      "answer": "Atlas 833.90 10:07",
+      "expected": "Atlas 833.90 10:07",
+      "chosen": "Price descending",
+      "clicks": [
+        "descending"
+      ],
+      "rows": [
+        "Birch",
+        "Maple",
+        "Tiger",
+        "Atlas",
+        "Cedar",
+        "Delta",
+        "Robin",
+        "Pearl"
+      ],
+      "expectedOrder": [
+        "Birch",
+        "Maple",
+        "Tiger",
+        "Atlas",
+        "Cedar",
+        "Delta",
+        "Robin",
+        "Pearl"
+      ],
+      "focus": {
+        "unchanged": true,
+        "activations": 0
+      },
+      "checks": {
+        "click": true,
+        "order": true,
+        "answer": true,
+        "background": true
+      },
+      "ok": true
+    },
+    {
+      "trial": 6,
+      "pair": 6,
+      "route": "pixels",
+      "operation": "departure",
+      "rank": 2,
+      "ms": 4762.429833000002,
+      "engineMs": 110.07791700000234,
+      "answer": "Birch 1460.38 06:53",
+      "expected": "Birch 1460.38 06:53",
+      "coords": [
+        323,
+        96
+      ],
+      "clicks": [
+        "departure"
+      ],
+      "rows": [
+        "Maple",
+        "Birch",
+        "Tiger",
+        "Atlas",
+        "Delta",
+        "Cedar",
+        "Robin",
+        "Pearl"
+      ],
+      "expectedOrder": [
+        "Maple",
+        "Birch",
+        "Tiger",
+        "Atlas",
+        "Delta",
+        "Cedar",
+        "Robin",
+        "Pearl"
+      ],
+      "focus": {
+        "unchanged": true,
+        "activations": 0
+      },
+      "checks": {
+        "click": true,
+        "order": true,
+        "answer": true,
+        "background": true
+      },
+      "ok": true
+    },
+    {
+      "trial": 7,
+      "pair": 1,
+      "route": "pixels",
+      "operation": "ascending",
+      "rank": 2,
+      "ms": 5608.433917000002,
+      "engineMs": 106.53333300000668,
+      "answer": "Robin 471.73 18:08",
+      "expected": "Robin 471.73 18:08",
+      "coords": [
+        328,
+        106
+      ],
+      "clicks": [
+        "ascending"
+      ],
+      "rows": [
+        "Pearl",
+        "Robin",
+        "Delta",
+        "Cedar",
+        "Atlas",
+        "Tiger",
+        "Maple",
+        "Birch"
+      ],
+      "expectedOrder": [
+        "Pearl",
+        "Robin",
+        "Delta",
+        "Cedar",
+        "Atlas",
+        "Tiger",
+        "Maple",
+        "Birch"
+      ],
+      "focus": {
+        "unchanged": true,
+        "activations": 0
+      },
+      "checks": {
+        "click": true,
+        "order": true,
+        "answer": true,
+        "background": true
+      },
+      "ok": true
+    },
+    {
+      "trial": 8,
+      "pair": 2,
+      "route": "stream",
+      "operation": "descending",
+      "rank": 7,
+      "ms": 6824.740124999997,
+      "engineMs": 22.740123999996285,
+      "answer": "Robin 473.46 18:09",
+      "expected": "Robin 473.46 18:09",
+      "chosen": "Price descending",
+      "clicks": [
+        "descending"
+      ],
+      "rows": [
+        "Birch",
+        "Maple",
+        "Tiger",
+        "Atlas",
+        "Cedar",
+        "Delta",
+        "Robin",
+        "Pearl"
+      ],
+      "expectedOrder": [
+        "Birch",
+        "Maple",
+        "Tiger",
+        "Atlas",
+        "Cedar",
+        "Delta",
+        "Robin",
+        "Pearl"
+      ],
+      "focus": {
+        "unchanged": true,
+        "activations": 0
+      },
+      "checks": {
+        "click": true,
+        "order": true,
+        "answer": true,
+        "background": true
+      },
+      "ok": true
+    },
+    {
+      "trial": 9,
+      "pair": 3,
+      "route": "pixels",
+      "operation": "departure",
+      "rank": 1,
+      "ms": 6141.226625000003,
+      "engineMs": 91.00125099999423,
+      "answer": "Maple 1304.54 06:50",
+      "expected": "Maple 1304.54 06:50",
+      "coords": [
+        575,
+        124
+      ],
+      "clicks": [
+        "departure"
+      ],
+      "rows": [
+        "Maple",
+        "Birch",
+        "Tiger",
+        "Atlas",
+        "Delta",
+        "Cedar",
+        "Robin",
+        "Pearl"
+      ],
+      "expectedOrder": [
+        "Maple",
+        "Birch",
+        "Tiger",
+        "Atlas",
+        "Delta",
+        "Cedar",
+        "Robin",
+        "Pearl"
+      ],
+      "focus": {
+        "unchanged": true,
+        "activations": 0
+      },
+      "checks": {
+        "click": true,
+        "order": true,
+        "answer": true,
+        "background": true
+      },
+      "ok": true
+    },
+    {
+      "trial": 10,
+      "pair": 4,
+      "route": "stream",
+      "operation": "ascending",
+      "rank": 5,
+      "ms": 4173.533958,
+      "engineMs": 23.693333999995957,
+      "answer": "Cedar 832.17 16:36",
+      "expected": "Cedar 832.17 16:36",
+      "chosen": "Price ascending",
+      "clicks": [
+        "ascending"
+      ],
+      "rows": [
+        "Robin",
+        "Pearl",
+        "Delta",
+        "Atlas",
+        "Cedar",
+        "Tiger",
+        "Maple",
+        "Birch"
+      ],
+      "expectedOrder": [
+        "Robin",
+        "Pearl",
+        "Delta",
+        "Atlas",
+        "Cedar",
+        "Tiger",
+        "Maple",
+        "Birch"
+      ],
+      "focus": {
+        "unchanged": true,
+        "activations": 0
+      },
+      "checks": {
+        "click": true,
+        "order": true,
+        "answer": true,
+        "background": true
+      },
+      "ok": true
+    },
+    {
+      "trial": 11,
+      "pair": 5,
+      "route": "pixels",
+      "operation": "descending",
+      "rank": 4,
+      "ms": 4989.496833000005,
+      "engineMs": 95.32899900001212,
+      "answer": "Atlas 833.90 10:07",
+      "expected": "Atlas 833.90 10:07",
+      "coords": [
+        320,
+        87
+      ],
+      "clicks": [
+        "descending"
+      ],
+      "rows": [
+        "Birch",
+        "Maple",
+        "Tiger",
+        "Atlas",
+        "Cedar",
+        "Delta",
+        "Robin",
+        "Pearl"
+      ],
+      "expectedOrder": [
+        "Birch",
+        "Maple",
+        "Tiger",
+        "Atlas",
+        "Cedar",
+        "Delta",
+        "Robin",
+        "Pearl"
+      ],
+      "focus": {
+        "unchanged": true,
+        "activations": 0
+      },
+      "checks": {
+        "click": true,
+        "order": true,
+        "answer": true,
+        "background": true
+      },
+      "ok": true
+    },
+    {
+      "trial": 12,
+      "pair": 6,
+      "route": "stream",
+      "operation": "departure",
+      "rank": 2,
+      "ms": 5951.727708999999,
+      "engineMs": 26.257999999987078,
+      "answer": "Birch 1460.38 06:53",
+      "expected": "Birch 1460.38 06:53",
+      "chosen": "Departure time",
+      "clicks": [
+        "departure"
+      ],
+      "rows": [
+        "Maple",
+        "Birch",
+        "Tiger",
+        "Atlas",
+        "Delta",
+        "Cedar",
+        "Robin",
+        "Pearl"
+      ],
+      "expectedOrder": [
+        "Maple",
+        "Birch",
+        "Tiger",
+        "Atlas",
+        "Delta",
+        "Cedar",
+        "Robin",
+        "Pearl"
+      ],
+      "focus": {
+        "unchanged": true,
+        "activations": 0
+      },
+      "checks": {
+        "click": true,
+        "order": true,
+        "answer": true,
+        "background": true
+      },
+      "ok": true
+    }
+  ]
+}

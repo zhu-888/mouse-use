@@ -1,0 +1,111 @@
+{
+  "browser": "Chrome/156.0.8078.4",
+  "finished": "2026-11-25T16:13:17.958Z",
+  "runs": [
+    {
+      "order": [
+        "Economy",
+        "Business",
+        "Business Suite"
+      ],
+      "events": [
+        "focus",
+        "click Business"
+      ],
+      "observed": "1 x Business"
+    },
+    {
+      "order": [
+        "Economy",
+        "Business Suite",
+        "Business"
+      ],
+      "events": [
+        "focus",
+        "click Business"
+      ],
+      "observed": "1 x Business"
+    },
+    {
+      "order": [
+        "Business",
+        "Economy",
+        "Business Suite"
+      ],
+      "events": [
+        "focus",
+        "click Business"
+      ],
+      "observed": "1 x Business"
+    },
+    {
+      "order": [
+        "Business",
+        "Business Suite",
+        "Economy"
+      ],
+      "events": [
+        "focus",
+        "click Business"
+      ],
+      "observed": "1 x Business"
+    },
+    {
+      "order": [
+        "Business Suite",
+        "Economy",
+        "Business"
+      ],
+      "events": [
+        "focus",
+        "click Business"
+      ],
+      "observed": "1 x Business"
+    },
+    {
+      "order": [
+        "Business Suite",
+        "Business",
+        "Economy"
+      ],
+      "events": [
+        "focus",
+        "click Business"
+      ],
+      "observed": "1 x Business"
+    }
+  ],
+  "rejections": [
+    {
+      "names": [
+        "Business Suite",
+        "Economy"
+      ],
+      "error": "NOT_FOUND",
+      "events": [
+        "focus"
+      ],
+      "cabin": "1 x Economy"
+    },
+    {
+      "names": [
+        "Business",
+        "Business Suite",
+        "Business"
+      ],
+      "error": "AMBIGUOUS",
+      "events": [
+        "focus"
+      ],
+      "cabin": "1 x Economy"
+    }
+  ],
+  "frameEvents": [
+    "focus",
+    "child click"
+  ],
+  "focus": {
+    "unchanged": true,
+    "activations": 0
+  }
+}

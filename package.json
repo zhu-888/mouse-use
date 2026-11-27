@@ -1,0 +1,16 @@
+{
+  "name": "mouse-use",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node src/dom-build.mjs",
+    "test:dom": "node --test src/*.test.mjs"
+  },
+  "dependencies": {
+    "dom-accessibility-api": "0.7.1"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "playwright-core": "1.65.1"
+  }
+}

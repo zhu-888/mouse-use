@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Concurrent clicks</title>
+<main><h1>Concurrent clicks</h1><section id="controls" aria-label="Counters"></section></main>
+<script>
+  const controls = document.getElementById('controls');
+  const counts = new Map();
+  const events = [];
+  const receipts = new Map();
+  let pageKey;
+
+  for (const key of ['0', '1', '2', '3', '4', '5', '6', '7', 'shared', 'hold']) {
+    const button = document.createElement('button');
+    button.textContent = 'Increment ' + key;
+    const output = document.createElement('output');
+    output.setAttribute('aria-label', 'Receipt ' + key);
+    receipts.set(key, output);
+    controls.append(button, output);
+    button.addEventListener('click', () => {
+      counts.set(key, (counts.get(key) || 0) + 1);
+      events.push(key);
+      output.textContent = pageKey + '/' + key + '/' + counts.get(key);
+    });
+  }
+
+  // Only the fixture controller resets cases and reads ground truth. The drivers
+  // must click real controls, and can acknowledge an action only via its receipt.
+  window.concurrentFixture = {
+    reset(key) {
+      pageKey = key;
+      counts.clear();
+      events.length = 0;
+      for (const receipt of receipts.values()) receipt.textContent = 'Ready';
+    },
+    events() { return [...events]; },
+    release() { receipts.get('hold').textContent = 'Released'; },
+  };
+</script>
+</html>
