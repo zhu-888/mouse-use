@@ -37,4 +37,4 @@ description: 在用户日常使用的 Chrome 中，通过 Mouse Use 本机扩展
 
 最后一条使用第二条快照返回的最新 `document`。按完整行标签匹配会区分 `Business` 和 `Business Suite`。若有多个匹配，先按命名区域缩小范围。选择后读回页面显示的舱位和人数，例如 `1 x Business`。
 
-安装、Python 直接调用与恢复见[使用说明](references/setup.md)。Edge 在启动子命令前加 `--browser edge`。
+Edge 在启动子命令前加 `--browser edge`。[安装与首次试用](references/setup.md) · [Python 直接调用与连接排查](references/client.md)
