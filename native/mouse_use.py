@@ -151,6 +151,7 @@ class Client:
         if browser not in transport.BROWSERS:
             raise ValueError("unknown browser")
         directory = transport.runtime_dir(runtime_dir)
+        self.browser = browser
         self.session, self._path = choose_session(transport.session_paths(directory, browser), browser, session)
         self._socket_stat = self._path.lstat()
         self._parser = build_parser(pinned=True)
@@ -226,11 +227,14 @@ def main():
             if args.session or args.runtime_dir:
                 raise ValueError("headless uses a dedicated session and runtime directory")
             if __package__:
+                from .activity import mirrored_group
                 from .headless import windowless_session
             else:
+                from activity import mirrored_group
                 from headless import windowless_session
             with windowless_session(args.browser, args.url, Client) as (client, target):
-                serve_stream(client, mode="headless", target=target)
+                with mirrored_group(client.browser, target["origin"], request) as indication:
+                    serve_stream(client, mode="headless", target=target, activityGroup=indication)
         elif args.op == "stream":
             serve_stream(Client(args.browser, args.session, args.runtime_dir))
         else:

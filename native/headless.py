@@ -1,6 +1,7 @@
 """Run the existing extension and native host in a disposable windowless browser."""
 
 import contextlib
+import errno
 import ipaddress
 import json
 import os
@@ -88,6 +89,25 @@ def prepare_profile(directory, browser, origin, pattern):
 
 
 @contextlib.contextmanager
+def temporary_profile():
+    directory = Path(tempfile.mkdtemp(prefix="mouse-hidden-", dir="/tmp"))
+    try:
+        yield directory
+    finally:
+        # Chromium helpers can finish a profile write just after the main process
+        # exits, between rmtree listing the directory and removing it.
+        deadline = time.monotonic() + 1.5
+        while True:
+            try:
+                shutil.rmtree(directory)
+                break
+            except OSError as error:
+                if error.errno != errno.ENOTEMPTY or time.monotonic() >= deadline:
+                    raise
+                time.sleep(.05)
+
+
+@contextlib.contextmanager
 def windowless_session(browser, url, client_type):
     if sys.platform != "darwin":
         raise ValueError("windowless browser setup currently supports macOS")
@@ -100,8 +120,8 @@ def windowless_session(browser, url, client_type):
             raise
         browser = "edge"
         binary = executable(browser)
-    with tempfile.TemporaryDirectory(prefix="mouse-hidden-", dir="/tmp") as tmp:
-        ext, profile, sockets = prepare_profile(Path(tmp), browser, origin, pattern)
+    with temporary_profile() as tmp:
+        ext, profile, sockets = prepare_profile(tmp, browser, origin, pattern)
         args = [str(binary), "--headless", "--no-first-run", "--no-default-browser-check",
                 "--use-mock-keychain", "--password-store=basic", "--disable-background-networking",
                 "--user-data-dir=" + str(profile), "--load-extension=" + str(ext),

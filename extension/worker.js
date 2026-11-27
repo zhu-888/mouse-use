@@ -1,9 +1,11 @@
 import {allowed, hostPattern, siteKey, siteOrigin} from './popup-site.js';
 import {openBackgroundTab} from './background-tab.js';
+import {groupEnd, groupStart, groupWorkTab, installGroupCleanup} from './work-groups.js';
 
 const operations = new Set(['snapshot', 'click', 'clickAndWait', 'focus', 'read', 'fill', 'select']);
 // Only the CLI's disposable headless profile ships this worker entry point.
 const windowless = chrome.runtime.getManifest().background.service_worker === 'windowless-worker.js';
+if (!windowless) installGroupCleanup();
 const waitFields = new Set(['role', 'name', 'scope', 'scopeRole', 'rowText', 'text', 'value']);
 const observed = new Map();
 const retryDelays = [350, 1200, 3500, 8000, 16000];
@@ -129,6 +131,11 @@ async function operate(command, deadline, port) {
   let documentId;
   let freshCredential = null;
   if (op === 'snapshot') {
+    // A first snapshot adopts an existing background work tab; leave selected,
+    // pinned and manually grouped tabs where the user put them.
+    if (!windowless && !tab.active && !tab.pinned && tab.groupId === chrome.tabGroups.TAB_GROUP_ID_NONE) {
+      await groupWorkTab(tabId).catch(() => {});
+    }
     const [installed] = await chrome.scripting.executeScript({
       target: {tabId, frameIds: [0]}, world: 'ISOLATED', files: ['dom.js'], injectImmediately: true
     });
@@ -215,6 +222,13 @@ async function waitForObservation(probe, deadline, port) {
 
 async function dispatch(port, message) {
   const {command} = message;
+  if (command?.op === 'groupStart' || command?.op === 'groupEnd') {
+    if (windowless || typeof command.task !== 'string' || !/^[a-f0-9]{32}$/.test(command.task) ||
+        (command.op === 'groupStart' && (!command.origin || siteOrigin(command.origin) !== command.origin)))
+      throw new Error('分组状态请求无效。');
+    if (port !== nativePort || Date.now() >= message.deadline) throw new Error('分组状态请求已过期。');
+    return command.op === 'groupStart' ? groupStart(command.task, command.origin) : groupEnd(command.task);
+  }
   if (command?.op === 'tabs') return listTabs();
   if (command?.op === 'open') return openBackgroundTab(command.url, () => {
     if (port !== nativePort || Date.now() >= message.deadline) throw new Error('指令已过期或连接已断开。');

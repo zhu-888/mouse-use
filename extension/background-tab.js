@@ -1,4 +1,5 @@
 import {allowed, hostPattern} from './popup-site.js';
+import {groupWorkTab} from './work-groups.js';
 
 export async function openBackgroundTab(url, checkConnection) {
   let page;
@@ -13,6 +14,8 @@ export async function openBackgroundTab(url, checkConnection) {
     if (!win) throw new Error('没有可用的普通窗口，无法新建后台标签。');
     checkConnection();
     const tab = await chrome.tabs.create({windowId: win.id, active: false, url: page.href});
+    // The page was already opened. A grouping failure must never trigger another open.
+    if (tab.active === false) await groupWorkTab(tab.id).catch(() => {});
     return {tab: tab.id, origin: page.origin, title: tab.title || '', active: tab.active};
   });
 }

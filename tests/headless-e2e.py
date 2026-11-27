@@ -70,9 +70,13 @@ def exercise(browser, observer, temp, origin):
     watcher = subprocess.Popen([str(observer), str(os.getpid()), str(stop)], stdout=subprocess.PIPE, text=True)
     try:
         assert line(watcher) == "ready"
+        # Keep the observer test isolated from any attached day-to-day browser.
+        empty_runtime = temp / f"no-attached-{browser}"
+        empty_runtime.mkdir(mode=0o700)
         cli = subprocess.Popen(
             [sys.executable, "-B", str(ROOT / "native/mouse_use.py"), "--browser", browser,
              "headless", "--url", origin + "/"],
+            env={**os.environ, "MOUSE_USE_RUNTIME_DIR": str(empty_runtime)},
             stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True, bufsize=1)
         try:
             ready = json.loads(line(cli))
@@ -158,7 +162,9 @@ def exercise(browser, observer, temp, origin):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--browser", choices=("chrome", "edge", "both"), default="both")
-    choice = parser.parse_args().browser
+    parser.add_argument("--verify-input", action="store_true",
+                        help="require an idle desktop while testing system pointer and keyboard events")
+    args = parser.parse_args()
     with tempfile.TemporaryDirectory(prefix="mouse-os-watch-") as folder:
         temp = Path(folder)
         observer = temp / "foreground"
@@ -167,9 +173,15 @@ def main():
             thread = Thread(target=server.serve_forever, daemon=True)
             thread.start()
             try:
-                for browser in ("chrome", "edge") if choice == "both" else (choice,):
+                for browser in ("chrome", "edge") if args.browser == "both" else (args.browser,):
                     result = exercise(browser, observer, temp, f"http://127.0.0.1:{server.server_port}")
                     print(json.dumps(result), flush=True)
+                    if args.verify_input:
+                        assert result["sessionCountersObservable"], "system input counters could not be validated"
+                        assert (result["sampledPointerChanges"] == 0 and not any(result["sessionInputEvents"].values())
+                                and not any(result["hidInputEvents"].values())), (
+                            "System input occurred during the test. These session-wide counters cannot "
+                            "attribute input to a process; repeat on an idle desktop.")
             finally:
                 server.shutdown()
                 thread.join()

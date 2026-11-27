@@ -17,6 +17,29 @@ var frontChanges = 0
 var samples = 0
 var peakVisibleWindows = 0
 
+// Read system-wide counters and sample pointer displacement without event taps,
+// key codes, window titles or coordinates in the report.
+let eventGroups: [String: [CGEventType]] = [
+    "pointerMotion": [.mouseMoved, .leftMouseDragged, .rightMouseDragged, .otherMouseDragged],
+    "buttonTransitions": [.leftMouseDown, .leftMouseUp, .rightMouseDown, .rightMouseUp, .otherMouseDown, .otherMouseUp],
+    "keyTransitions": [.keyDown, .keyUp, .flagsChanged],
+    "scroll": [.scrollWheel],
+]
+func inputCounts(_ source: CGEventSourceStateID) -> [String: UInt32] {
+    eventGroups.mapValues { types in
+        types.reduce(UInt32(0)) { $0 &+ CGEventSource.counterForEventType(source, eventType: $1) }
+    }
+}
+let initialSessionCounts = inputCounts(.combinedSessionState)
+let initialHIDCounts = inputCounts(.hidSystemState)
+func changes(_ source: CGEventSourceStateID, since initial: [String: UInt32]) -> [String: UInt32] {
+    var current = inputCounts(source)
+    for (group, count) in initial { current[group]! &-= count }
+    return current
+}
+var lastPointer = NSEvent.mouseLocation
+var pointerChanges = 0
+
 func updateDescendants() {
     var queue = [root]
     var i = 0
@@ -48,6 +71,8 @@ func observeFront(_ pid: pid_t) {
 
 func sample() {
     updateDescendants()
+    let point = NSEvent.mouseLocation
+    if point != lastPointer { pointerChanges += 1; lastPointer = point }
     if let pid = workspace.frontmostApplication?.processIdentifier { observeFront(pid) }
     guard let windows = CGWindowListCopyWindowInfo([.optionOnScreenOnly, .excludeDesktopElements], kCGNullWindowID)
             as? [[String: Any]] else { exit(3) }
@@ -90,5 +115,11 @@ let result: [String: Any] = [
     "newOnScreenBrowserWindows":newBrowserWindowIDs.count, "childActivations":childActivations,
     "browserActivations":browserActivations, "foregroundChanges":frontChanges,
     "foregroundPreserved":lastFront == initialFront, "startedOutsideBrowser":startedOutsideBrowser,
+    "sampledPointerChanges":pointerChanges,
+    "sessionInputEvents":changes(.combinedSessionState, since: initialSessionCounts),
+    "hidInputEvents":changes(.hidSystemState, since: initialHIDCounts),
+    "sessionCountersObservable":["pointerMotion", "buttonTransitions", "keyTransitions"].allSatisfy {
+        initialSessionCounts[$0]! > 0
+    },
 ]
 print(String(decoding: try JSONSerialization.data(withJSONObject: result), as: UTF8.self))
