@@ -4,6 +4,7 @@ import argparse
 import json
 import os
 from pathlib import Path
+import shlex
 import subprocess
 import sys
 import tempfile
@@ -58,6 +59,8 @@ def main():
     elif not target.exists():
         target.symlink_to(skill, target_is_directory=True)
     print(f"Skill: {target}\nExtension folder: {ROOT / 'extension'}")
+    check = [sys.executable, str(ROOT / "native/mouse_use.py"), "--browser", args.browser, "doctor"]
+    print(f"检查扩展是否已经连上日常浏览器，可运行\n{shlex.join(check)}")
 
 
 if __name__ == "__main__":

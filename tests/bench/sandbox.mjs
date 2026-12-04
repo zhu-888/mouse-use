@@ -14,7 +14,7 @@ const project = fileURLToPath(new URL('../../', import.meta.url));
 
 // The only site grant is a new loopback origin. Both the host registration
 // and the CLI socket live under this disposable profile's temporary directory.
-export async function withSandbox(run, {blockPopups = false} = {}) {
+export async function withSandbox(run, {blockPopups = false, beforeBrowserLaunch} = {}) {
   const browser = process.env.MOUSE_USE_TEST_BROWSER || 'chrome';
   assert.ok(['chrome', 'edge'].includes(browser));
   const executablePath = await testExecutable(browser);
@@ -52,6 +52,7 @@ export async function withSandbox(run, {blockPopups = false} = {}) {
       '--manifest-dir', path.join(profile, 'NativeMessagingHosts'), '--runtime-dir', socketDir]);
     const id = JSON.parse(result.stdout).extension;
     const ext = path.join(project, 'extension');
+    if (beforeBrowserLaunch) await beforeBrowserLaunch({browser, origin, socketDir, executablePath});
     context = await chromium.launchPersistentContext(profile, {executablePath, headless: true,
       viewport:{width:1280,height:900}, deviceScaleFactor:1,
       ignoreDefaultArgs:['--disable-extensions', ...(blockPopups ? ['--disable-popup-blocking'] : [])],

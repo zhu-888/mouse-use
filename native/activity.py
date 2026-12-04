@@ -1,4 +1,4 @@
-"""Mirror a windowless task into one already connected regular browser profile."""
+"""Mirror a windowless task into one regular browser profile when it connects."""
 
 import contextlib
 import os
@@ -12,39 +12,57 @@ else:
     import transport
 
 RENEW_SECONDS = 30
+DISCOVER_SECONDS = 2
 BUSY = "browser is busy; this command was not sent"
 RETRY_SECONDS = .25
 
 
 @contextlib.contextmanager
-def mirrored_group(browser, origin, send):
-    """Publish a leased status group without routing any page action to this host."""
+def mirrored_group(browser, origin, send, *, live=False):
+    """Yield the initial status, or a thread-safe status reader when live=True."""
     task = secrets.token_hex(16)
     stop = threading.Event()
     first_reply = threading.Event()
+    state_lock = threading.Lock()
     state = {"visible": False, "reason": "pending"}
 
-    def update():
+    def publish(reason=None):
         nonlocal state
+        with state_lock:
+            state = {"visible": True} if reason is None else {"visible": False, "reason": reason}
+
+    def snapshot():
+        with state_lock:
+            return state.copy()
+
+    def update():
         path = None
         original = None
         may_have_marker = False
         try:
             # Private headless sockets are never in this regular-profile directory.
-            paths = transport.session_paths(transport.runtime_dir(), browser)
-            if len(paths) != 1:
-                reason = "multiple-profiles" if paths else "not-connected"
-                state = {"visible": False, "reason": reason}
+            while not stop.is_set():
+                paths = transport.session_paths(transport.runtime_dir(), browser)
+                if len(paths) == 1:
+                    break
+                publish("multiple-profiles" if paths else "not-connected")
+                first_reply.set()
+                stop.wait(DISCOVER_SECONDS)
+            else:
                 return
             path, = paths.values()
             original = path.lstat()
-            while not stop.is_set() and os.path.samestat(original, path.lstat()):
+            # Once chosen, this profile remains the only possible destination.
+            while not stop.is_set():
+                if not os.path.samestat(original, path.lstat()):
+                    publish("extension-unavailable")
+                    return
                 try:
                     reply = send(path, {"op": "groupStart", "task": task, "origin": origin})
                 except (ValueError, OSError) as error:
                     if str(error) == BUSY:
                         if not may_have_marker:
-                            state = {"visible": False, "reason": "profile-busy"}
+                            publish("profile-busy")
                         stop.wait(RETRY_SECONDS)
                         continue
                     # A reply can be lost after the marker was created.
@@ -52,18 +70,24 @@ def mirrored_group(browser, origin, send):
                     raise
                 if isinstance(reply, dict) and reply.get("visible") is True:
                     may_have_marker = True
-                    state = {"visible": True}
+                    publish()
                 else:
                     reason = reply.get("reason") if isinstance(reply, dict) else None
-                    state = {"visible": False, "reason": reason if reason in (
-                        "no-window", "status-closed") else "group-unavailable"}
+                    publish(reason if reason in ("no-window", "status-closed", "status-ungrouped")
+                            else "group-unavailable")
+                    if reason == "no-window" and not may_have_marker:
+                        # The extension never creates a window. It can use one the
+                        # user opens later, under the same pinned profile and task.
+                        first_reply.set()
+                        stop.wait(DISCOVER_SECONDS)
+                        continue
                     break
                 first_reply.set()
                 # Reuse the task ID to renew the extension's lease, including while idle.
                 # A crashed CLI stops renewing and the extension removes its stale marker.
                 stop.wait(RENEW_SECONDS)
         except (ValueError, OSError):
-            state = {"visible": False, "reason": "extension-unavailable"}
+            publish("extension-unavailable")
         finally:
             first_reply.set()
             if may_have_marker:
@@ -83,7 +107,7 @@ def mirrored_group(browser, origin, send):
     try:
         # A stalled or occupied personal browser must never stall the headless task.
         first_reply.wait(.4)
-        yield state
+        yield snapshot if live else snapshot()
     finally:
         stop.set()
         worker.join(timeout=.5)

@@ -2,6 +2,16 @@
 
 从项目根目录执行本文中的命令。[返回安装与演示](../README.md)
 
+## 安装诊断与本地演示
+
+`python3 native/mouse_use.py doctor` 默认检查日常 Chrome，`python3 native/mouse_use.py --browser edge doctor` 检查 Edge。两者都可在 `doctor` 后加 `--json`。诊断只读取本包的 skill 链接、对应浏览器的 Native Messaging 注册与启动器、可连接的本地会话数量以及无窗口浏览器路径。宿主就绪且连接数为 0 时，按报告里的实际路径加载扩展。已加载时在扩展管理页重新加载。可用 `demo` 实测网站操作链路。
+
+`python3 native/mouse_use.py demo` 在本机随机端口提供随包的延迟订单页，自动选择 Chrome for Testing，其次是 Edge。它点击「订单列表」内的筛选按钮，等到选项出现后点击「待处理」，然后分别读取订单、退款两区的状态并核对。`--show-seconds 10` 让任务在读回后再保持 10 秒，便于查看已连接浏览器中的标签组。允许 0 至 30 秒，默认 0。正常退出前采样的 `activityGroup` 与 `before`、`after` 一起输出。
+
+## 查询任务分组状态
+
+在正在运行的 `headless` 会话输入一行 `["activity"]`。例如收到 `{"ok":true,"result":{"visible":false,"reason":"not-connected"}}` 表示最近一次检查时尚无日常配置连接。启动时找不到唯一配置，会话每隔约 2 秒再查一次。出现唯一连接并成功创建状态页后，同一条查询会返回 `{"ok":true,"result":{"visible":true}}`。选定配置后会固定同一个套接字。首次创建状态页时若收到 `no-window`，会话保持该配置并继续等待，直到用户自行打开普通窗口。状态更新来自创建和后续续期回执，正常续期间隔约 30 秒。
+
 ## 桌面焦点与两种连接方式
 
 用 `python3 native/mouse_use.py headless --url 'https://example.org/'` 启动一次独立的无窗口会话。自动选择已安装的 Chrome for Testing，其次是 Edge。可在子命令前加 `--browser edge` 来指定 Edge。国际化域名使用 Punycode 写法。就绪消息给出 `target.tab` 和 `target.origin`，后续命令与 stream 的格式相同。退出时发送 EOF，本次会话的扩展、本机宿主、下载和临时配置一起清理。

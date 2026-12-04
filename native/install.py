@@ -10,11 +10,18 @@ import shlex
 import sys
 import tempfile
 
-from transport import BROWSERS, runtime_dir
+if __package__:
+    from .transport import BROWSERS, runtime_dir
+else:
+    from transport import BROWSERS, runtime_dir
 
 NATIVE = Path(__file__).resolve().parent
 HOST = "local.mouse_use"
 VENDORS = {"chrome": "Google/Chrome", "edge": "Microsoft Edge"}
+
+
+def default_manifest_dir(browser):
+    return Path.home() / "Library/Application Support" / VENDORS[browser] / "NativeMessagingHosts"
 
 
 def extension_id():
@@ -42,7 +49,7 @@ def install(args):
     if sys.platform != "darwin" and not args.manifest_dir:
         raise ValueError("set --manifest-dir for this platform; automatic registration targets macOS")
     directory = (Path(args.manifest_dir).expanduser().resolve() if args.manifest_dir else
-                 Path.home() / "Library/Application Support" / VENDORS[args.browser] / "NativeMessagingHosts")
+                 default_manifest_dir(args.browser))
     directory.mkdir(parents=True, exist_ok=True)
     support = directory / ".mouse-use"
     launcher = support / "launch"

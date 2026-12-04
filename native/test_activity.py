@@ -5,6 +5,7 @@ from pathlib import Path
 import socket
 import tempfile
 import threading
+import time
 import unittest
 from unittest.mock import patch
 
@@ -28,6 +29,79 @@ class GroupMirrorTests(unittest.TestCase):
         sock.bind(str(path))
         sock.listen()
         return path
+
+    def wait_status(self, read, expected):
+        deadline = time.monotonic() + 2
+        while read() != expected and time.monotonic() < deadline:
+            time.sleep(.005)
+        self.assertEqual(read(), expected)
+
+    def test_profile_can_connect_after_headless_task_is_ready(self):
+        messages = []
+
+        def send(target, command):
+            messages.append((target, command))
+            return {"visible": True}
+
+        with patch("activity.DISCOVER_SECONDS", .02):
+            with mirrored_group("chrome", self.origin, send, live=True) as current:
+                initial = current()
+                self.assertEqual(initial, {"visible": False, "reason": "not-connected"})
+                path = self.host("chrome-late")
+                self.wait_status(current, {"visible": True})
+                # Snapshots are detached from both the worker and earlier reads.
+                current().clear()
+                self.assertEqual(current(), {"visible": True})
+                self.assertFalse(initial["visible"])
+        self.assertEqual([op["op"] for _, op in messages], ["groupStart", "groupEnd"])
+        self.assertEqual([p for p, _ in messages], [path, path])
+        self.assertEqual(messages[0][1]["task"], messages[-1][1]["task"])
+
+    def test_waits_for_ambiguity_to_resolve_and_never_switches_after_pinning(self):
+        first = self.host("chrome-first")
+        chosen = self.host("chrome-second")
+        contacted = []
+
+        def send(target, command):
+            contacted.append(target)
+            return {"visible": True}
+
+        with patch("activity.DISCOVER_SECONDS", .015), patch("activity.RENEW_SECONDS", .015):
+            with mirrored_group("chrome", self.origin, send, live=True) as current:
+                self.assertEqual(current(), {"visible": False, "reason": "multiple-profiles"})
+                first.unlink()
+                self.wait_status(current, {"visible": True})
+                self.host("chrome-third")
+                chosen.unlink()
+                self.wait_status(current, {"visible": False, "reason": "extension-unavailable"})
+        self.assertTrue(contacted)
+        self.assertEqual(set(contacted), {chosen})
+
+    def test_discovery_stops_on_eof_before_a_profile_connects(self):
+        workers = []
+
+        def discover(*args):
+            workers.append(threading.current_thread())
+            return {}
+
+        with patch("activity.DISCOVER_SECONDS", 60), patch("activity.transport.session_paths", discover):
+            with mirrored_group("chrome", self.origin, self.fail, live=True) as current:
+                self.assertEqual(current()["reason"], "not-connected")
+        self.assertEqual(len(workers), 1)
+        self.assertFalse(workers[0].is_alive())
+
+    def test_dismissed_group_is_not_reopened(self):
+        self.host("chrome-a")
+        commands = []
+
+        def send(_path, command):
+            commands.append(command["op"])
+            return {"visible": True} if len(commands) == 1 else {"visible":False, "reason":"status-closed"}
+
+        with patch("activity.RENEW_SECONDS", .03), patch("activity.DISCOVER_SECONDS", .01):
+            with mirrored_group("chrome", self.origin, send, live=True) as current:
+                self.wait_status(current, {"visible": False, "reason": "status-closed"})
+        self.assertEqual(commands, ["groupStart", "groupStart", "groupEnd"])
 
     def test_absent_or_ambiguous_profiles_do_not_receive_messages(self):
         def unexpected(*args):
@@ -112,14 +186,38 @@ class GroupMirrorTests(unittest.TestCase):
     def test_no_window_is_reported_without_opening_one(self):
         self.host("chrome-a")
         messages = []
+        workers = []
 
         def send(path, cmd):
             messages.append(cmd["op"])
+            workers.append(threading.current_thread())
             return {"visible": False, "reason": "no-window"}
 
-        with mirrored_group("chrome", self.origin, send) as state:
-            self.assertEqual(state, {"visible": False, "reason": "no-window"})
+        with patch("activity.DISCOVER_SECONDS", 60):
+            with mirrored_group("chrome", self.origin, send) as state:
+                self.assertEqual(state, {"visible": False, "reason": "no-window"})
         self.assertEqual(messages, ["groupStart"])
+        self.assertFalse(workers[0].is_alive())
+
+    def test_window_opened_later_is_mirrored_on_the_original_profile(self):
+        chosen = self.host("chrome-a")
+        window = threading.Event()
+        messages = []
+
+        def send(path, cmd):
+            messages.append((path, cmd))
+            return {"visible": True} if window.is_set() else {"visible": False, "reason": "no-window"}
+
+        with patch("activity.DISCOVER_SECONDS", .02):
+            with mirrored_group("chrome", self.origin, send, live=True) as current:
+                self.assertEqual(current(), {"visible": False, "reason": "no-window"})
+                self.host("chrome-b")
+                window.set()
+                self.wait_status(current, {"visible": True})
+        self.assertEqual({path for path, _ in messages}, {chosen})
+        self.assertEqual({cmd["task"] for _, cmd in messages}, {messages[0][1]["task"]})
+        self.assertTrue(all(cmd["op"] == "groupStart" for _, cmd in messages[:-1]))
+        self.assertEqual(messages[-1][1]["op"], "groupEnd")
 
     def test_replaced_socket_cannot_receive_end(self):
         path = self.host("chrome-a")

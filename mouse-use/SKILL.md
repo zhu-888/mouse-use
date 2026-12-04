@@ -5,11 +5,13 @@ description: 在 macOS 上用无窗口 Chrome 或 Edge 按控件名称查网页�
 
 以下 `mu` 代表 `python3 ~/.codex/skills/mouse-use/scripts/mouse_use.py`。如果技能安装在其他位置，使用该技能目录里的同名脚本。
 
+用户要核实安装或看不到标签组时，运行 `mu doctor --json` 检查 Chrome。Edge 用 `mu --browser edge doctor --json`。根据回执分别说明本机宿主、日常浏览器连接和无窗口浏览器的状态。用户只想试用时，运行 `mu demo`，读回 `before` 和 `after` 的订单、退款筛选值。要看标签组可运行 `mu demo --show-seconds 10`。演示自动选择 Chrome for Testing 或 Edge，指定 Edge 时用 `mu --browser edge demo --show-seconds 10`。
+
 **默认使用无窗口会话。** 查公开网页、比价、筛选，或用户要求“完全后台”“别抢前台”时，在终端运行 `mu headless --url '完整网址'`。网址选用户指定的页面或任务对应的官方站点。Edge 使用 `mu --browser edge headless --url '完整网址'`。这个进程使用独立的临时配置，网址对应的来源只在本次会话获准操作。收到 `ready` 后直接用 `target.tab` 和 `target.origin` 读取快照。如果新页仍在加载，可以重试只读快照。跳转到另一来源时，先核实该网站与用户任务的关系，再为新来源开启会话。
 
 **用户明确要用日常浏览器中的登录状态、现有页或未保存表单时**，才运行 `mu stream` 连接已授权的浏览器。这个模式下站点脚本仍可能触发浏览器界面。若用户同时要求完全后台，则保持无窗口模式，说明登录态或现有表单不可从独立会话读取。无窗口启动失败时报告原因，保持用户当前应用和窗口焦点；不可悄悄改用可见浏览器、系统 `open`、AppleScript 激活、Computer Use 或截图点击来继续任务。
 
-**浏览器标签组。** 无窗口会话就绪时看 `activityGroup.visible`。为 true 时，日常浏览器的 **Mouse Use** 组里已有本站的后台任务状态页。为 false 时，以回执里的原因为准，不能声称组已显示。保持无窗口会话继续执行，避免为了显示状态主动打开或激活日常浏览器。直接使用日常浏览器时，扩展自动归组符合条件的后台工作页。
+**浏览器标签组。** 无窗口会话就绪时看 `activityGroup.visible`。为 true 表示日常浏览器的 **Mouse Use** 组已确认有该任务的状态页。若原因是 `not-connected` 或 `multiple-profiles`，会话会每隔约 2 秒检查能否确定唯一连接。用户刚刚加载扩展或询问分组时，在原无窗口会话发送 `["activity"]`，根据最新回执的 `result.visible` 和可选 `reason` 回答。选定后固定使用该配置。`no-window` 表示该配置暂时没有普通窗口，会话会等用户自行打开窗口。用户关闭状态页后，继续完成原网页任务。直接使用日常浏览器时，扩展自动归组符合条件的后台工作页。
 
 两种模式均用可继续写入的终端进程（Codex 的 `exec_command` 设 `tty:true`），保留返回的 `session_id`。读到 `{"ready":true,...}` 后，用同一进程的 `write_stdin` 发送命令，将参数数组用 `JSON.stringify(argv) + "\n"` 编码。读完每条 JSON 回执再发下一条。成功时看 `result`，失败时看 `error`。任务完成后用 Ctrl-D 结束进程，释放无窗口浏览器和临时配置。
 

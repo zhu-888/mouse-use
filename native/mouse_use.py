@@ -1,4 +1,4 @@
-"""Run semantic commands against an already connected browser extension."""
+"""Operate web controls through Mouse Use or check a local installation."""
 
 import argparse
 import contextlib
@@ -41,6 +41,11 @@ def build_parser(*, pinned=False):
         parser.add_argument("--runtime-dir", help="private socket directory; defaults to MOUSE_USE_RUNTIME_DIR")
     commands = parser.add_subparsers(dest="op", required=True)
     if not pinned:
+        diagnostics = commands.add_parser("doctor", help="check local installation and connection without launching a browser")
+        diagnostics.add_argument("--json", action="store_true", help="return the detailed report as JSON")
+        demo = commands.add_parser("demo", help="run the background order filter demo on a temporary local page")
+        demo.add_argument("--show-seconds", type=int, choices=range(31), metavar="0..30", default=0,
+                          help="keep the demo session available for viewing before it exits (default: 0)")
         commands.add_parser("sessions", help="list connected native browser sessions")
         commands.add_parser("stream", help="pin one session; one JSON argument array per input line")
         hidden = commands.add_parser("headless", help="start a windowless, disposable browser with its own stream")
@@ -76,7 +81,7 @@ def build_parser(*, pinned=False):
 
 def parse_args():
     args = build_parser().parse_args()
-    if args.op != "headless" and args.browser is None:
+    if args.op not in ("headless", "demo") and args.browser is None:
         args.browser = "chrome"
     return args
 
@@ -199,12 +204,18 @@ def _write_reply(reply):
     sys.stdout.buffer.flush()
 
 
-def serve_stream(client, **metadata):
+def serve_stream(client, *, activity=None, **metadata):
     with _stream_input() as source:
+        if activity is not None:
+            metadata["activityGroup"] = activity()
         _write_reply({"ready": True, "session": client.session, **metadata})
         for raw in source:
             try:
-                result = client.call(json.loads(raw))
+                argv = json.loads(raw)
+                if argv == ["activity"] and activity is not None:
+                    result = activity()
+                else:
+                    result = client.call(argv)
                 reply = {"ok": True, "result": result}
             except (ValueError, OSError, RecursionError) as exc:
                 reply = {"ok": False, "error": str(exc)}
@@ -220,21 +231,45 @@ def run(args):
     return request(path, command)
 
 
+@contextlib.contextmanager
+def headless_task(browser, url):
+    if __package__:
+        from .activity import mirrored_group
+        from .headless import windowless_session
+    else:
+        from activity import mirrored_group
+        from headless import windowless_session
+    with windowless_session(browser, url, Client) as (client, target):
+        with mirrored_group(client.browser, target["origin"], request, live=True) as activity:
+            yield client, target, activity
+
+
 def main():
     args = parse_args()
     try:
-        if args.op == "headless":
-            if args.session or args.runtime_dir:
-                raise ValueError("headless uses a dedicated session and runtime directory")
+        if args.op in ("headless", "demo") and (args.session or args.runtime_dir):
+            raise ValueError(f"{args.op} uses a dedicated session and runtime directory")
+        if args.op == "demo":
             if __package__:
-                from .activity import mirrored_group
-                from .headless import windowless_session
+                from .demo import run_demo
             else:
-                from activity import mirrored_group
-                from headless import windowless_session
-            with windowless_session(args.browser, args.url, Client) as (client, target):
-                with mirrored_group(client.browser, target["origin"], request) as indication:
-                    serve_stream(client, mode="headless", target=target, activityGroup=indication)
+                from demo import run_demo
+            _write_reply(run_demo(args.browser, args.show_seconds, task_session=headless_task))
+        elif args.op == "doctor":
+            if args.session:
+                raise ValueError("doctor checks all connected sessions for the selected browser")
+            if __package__:
+                from .doctor import doctor, format_report
+            else:
+                from doctor import doctor, format_report
+            report = doctor(args.browser, args.runtime_dir)
+            if args.json:
+                _write_reply(report)
+            else:
+                print(format_report(report))
+        elif args.op == "headless":
+            with headless_task(args.browser, args.url) as (client, target, activity):
+                serve_stream(client, mode="headless", target=target, activity=activity)
         elif args.op == "stream":
             serve_stream(Client(args.browser, args.session, args.runtime_dir))
         else:

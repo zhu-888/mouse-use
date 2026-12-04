@@ -2,11 +2,21 @@
 
 > 查票、比价、筛订单时，你可以继续在前台写东西。Mouse Use 默认用独立的无窗口浏览器，按控件名称操作并读回结果。需要用现有账号时，也可以明确指定已授权的日常浏览器标签页。
 
-**[下载 macOS 安装包](https://github.com/zhu-888/mouse-use/releases/download/v0.6.0/mouse-use-0.6.0-macos.zip)** · [安装步骤](#安装) · [版本说明](https://github.com/zhu-888/mouse-use/releases/tag/v0.6.0)
+**[下载 macOS 安装包](https://github.com/zhu-888/mouse-use/releases/download/v0.7.0/mouse-use-0.7.0-macos.zip)** · [安装步骤](#安装) · [版本说明](https://github.com/zhu-888/mouse-use/releases/tag/v0.7.0)
+
+## 一条命令试用
+
+在解压目录打开终端，运行本地订单演示。程序会启动临时网页，操作两个同名「筛选」按钮中的订单按钮，并读回两个区域的结果。
+
+```sh
+python3 native/mouse_use.py demo --show-seconds 10
+```
+
+成功时输出 `ok: true`，`after.orders` 为「待处理」，`after.refunds` 仍为「全部」。这条命令会多留 10 秒，方便你在已连接的日常浏览器里查看 **Mouse Use** 标签组。省略 `--show-seconds` 即在读回后退出。演示优先使用 Chrome for Testing，找不到时尝试 Edge。要明确演示 Edge，运行 `python3 native/mouse_use.py --browser edge demo --show-seconds 10`。
 
 ## 保持桌面前台不动
 
-启动下方的本地演示后，可以直接把这句话发给 Codex。
+要自己用自然语言操作订单页，按安装一节末尾的命令启动固定网址的订单工作台，再把这句话发给 Codex。
 
 ```text
 用 $mouse-use 完全在后台打开 http://127.0.0.1:41973/orders.html，把订单列表筛成「待处理」，读回订单和退款列表的状态。
@@ -21,6 +31,8 @@
 ## 在标签栏查看任务
 
 日常 Chrome 或 Edge 已加载新版扩展、同一浏览器只有一份日常配置连上时，无窗口任务会在已有窗口的蓝色 **Mouse Use** 标签组里放一张状态页。标签标题显示「操作中」和网站域名。实际点击和填写继续在独立浏览器中进行。任务结束时，仍在原组、未固定且未选中的状态页会自动关闭。你正在查看的状态页会显示任务已结束。日常浏览器未连接时，无窗口任务照常运行。
+
+如果任务启动时没有日常配置连接，或同时有多份配置连接，它会每隔约 2 秒再检查一次。用户在任务进行中加载扩展，出现唯一连接后，标签组也能跟上这次任务。确定唯一配置后，会话只使用该配置。若它暂时没有普通窗口，等你自己打开窗口后才会显示分组。在无窗口会话中发送 `["activity"]` 可读取最近一次分组回执。
 
 直接操作日常浏览器时，新开的工作页和已授权、未分组的后台目标页会进入 **Mouse Use** 组。你原有的标签组、已固定和正在查看的标签保持原位。这是本机浏览器的分组，同一网站的其他账号不会收到广播。[标签组验收脚本](tests/tab-groups-e2e.mjs)
 
@@ -80,7 +92,9 @@ Mouse Use 用「订单列表」这个区域名区分两个同名按钮。从打�
 3. 用无窗口模式时，安装完成后在 Codex 新对话里用 `$mouse-use` 加上网址和任务即可。使用 Edge 时，在指令中写明「用 Edge」。Chrome for Testing 可以放在「应用程序」文件夹，或使用已有的 Playwright 浏览器缓存。自定义位置可用 `MOUSE_USE_HEADLESS_EXECUTABLE` 指向浏览器可执行文件。
 4. 需要连接日常浏览器时，打开扩展管理页，开启「开发者模式」，点「加载已解压的扩展程序」，选择 `extension` 文件夹。在准备操作的网站点 **Mouse Use → 允许此网站**。
 
-**试跑订单演示**时，在项目目录运行以下命令，再把上方含本地网址的指令发给 Codex。要测试异步加载，在网址末尾加 `?delayed`。体验结束后按 Ctrl-C 关闭本地服务器。[订单工作台](http://127.0.0.1:41973/orders.html) · [延迟版](http://127.0.0.1:41973/orders.html?delayed)
+**核对安装进度**时，在解压目录运行 `python3 native/mouse_use.py doctor`。默认检查 Chrome，Edge 用 `python3 native/mouse_use.py --browser edge doctor`。输出分别列出 skill 链接、本机宿主、已连接的日常配置数量和无窗口浏览器文件，还会给出扩展的实际目录和下一步操作。本机宿主显示就绪但连接数为 0 时，先按提示在对应浏览器加载或重新加载扩展。脚本可用 `doctor --json` 获取结构化报告。
+
+**手动运行订单工作台**时，在项目目录运行以下命令，再把上方含固定本地网址的指令发给 Codex。要测试异步加载，在网址末尾加 `?delayed`。体验结束后按 Ctrl-C 关闭本地服务器。[订单工作台](http://127.0.0.1:41973/orders.html) · [延迟版](http://127.0.0.1:41973/orders.html?delayed)
 
 ```sh
 python3 -m http.server 41973 --bind 127.0.0.1 --directory tests/fixtures
