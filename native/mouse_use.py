@@ -53,7 +53,7 @@ def build_parser(*, pinned=False):
     commands.add_parser("tabs", help="list tabs on sites you have granted")
     opening = commands.add_parser("open", help="open an authorized URL in a new inactive tab")
     opening.add_argument("--url", required=True)
-    for op in ("snapshot", "click", "focus", "read", "fill", "select"):
+    for op in ("snapshot", "click", "focus", "read", "fill", "select", "wait"):
         cmd = commands.add_parser(op)
         cmd.add_argument("--tab", type=int, required=True)
         cmd.add_argument("--origin", required=True, help="exact origin returned by tabs")
@@ -69,11 +69,13 @@ def build_parser(*, pinned=False):
             cmd.add_argument("--wait-scope", help="surrounding region of the control to read")
             cmd.add_argument("--wait-scope-role", help="role of the surrounding region of the control to read")
             cmd.add_argument("--wait-row-text", type=row_text, help="exact row text of the control to read")
+        if op in ("click", "wait"):
+            prefix = "--wait-" if op == "click" else "--"
             expected = cmd.add_mutually_exclusive_group()
-            expected.add_argument("--wait-text", help="required text of the observed control")
-            expected.add_argument("--wait-value", help="required value of the observed control")
-            cmd.add_argument("--wait-timeout-ms", type=int, metavar="MS",
-                             help="time to wait after clicking, 1–5000 ms (default 3000)")
+            expected.add_argument(prefix + "text", help="required text of the observed control")
+            expected.add_argument(prefix + "value", help="required value of the observed control")
+            cmd.add_argument(prefix + "timeout-ms", type=int, metavar="MS",
+                             help="time to wait for the control, 1–5000 ms (default 3000)")
         if op in ("fill", "select"):
             cmd.add_argument("--value", required=True, help="text to fill or displayed option to select")
     return parser
@@ -99,17 +101,24 @@ def make_command(args):
             raise ValueError("--tab must be a non-negative tab ID")
     if args.op not in ("tabs", "snapshot", "open") and args.name is None and args.role is None:
         raise ValueError("specify --role or --name for this operation")
-    if args.op == "click":
-        wait_fields = {"wait_role": "role", "wait_name": "name", "wait_scope": "scope", "wait_scope_role": "scopeRole",
-                       "wait_row_text": "rowText",
-                       "wait_text": "text", "wait_value": "value", "wait_timeout_ms": "timeoutMs"}
+    if args.op in ("click", "wait"):
+        if args.op == "click":
+            wait_fields = {"wait_role": "role", "wait_name": "name", "wait_scope": "scope", "wait_scope_role": "scopeRole",
+                           "wait_row_text": "rowText", "wait_text": "text", "wait_value": "value", "wait_timeout_ms": "timeoutMs"}
+            prefix = "--wait-"
+        else:
+            wait_fields = {key: key for key in ("role", "name", "scope", "scopeRole", "rowText", "text", "value")}
+            wait_fields["timeout_ms"] = "timeoutMs"
+            prefix = "--"
         wait = {key: command.pop(flag) for flag, key in wait_fields.items() if flag in command}
         if wait:
             if not wait.get("role", "").strip() and not wait.get("name", "").strip():
-                raise ValueError("specify --wait-role or --wait-name for the control to read")
+                raise ValueError(f"specify {prefix}role or {prefix}name for the control to read")
             if "timeoutMs" in wait and not 1 <= wait["timeoutMs"] <= 5000:
-                raise ValueError("--wait-timeout-ms must be between 1 and 5000")
-            command.update(op="clickAndWait", waitFor=wait)
+                raise ValueError(f"{prefix}timeout-ms must be between 1 and 5000")
+            command["waitFor"] = wait
+            if args.op == "click":
+                command["op"] = "clickAndWait"
     return command
 
 

@@ -1,4 +1,4 @@
-"""Cover click and conditional readback through the CLI argument parser."""
+"""Cover click and read-only conditional observations through the CLI parser."""
 
 import contextlib
 import io
@@ -61,3 +61,26 @@ class ClickCommandTest(unittest.TestCase):
                         ("--wait-role", "status", "--wait-text", "A", "--wait-value", "B")):
             with self.subTest(options=options), self.assertRaises((SystemExit, ValueError)):
                 self.command(*options)
+
+    def test_standalone_wait_uses_the_same_condition_in_both_parsers(self):
+        base = ["wait", "--tab", "8", "--origin", "https://example.com", "--document", "doc-1"]
+        target = ["--role", "textbox", "--name", "", "--scope", "预订", "--scope-role", "form",
+                  "--row-text", " Business  Class ", "--value", "", "--timeout-ms", "5000"]
+        for pinned in (False, True):
+            parser = build_parser(pinned=pinned)
+            command = make_command(parser.parse_args([*base, *target]))
+            self.assertEqual(command, {"op": "wait", "tab": 8, "origin": "https://example.com",
+                                       "document": "doc-1", "waitFor": {"role": "textbox", "name": "",
+                                       "scope": "预订", "scopeRole": "form", "rowText": "Business Class",
+                                       "value": "", "timeoutMs": 5000}})
+            ready = make_command(parser.parse_args([*base, "--name", "Ready"]))
+            self.assertEqual(ready["waitFor"], {"name": "Ready"})
+
+    def test_standalone_wait_rejects_invalid_conditions_before_dispatch(self):
+        parser = build_parser(pinned=True)
+        base = ["wait", "--tab", "8", "--origin", "https://example.com", "--document", "doc-1"]
+        for options in ([], ["--name", "  "], ["--role", "status", "--timeout-ms", "0"],
+                        ["--name", "Ready", "--timeout-ms", "5001"],
+                        ["--role", "status", "--text", "A", "--value", "A"]):
+            with self.subTest(options=options), self.assertRaises(ValueError):
+                make_command(parser.parse_args([*base, *options]))

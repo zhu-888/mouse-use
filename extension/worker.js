@@ -2,7 +2,7 @@ import {allowed, hostPattern, siteKey, siteOrigin} from './popup-site.js';
 import {openBackgroundTab} from './background-tab.js';
 import {groupEnd, groupStart, groupWorkTab, installGroupCleanup} from './work-groups.js';
 
-const operations = new Set(['snapshot', 'click', 'clickAndWait', 'focus', 'read', 'fill', 'select']);
+const operations = new Set(['snapshot', 'click', 'clickAndWait', 'focus', 'read', 'fill', 'select', 'wait']);
 // Only the CLI's disposable headless profile ships this worker entry point.
 const windowless = chrome.runtime.getManifest().background.service_worker === 'windowless-worker.js';
 if (!windowless) installGroupCleanup();
@@ -239,19 +239,20 @@ async function dispatch(port, message) {
   checkRowText(command.rowText);
   const now = Date.now();
   const deadline = Number.isFinite(message.deadline) ? Math.min(now + 9000, message.deadline) : now + 7000;
-  if (command.op !== 'clickAndWait') return runInTab(command, deadline, port);
+  if (command.op !== 'clickAndWait' && command.op !== 'wait') return runInTab(command, deadline, port);
 
   const {waitFor, ...action} = command;
   const {target, timeoutMs} = parseWait(waitFor);
-  const clicked = await runInTab({...action, op: 'click'}, deadline, port);
+  const clicked = command.op === 'clickAndWait' ? await runInTab({...action, op: 'click'}, deadline, port) : null;
+  const receipt = clicked || {document: action.document};
   const until = Math.min(Date.now() + timeoutMs, deadline);
-  const probe = {op: 'probe', tab: action.tab, origin: action.origin, document: clicked.document, ...target};
+  const probe = {op: 'probe', tab: action.tab, origin: action.origin, document: receipt.document, ...target};
   try {
     const observed = await withDeadline(waitForObservation(probe, until, port), until, waitTimeout);
-    return {...clicked, observed};
+    return {...receipt, observed};
   } catch (error) {
     const reason = Date.now() >= until ? waitTimeout : error.message;
-    throw new Error(`点击已发出。 ${reason} 请先读取页面状态，再决定下一步。`);
+    throw new Error(clicked ? `点击已发出。 ${reason} 请先读取页面状态，再决定下一步。` : reason);
   }
 }
 

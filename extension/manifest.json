@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Mouse Use",
-  "version": "0.7.0",
+  "version": "0.8.0",
   "description": "让 Codex 按控件名称操作你已授权的网站。",
   "minimum_chrome_version": "106",
   "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA/hViVXGp0syLScqilCupIbScm8rNr+H/oodW96GFepOryj3Yz1sxiWxcvIbU+AFc4aKDkzphjbIfpT+U7fN311OwpM6i/jNWELbTVncywmAztqKe7jSHqGfR/qvFfflYQp5vFT1tbTUnrJBNBmL/USTL22s0rpvy7RS8s+JeifIE+vtpgjtcVDKXArrTFypgQk84FGr4C717VFT96ISc4/Ko9JfrHgn4/GU+YGXahpJWEvib2f0TA5qXFGkdjhmZoK12X/LdnFE20WVMkX5kAUuwwyyLSu09gj0v8Ogx64+KWISzLvUW7l28WzAnQvGoYWS8jTIWYyq6k2zmc7xD+wIDAQAB",

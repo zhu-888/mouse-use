@@ -2,7 +2,7 @@
 
 > 查票、比价、筛订单时，你可以继续在前台写东西。Mouse Use 默认用独立的无窗口浏览器，按控件名称操作并读回结果。需要用现有账号时，也可以明确指定已授权的日常浏览器标签页。
 
-**[下载 macOS 安装包](https://github.com/zhu-888/mouse-use/releases/download/v0.7.0/mouse-use-0.7.0-macos.zip)** · [安装步骤](#安装) · [版本说明](https://github.com/zhu-888/mouse-use/releases/tag/v0.7.0)
+**[下载 macOS 安装包](https://github.com/zhu-888/mouse-use/releases/download/v0.8.0/mouse-use-0.8.0-macos.zip)** · [安装步骤](#安装) · [版本说明](https://github.com/zhu-888/mouse-use/releases/tag/v0.8.0)
 
 ## 一条命令试用
 
@@ -63,6 +63,14 @@ Mouse Use 用「订单列表」这个区域名区分两个同名按钮。从打�
 ```text
 用 $mouse-use 打开订单列表的筛选菜单，等「已完成」出现后选中它。读回「当前筛选」，确认页面已显示「已完成」。
 ```
+
+**等已提交的查询出结果**
+
+```text
+我已经提交了查询。用 $mouse-use 等「查询状态」显示「已完成」，把页面实际显示的状态告诉我。
+```
+
+从 0.8.0 起，可以只等待指定控件出现或更新。适合查询已经发出、页面仍在加载的情况。在同一份网页上完成等待和读回，不会再次提交查询。[只读等待用法](docs/technical-notes.md#只读等待)
 
 **按舱位名称选择无名按钮** · 适用于每一行都显示舱位名称、选择按钮本身没有名称的订票表单。
 
